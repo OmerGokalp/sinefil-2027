@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinefil Güvercin Film Challenge 2027 (Canlı)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f2e7; --paper-dark: #ede5d4; --ink: #2b2623; --muted: #6c6258;
+      --red: #d94b3d; --blue: #5299c7; --gold: #c99736; --border: #d8ccb8;
+      --card: #fffdf8; --ok: #2e7d52;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: #e5dccb; color: var(--ink); padding: 18px; }
+    .airmail-wrapper {
+      max-width: 1240px; margin: 0 auto; padding: 14px; border-radius: 14px;
+      background: repeating-linear-gradient(-45deg, var(--red) 0 18px, #fffdf8 18px 32px, var(--blue) 32px 50px, #fffdf8 50px 64px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+    }
+    .paper { background: var(--paper); border-radius: 8px; padding: 26px 30px 34px; }
+    header { text-align: center; padding-bottom: 16px; border-bottom: 2px dashed var(--border); margin-bottom: 20px; }
+    header h1 { font-family: 'Pacifico', cursive; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; }
+    .room-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 18px;
+    }
+    .room-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .status-dot { font-size: 0.8rem; font-weight: 600; color: var(--ok); }
+    button { font-family: 'Poppins', sans-serif; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--ink); }
+    .btn-reset { background: #fbeae8; color: var(--red); border: 1px solid #ecc2bd; }
+    .btn-xs { padding: 4px 8px; font-size: 0.74rem; border-radius: 6px; }
+    .participants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    @media (max-width: 1020px) { .participants-grid { grid-template-columns: repeat(2, 1fr); } .wheels-panel-inline { grid-column: 1 / -1 !important; } }
+    @media (max-width: 680px) { .participants-grid { grid-template-columns: 1fr; } }
+    .p-card, .wheels-panel-inline, .challenge-sheet { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .wheels-panel-inline { grid-column: span 2; border: 2px dashed var(--blue); display: flex; flex-direction: column; justify-content: space-between; }
+    .p-card-header { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .p-num { width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    input { width: 100%; font-family: 'Poppins', sans-serif; font-size: 0.84rem; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+    .draw-row { display: grid; grid-template-columns: 1fr 72px; gap: 6px; margin-bottom: 7px; }
+    .prompts-box { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--border); }
+    .wheels-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .wheels-row { grid-template-columns: 1fr; } }
+    .wheel-box { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+    .wheel-canvas { width: 190px; height: 190px; border-radius: 50%; border: 3px solid #fff; margin: 8px auto; display: block; }
+    .wheel-result { min-height: 40px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; }
+    .challenge-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+    @media (max-width: 780px) { .challenge-columns { grid-template-columns: 1fr; } }
+    .challenge-item { border-bottom: 1px solid #d7cbb8; padding: 8px 4px; font-size: 0.88rem; display: flex; gap: 6px; }
+    .tag { margin-left: auto; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="airmail-wrapper">
+    <div class="paper">
+      <header>
+        <h1>Sinefil Güvercin Film Challenge</h1>
+        <p style="color:var(--muted)">2027 • 7 Katılımcı Canlı Ortak Oda</p>
+      </header>
+
+      <div class="room-bar">
+        <div class="room-controls">
+          <strong>Oda:</strong>
+          <input id="roomInput" style="width:160px" onchange="switchRoom(this.value)" />
+          <button class="btn-outline btn-xs" onclick="copyInviteLink()">Davet Linkini Kopyala</button>
+          <button class="btn-reset btn-xs" onclick="resetAllList()">Tüm Listeyi Sıfırla</button>
+        </div>
+        <span class="status-dot" id="syncStatus">Bağlanıyor...</span>
+      </div>
+
+      <div id="participantsGrid" class="participants-grid"></div>
+
+      <div style="margin-bottom:18px; display:flex; gap:10px; align-items:center;">
+        <label style="font-weight:600; font-size:0.86rem;">25. Madde (Bonus):</label>
+        <input id="item25" style="max-width:420px" oninput="pushUpdate()" />
+      </div>
+
+      <section class="challenge-sheet">
+        <h2 style="font-family:'Pacifico',cursive; text-align:center; font-weight:400; margin-bottom:14px;">Sinefil Güvercin Film Challenge 2027</h2>
+        <div class="challenge-columns">
+          <div id="colLeft"></div>
+          <div id="colRight"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA2EsAbQDViKCTiQzwrfw2KqyS80v7C0tQ",
+      authDomain: "sinefil-guvercin-2027.firebaseapp.com",
+      databaseURL: "https://sinefil-guvercin-2027-default-rtdb.firebaseio.com",
+      projectId: "sinefil-guvercin-2027",
+      storageBucket: "sinefil-guvercin-2027.firebasestorage.app",
+      messagingSenderId: "105381411496",
+      appId: "1:105381411496:web:46cf797c057843c5c2a09d",
+      measurementId: "G-DNMV38M1S6"
+    };
+
+    const COLORS = ['#d94b3d', '#5299c7', '#e3a83b', '#4d9b72', '#8e6bb5', '#e07a5f', '#3d7c8a'];
+    const params = new URLSearchParams(location.search);
+    let roomId = (params.get('oda') || 'sinefil-2027').replace(/[^a-zA-Z0-9_-]/g, '');
+    document.getElementById('roomInput').value = roomId;
+
+    const emptyP = i => ({
+      name: `${i + 1}. Kişi`, country: '', countryMult: 1,
+      director: '', directorMult: 1, actor: '', actorMult: 1,
+      prompt1: '', prompt2: '', prompt3: ''
+    });
+
+    let state = {
+      participants: Array.from({ length: 7 }, (_, i) => emptyP(i)),
+      item25: "2027'de vizyona giren bir film",
+      winners: { country: null, director: null, actor: null },
+      angles: { country: 0, director: 0, actor: 0 },
+      spinTrigger: null
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (e) {}
+    const db = getDatabase(app);
+    let isRemoteApplying = false;
+
+    subscribeRoom();
+
+    function subscribeRoom() {
+      const roomRef = ref(db, `rooms/${roomId}`);
+      onValue(roomRef, snap => {
+        const val = snap.val();
+        if (!val) {
+          document.getElementById('syncStatus').textContent = `Canlı: ${roomId} (boş oda)`;
+          return;
+        }
+        isRemoteApplying = true;
+        const prevTrigger = state.spinTrigger?.id;
+        state = {
+          ...state,
+          ...val,
+          participants: Array.isArray(val.participants) && val.participants.length === 7
+            ? val.participants : state.participants,
+          angles: val.angles || { country: 0, director: 0, actor: 0 }
+        };
+        document.getElementById('syncStatus').textContent = `Canlı Bağlı: ${roomId}`;
+        renderGrid();
+        renderChallengeList();
+        if (val.spinTrigger && val.spinTrigger.id !== prevTrigger) {
+          animateWheel(val.spinTrigger.cat, val.spinTrigger.targetAngle, val.spinTrigger.winner);
+        }
+        isRemoteApplying = false;
+      }, err => {
+        document.getElementById('syncStatus').textContent = `İzin/Bağlantı Hatası: ${err.message}`;
+        document.getElementById('syncStatus').style.color = '#d94b3d';
+      });
+    }
+
+    window.switchRoom = (newRoom) => {
+      const clean = (newRoom || 'sinefil-2027').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const url = new URL(location.href);
+      url.searchParams.set('oda', clean);
+      location.href = url.toString();
+    };
+
+    window.copyInviteLink = () => {
+      navigator.clipboard?.writeText(location.href);
+      alert('Davet linki kopyalandı! 7 kişiye bu linki gönder.');
+    };
+
+    function pushUpdate(extra = {}) {
+      if (isRemoteApplying) return;
+      state.item25 = document.getElementById('item25').value;
+      const payload = { ...state, ...extra };
+      set(ref(db, `rooms/${roomId}`), payload);
+      renderChallengeList();
+      drawAllWheels();
+    }
+
+    window.pushUpdate = pushUpdate;
+
+    window.updateField = (idx, field, value) => {
+      state.participants[idx][field] = field.endsWith('Mult') ? (parseFloat(value) || 0) : value;
+      pushUpdate();
+    };
+
+    window.resetParticipant = (idx) => {
+      if (!confirm(`${state.participants[idx].name} sıfırlansın mı?`)) return;
+      state.participants[idx] = emptyP(idx);
+      renderGrid();
+      pushUpdate();
+    };
+
+    window.resetAllList = () => {
+      if (!confirm('Tüm liste ve çekiliş sonuçları sıfırlansın mı?')) return;
+      state = {
+        participants: Array.from({ length: 7 }, (_, i) => emptyP(i)),
+        item25: "2027'de vizyona giren bir film",
+        winners: { country: null, director: null, actor: null },
+        angles: { country: 0, director: 0, actor: 0 },
+        spinTrigger: null
+      };
+      renderGrid();
+      pushUpdate();
+    };
+
+    function getPool(cat) {
+      const key = cat + 'Mult';
+      return state.participants
+        .map((p, i) => ({
+          name: (p.name || `${i + 1}. Kişi`).trim(),
+          value: (p[cat] || '').trim(),
+          weight: Math.max(0, Number(p[key]) || 0),
+          color: COLORS[i % COLORS.length]
+        }))
+        .filter(x => x.value && x.weight > 0);
+    }
+
+    function drawWheel(cat) {
+      const canvas = document.getElementById('canvas-' + cat);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 3;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const pool = getPool(cat);
+      if (!pool.length) {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#e6ddcc'; ctx.fill(); return;
+      }
+      const total = pool.reduce((s, x) => s + x.weight, 0);
+      let angle = state.angles[cat] || 0;
+      pool.forEach(item => {
+        const slice = (item.weight / total) * Math.PI * 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, angle, angle + slice); ctx.closePath();
+        ctx.fillStyle = item.color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle + slice / 2);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '600 10px Poppins, sans-serif';
+        ctx.fillText(item.value.slice(0, 12), r - 8, 3); ctx.restore();
+        angle += slice;
+      });
+    }
+
+    function drawAllWheels() { ['country', 'director', 'actor'].forEach(drawWheel); }
+
+    function animateWheel(cat, targetAngle, winner) {
+      const startAngle = state.angles[cat] || 0;
+      const start = performance.now(), dur = 3000;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        state.angles[cat] = startAngle + (targetAngle - startAngle) * ease;
+        drawWheel(cat);
+        if (t < 1) requestAnimationFrame(frame);
+        else {
+          state.winners[cat] = winner;
+          renderWinners();
+          renderChallengeList();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    window.spinWheel = (cat) => {
+      const pool = getPool(cat);
+      if (!pool.length) return alert(`${cat} için öneri girin.`);
+      const total = pool.reduce((s, x) => s + x.weight, 0);
+      let r = Math.random() * total, idx = 0;
+      for (; idx < pool.length - 1; idx++) { if (r < pool[idx].weight) break; r -= pool[idx].weight; }
+      let accum = 0;
+      for (let i = 0; i < idx; i++) accum += (pool[i].weight / total) * Math.PI * 2;
+      const center = accum + ((pool[idx].weight / total) * Math.PI);
+      const cur = state.angles[cat] || 0;
+      const desired = ((-Math.PI / 2 - center) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const curMod = ((cur % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const delta = (desired - curMod + Math.PI * 2) % (Math.PI * 2);
+      const targetAngle = cur + 6 * Math.PI * 2 + delta;
+
+      const trigger = { id: Date.now() + '-' + cat, cat, targetAngle, winner: pool[idx] };
+      state.winners[cat] = pool[idx];
+      pushUpdate({ winners: state.winners, spinTrigger: trigger });
+    };
+
+    window.spinAll = () => {
+      spinWheel('country');
+      setTimeout(() => spinWheel('director'), 250);
+      setTimeout(() => spinWheel('actor'), 500);
+    };
+
+    function renderGrid() {
+      const cards = state.participants.map((p, i) => `
+        <div class="p-card">
+          <div class="p-card-header">
+            <div class="p-num">${i + 1}</div>
+            <input value="${p.name || ''}" oninput="updateField(${i},'name',this.value)" />
+            <button class="btn-reset btn-xs" onclick="resetParticipant(${i})">Sıfırla</button>
+          </div>
+          <div class="draw-row">
+            <input placeholder="Ülke" value="${p.country || ''}" oninput="updateField(${i},'country',this.value)" />
+            <input type="number" step="0.1" min="0" value="${p.countryMult ?? 1}" oninput="updateField(${i},'countryMult',this.value)" />
+          </div>
+          <div class="draw-row">
+            <input placeholder="Yönetmen" value="${p.director || ''}" oninput="updateField(${i},'director',this.value)" />
+            <input type="number" step="0.1" min="0" value="${p.directorMult ?? 1}" oninput="updateField(${i},'directorMult',this.value)" />
+          </div>
+          <div class="draw-row">
+            <input placeholder="Oyuncu" value="${p.actor || ''}" oninput="updateField(${i},'actor',this.value)" />
+            <input type="number" step="0.1" min="0" value="${p.actorMult ?? 1}" oninput="updateField(${i},'actorMult',this.value)" />
+          </div>
+          <div class="prompts-box">
+            <input placeholder="Madde 1" value="${p.prompt1 || ''}" oninput="updateField(${i},'prompt1',this.value)" />
+            <input placeholder="Madde 2" value="${p.prompt2 || ''}" oninput="updateField(${i},'prompt2',this.value)" />
+            <input placeholder="Madde 3" value="${p.prompt3 || ''}" oninput="updateField(${i},'prompt3',this.value)" />
+          </div>
+        </div>
+      `).join('');
+
+      const wheels = `
+        <div class="wheels-panel-inline">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3>🎡 Çekiliş Çarkları</h3>
+            <button class="btn-primary" onclick="spinAll()">Çekiliş Yap</button>
+          </div>
+          <div class="wheels-row">
+            ${['country', 'director', 'actor'].map(cat => `
+              <div class="wheel-box">
+                <strong style="text-transform:uppercase;font-size:0.8rem;">${cat === 'country' ? 'Ülke' : cat === 'director' ? 'Yönetmen' : 'Oyuncu'}</strong>
+                <canvas class="wheel-canvas" id="canvas-${cat}" width="190" height="190"></canvas>
+                <div class="wheel-result" id="res-${cat}">Henüz çekilmedi</div>
+                <button class="btn-blue btn-xs" onclick="spinWheel('${cat}')">Çevir</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('participantsGrid').innerHTML = cards + wheels;
+      document.getElementById('item25').value = state.item25 || '';
+      drawAllWheels();
+      renderWinners();
+    }
+
+    function renderWinners() {
+      ['country', 'director', 'actor'].forEach(cat => {
+        const el = document.getElementById('res-' + cat);
+        const w = state.winners?.[cat];
+        if (el) el.innerHTML = w ? `${w.value}<br><small style="color:var(--ok)">${w.name} (${w.weight}x)</small>` : 'Henüz çekilmedi';
+      });
+    }
+
+    function renderChallengeList() {
+      const w = state.winners || {};
+      const items = [
+        { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: 'Ülke' },
+        { t: w.director ? `Bir ${w.director.value} filmi` : '[Çekiliş Bekleniyor] Yönetmen filmi', tag: 'Yönetmen' },
+        { t: w.actor ? `${w.actor.value}'ın başrolünde oynadığı bir film` : '[Çekiliş Bekleniyor] Oyuncu filmi', tag: 'Oyuncu' }
+      ];
+      state.participants.forEach((p, i) => {
+        const owner = p.name || `${i + 1}. Kişi`;
+        ['prompt1', 'prompt2', 'prompt3'].forEach((k, m) => items.push({ t: p[k] || `${owner} - Madde ${m + 1}`, tag: owner }));
+      });
+      items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus' });
+
+      document.getElementById('colLeft').innerHTML = items.slice(0, 13).map((x, i) => `<div class="challenge-item"><strong>${i + 1}.</strong><span>${x.t}</span><span class="tag">${x.tag}</span></div>`).join('');
+      document.getElementById('colRight').innerHTML = items.slice(13, 25).map((x, i) => `<div class="challenge-item"><strong>${i + 14}.</strong><span>${x.t}</span><span class="tag">${x.tag}</span></div>`).join('');
+    }
+
+    renderGrid();
+    renderChallengeList();
+  </script>
+</body>
+</html>
