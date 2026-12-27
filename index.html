@@ -53,7 +53,9 @@
       .wheels-panel-inline { grid-column: 1 / -1 !important; }
     }
     @media (max-width: 680px) { .participants-grid, .participants-grid.single-focus { grid-template-columns: 1fr; } }
-    .p-card, .wheels-panel-inline, .challenge-sheet { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .p-card, .wheels-panel-inline, .challenge-sheet, .suggestions-box, .personal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    }
     .wheels-panel-inline { grid-column: span 2; border: 2px dashed var(--blue); display: flex; flex-direction: column; justify-content: space-between; }
     .participants-grid.single-focus .wheels-panel-inline { grid-column: auto; }
     .p-card-header { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
@@ -64,7 +66,9 @@
     .fill-pill { font-size: 0.72rem; font-weight: 600; color: var(--ok); background: #eaf5ef; padding: 3px 7px; border-radius: 999px; white-space: nowrap; }
     input { width: 100%; font-family: 'Poppins', sans-serif; font-size: 0.84rem; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
     .draw-row { display: grid; grid-template-columns: 1fr 72px; gap: 6px; margin-bottom: 7px; }
-    .prompts-box { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--border); }
+    .prompts-box { display: grid; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--border); }
+    .prompt-slot { display: grid; gap: 4px; }
+    .watched-input { font-size: 0.78rem; background: var(--paper); border-style: dashed; }
     .wheels-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 720px) { .wheels-row { grid-template-columns: 1fr; } }
     .wheel-box { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
@@ -72,19 +76,32 @@
     .wheel-result { min-height: 40px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; }
     .challenge-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
     @media (max-width: 780px) { .challenge-columns { grid-template-columns: 1fr; } }
-    .challenge-item { border-bottom: 1px solid #d7cbb8; padding: 10px 4px; font-size: 0.88rem; }
-    .challenge-main { display: flex; gap: 6px; align-items: flex-start; }
-    .challenge-main.done span { text-decoration: line-through; color: var(--muted); }
+    .challenge-item { border-bottom: 1px solid #d7cbb8; padding: 9px 4px; font-size: 0.88rem; display: flex; gap: 6px; align-items: flex-start; }
+    .challenge-item.done span { text-decoration: line-through; color: var(--muted); }
     .tag { margin-left: auto; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
-    .suggestion-panel { margin-top: 7px; padding-left: 20px; display: grid; gap: 5px; }
+    .suggestions-box { margin-top: 18px; }
+    details.item-acc { border: 1px solid var(--border); border-radius: 8px; background: var(--paper); margin-bottom: 7px; overflow: hidden; }
+    details.item-acc summary {
+      list-style: none; cursor: pointer; padding: 8px 12px; font-size: 0.83rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    details.item-acc summary::-webkit-details-marker { display: none; }
+    .acc-body { padding: 10px 12px; background: #fff; border-top: 1px dashed var(--border); display: grid; gap: 8px; }
     .suggestion-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .s-chip {
       font-size: 0.73rem; background: var(--paper); border: 1px solid var(--border);
       border-radius: 999px; padding: 2px 8px; display: inline-flex; align-items: center; gap: 5px;
     }
     .s-chip button { background: none; color: var(--ok); padding: 0; font-size: 0.72rem; }
-    .s-form { display: grid; grid-template-columns: 110px 1fr auto; gap: 5px; }
-    @media (max-width: 520px) { .s-form { grid-template-columns: 1fr; } }
+    .s-form { display: grid; grid-template-columns: 120px 1fr auto; gap: 6px; }
+    @media (max-width: 560px) { .s-form { grid-template-columns: 1fr; } }
+    .personal-box { margin-top: 18px; border-left: 4px solid var(--gold); }
+    .watchlist-list { margin-top: 8px; display: grid; gap: 6px; }
+    .watchlist-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--paper); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 0.83rem;
+    }
+    .watchlist-row.done span { text-decoration: line-through; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -122,6 +139,20 @@
           <div id="colRight"></div>
         </div>
       </section>
+
+      <section class="suggestions-box">
+        <h3 style="margin-bottom:10px;">💬 Madde Bazlı Film Önerileri (Aç / Kapat)</h3>
+        <div id="suggestionsAccordion"></div>
+      </section>
+
+      <section id="personalWatchlistSection" class="personal-box" style="display:none;">
+        <h3 id="watchlistTitle">🎬 İzlemeyi Düşündüklerim</h3>
+        <div class="s-form" style="margin-top:8px; grid-template-columns: 1fr auto;">
+          <input id="watchlistInput" placeholder="İzlemeyi düşündüğün filmi yaz..." />
+          <button class="btn-blue btn-xs" onclick="addWatchlistItem()">Listeye Ekle</button>
+        </div>
+        <div id="watchlistItems" class="watchlist-list"></div>
+      </section>
     </div>
   </div>
 
@@ -150,7 +181,8 @@
       orderNo: i + 1,
       name: `${i + 1}. Kişi`, country: '', countryMult: 1,
       director: '', directorMult: 1, actor: '', actorMult: 1,
-      prompt1: '', prompt2: '', prompt3: ''
+      prompt1: '', prompt2: '', prompt3: '',
+      watched1: '', watched2: '', watched3: ''
     });
 
     let state = {
@@ -160,10 +192,12 @@
       angles: { country: 0, director: 0, actor: 0 },
       suggestions: {},
       checked: {},
+      watchlists: {},
       spinTrigger: null
     };
 
     let activeView = 'all'; // 'all' veya 0..6
+    const openAccordions = new Set();
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (e) {}
     const db = getDatabase(app);
@@ -207,7 +241,7 @@
         const val = snap.val();
         if (!val) {
           document.getElementById('syncStatus').textContent = `Canlı: ${roomId} (boş oda)`;
-          if (!gridBuilt) { renderTabs(); buildGrid(); renderChallengeList(); }
+          if (!gridBuilt) { renderTabs(); buildGrid(); renderChallengeList(); renderSuggestionsAccordion(); renderWatchlist(); }
           return;
         }
         isRemoteApplying = true;
@@ -218,7 +252,8 @@
           participants: normalizeParticipants(val.participants),
           angles: val.angles || { country: 0, director: 0, actor: 0 },
           suggestions: val.suggestions || {},
-          checked: val.checked || {}
+          checked: val.checked || {},
+          watchlists: val.watchlists || {}
         };
         document.getElementById('syncStatus').textContent = `Canlı Bağlı: ${roomId}`;
 
@@ -230,6 +265,8 @@
         }
         renderWinners();
         renderChallengeList();
+        renderSuggestionsAccordion();
+        renderWatchlist();
         drawAllWheels();
 
         if (val.spinTrigger && val.spinTrigger.id !== prevTrigger) {
@@ -257,6 +294,7 @@
       activeView = view;
       renderTabs();
       buildGrid();
+      renderWatchlist();
     };
 
     function syncInputsFromState() {
@@ -273,7 +311,10 @@
           actorMult: p.actorMult ?? 1,
           prompt1: p.prompt1 ?? '',
           prompt2: p.prompt2 ?? '',
-          prompt3: p.prompt3 ?? ''
+          prompt3: p.prompt3 ?? '',
+          watched1: p.watched1 ?? '',
+          watched2: p.watched2 ?? '',
+          watched3: p.watched3 ?? ''
         };
         Object.entries(map).forEach(([field, val]) => {
           const el = document.querySelector(`[data-p="${i}"][data-f="${field}"]`);
@@ -315,6 +356,7 @@
       set(ref(db, `rooms/${roomId}`), payload);
       renderTabs();
       renderChallengeList();
+      renderSuggestionsAccordion();
       drawAllWheels();
     }
 
@@ -323,7 +365,6 @@
       clearTimeout(pushTimer);
       renderTabs();
       renderChallengeList();
-      drawAllWheels();
       pushTimer = setTimeout(() => pushUpdate(extra), 250);
     }
 
@@ -358,10 +399,16 @@
         angles: { country: 0, director: 0, actor: 0 },
         suggestions: {},
         checked: {},
+        watchlists: {},
         spinTrigger: null
       };
       buildGrid();
       pushUpdate();
+    };
+
+    window.toggleAccordion = (idx, isOpen) => {
+      if (isOpen) openAccordions.add(idx);
+      else openAccordions.delete(idx);
     };
 
     window.addSuggestion = (itemIdx) => {
@@ -374,6 +421,7 @@
       const list = Array.isArray(state.suggestions[key]) ? state.suggestions[key] : [];
       list.push({ by, movie });
       state.suggestions[key] = list;
+      openAccordions.add(itemIdx);
       movieInput.value = '';
       pushUpdate();
     };
@@ -388,6 +436,41 @@
       const key = String(itemIdx);
       state.checked[key] = !state.checked[key];
       pushUpdate();
+    };
+
+    window.addWatchlistItem = () => {
+      if (activeView === 'all') return;
+      const input = document.getElementById('watchlistInput');
+      const title = (input?.value || '').trim();
+      if (!title) return;
+      const key = String(activeView);
+      const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
+      list.push({ title, done: false });
+      state.watchlists[key] = list;
+      input.value = '';
+      pushUpdate();
+      renderWatchlist();
+    };
+
+    window.toggleWatchlistItem = (itemIdx) => {
+      if (activeView === 'all') return;
+      const key = String(activeView);
+      const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
+      if (!list[itemIdx]) return;
+      list[itemIdx].done = !list[itemIdx].done;
+      state.watchlists[key] = list;
+      pushUpdate();
+      renderWatchlist();
+    };
+
+    window.removeWatchlistItem = (itemIdx) => {
+      if (activeView === 'all') return;
+      const key = String(activeView);
+      const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
+      list.splice(itemIdx, 1);
+      state.watchlists[key] = list;
+      pushUpdate();
+      renderWatchlist();
     };
 
     function getPool(cat) {
@@ -442,6 +525,7 @@
           state.winners[cat] = winner;
           renderWinners();
           renderChallengeList();
+          renderSuggestionsAccordion();
         }
       }
       requestAnimationFrame(frame);
@@ -476,14 +560,26 @@
 
     function buildGrid() {
       const gridEl = document.getElementById('participantsGrid');
-      const entries = activeView === 'all'
-        ? state.participants.map((p, i) => ({ p, i }))
-        : [{ p: state.participants[activeView], i: activeView }];
+      const isPersonal = activeView !== 'all';
+      const entries = isPersonal
+        ? [{ p: state.participants[activeView], i: activeView }]
+        : state.participants.map((p, i) => ({ p, i }));
 
-      gridEl.classList.toggle('single-focus', activeView !== 'all');
+      gridEl.classList.toggle('single-focus', isPersonal);
 
       const cards = entries.map(({ p, i }) => {
         const filled = countFilledPrompts(p);
+        const watchedBlocks = isPersonal ? [1, 2, 3].map(n => `
+          <div class="prompt-slot">
+            <input data-p="${i}" data-f="prompt${n}" placeholder="Madde ${n}" value="${escapeAttr(p[`prompt${n}`] || '')}" oninput="updateField(${i},'prompt${n}',this.value)" />
+            <input class="watched-input" data-p="${i}" data-f="watched${n}" placeholder="İzlenen film (Madde ${n})" value="${escapeAttr(p[`watched${n}`] || '')}" oninput="updateField(${i},'watched${n}',this.value)" />
+          </div>
+        `).join('') : `
+          <input data-p="${i}" data-f="prompt1" placeholder="Madde 1" value="${escapeAttr(p.prompt1 || '')}" oninput="updateField(${i},'prompt1',this.value)" />
+          <input data-p="${i}" data-f="prompt2" placeholder="Madde 2" value="${escapeAttr(p.prompt2 || '')}" oninput="updateField(${i},'prompt2',this.value)" />
+          <input data-p="${i}" data-f="prompt3" placeholder="Madde 3" value="${escapeAttr(p.prompt3 || '')}" oninput="updateField(${i},'prompt3',this.value)" />
+        `;
+
         return `
           <div class="p-card">
             <div class="p-card-header">
@@ -506,11 +602,7 @@
               <input data-p="${i}" data-f="actor" placeholder="Oyuncu" value="${escapeAttr(p.actor || '')}" oninput="updateField(${i},'actor',this.value)" />
               <input data-p="${i}" data-f="actorMult" type="number" step="0.1" min="0" value="${p.actorMult ?? 1}" oninput="updateField(${i},'actorMult',this.value)" />
             </div>
-            <div class="prompts-box">
-              <input data-p="${i}" data-f="prompt1" placeholder="Madde 1" value="${escapeAttr(p.prompt1 || '')}" oninput="updateField(${i},'prompt1',this.value)" />
-              <input data-p="${i}" data-f="prompt2" placeholder="Madde 2" value="${escapeAttr(p.prompt2 || '')}" oninput="updateField(${i},'prompt2',this.value)" />
-              <input data-p="${i}" data-f="prompt3" placeholder="Madde 3" value="${escapeAttr(p.prompt3 || '')}" oninput="updateField(${i},'prompt3',this.value)" />
-            </div>
+            <div class="prompts-box">${watchedBlocks}</div>
           </div>
         `;
       }).join('');
@@ -548,7 +640,7 @@
       });
     }
 
-    function renderChallengeList() {
+    function getChallengeItems() {
       const w = state.winners || {};
       const items = [
         { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: 'Ülke', slotIdx: null, key: null },
@@ -566,10 +658,31 @@
         }));
       });
       items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus', slotIdx: null, key: null });
+      return items;
+    }
 
+    function renderChallengeList() {
+      const items = getChallengeItems();
       const renderItem = (x, idx) => {
         const isDone = !!state.checked?.[String(idx)];
+        return `
+          <div class="challenge-item ${isDone ? 'done' : ''}">
+            <input type="checkbox" style="width:auto;margin-top:3px;" ${isDone ? 'checked' : ''} onchange="toggleChecked(${idx})" />
+            <strong>${idx + 1}.</strong>
+            <span>${escapeAttr(x.t)}</span>
+            <span class="tag">${escapeAttr(x.tag)}</span>
+          </div>
+        `;
+      };
+      document.getElementById('colLeft').innerHTML = items.slice(0, 13).map((x, i) => renderItem(x, i)).join('');
+      document.getElementById('colRight').innerHTML = items.slice(13, 25).map((x, i) => renderItem(x, i + 13)).join('');
+    }
+
+    function renderSuggestionsAccordion() {
+      const items = getChallengeItems();
+      const html = items.map((x, idx) => {
         const sugs = Array.isArray(state.suggestions?.[String(idx)]) ? state.suggestions[String(idx)] : [];
+        const isOpen = openAccordions.has(idx) ? 'open' : '';
         const chipsHtml = sugs.map(s => {
           const canApply = x.slotIdx !== null && x.key;
           const applyBtn = canApply
@@ -579,32 +692,53 @@
         }).join('');
 
         return `
-          <div class="challenge-item">
-            <div class="challenge-main ${isDone ? 'done' : ''}">
-              <input type="checkbox" style="width:auto;margin-top:3px;" ${isDone ? 'checked' : ''} onchange="toggleChecked(${idx})" />
-              <strong>${idx + 1}.</strong>
-              <span>${escapeAttr(x.t)}</span>
-              <span class="tag">${escapeAttr(x.tag)}</span>
-            </div>
-            <div class="suggestion-panel">
-              ${chipsHtml ? `<div class="suggestion-chips">${chipsHtml}</div>` : ''}
+          <details class="item-acc" ${isOpen} ontoggle="toggleAccordion(${idx}, this.open)">
+            <summary>
+              <span>${idx + 1}. ${escapeAttr(x.t)}</span>
+              <span class="tag">${sugs.length} öneri</span>
+            </summary>
+            <div class="acc-body">
+              ${chipsHtml ? `<div class="suggestion-chips">${chipsHtml}</div>` : '<small style="color:var(--muted)">Henüz öneri yok.</small>'}
               <div class="s-form">
                 <input id="sug-by-${idx}" placeholder="Öneren" />
                 <input id="sug-movie-${idx}" placeholder="Bu madde için film öner..." />
                 <button class="btn-outline btn-xs" onclick="addSuggestion(${idx})">Öner</button>
               </div>
             </div>
-          </div>
+          </details>
         `;
-      };
+      }).join('');
+      document.getElementById('suggestionsAccordion').innerHTML = html;
+    }
 
-      document.getElementById('colLeft').innerHTML = items.slice(0, 13).map((x, i) => renderItem(x, i)).join('');
-      document.getElementById('colRight').innerHTML = items.slice(13, 25).map((x, i) => renderItem(x, i + 13)).join('');
+    function renderWatchlist() {
+      const sec = document.getElementById('personalWatchlistSection');
+      if (activeView === 'all') {
+        sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = 'block';
+      const p = state.participants[activeView];
+      document.getElementById('watchlistTitle').textContent = `🎬 ${p?.name || `${activeView + 1}. Kişi`} — İzlemeyi Düşündüklerim`;
+      const list = Array.isArray(state.watchlists?.[String(activeView)]) ? state.watchlists[String(activeView)] : [];
+      document.getElementById('watchlistItems').innerHTML = list.length
+        ? list.map((item, idx) => `
+            <div class="watchlist-row ${item.done ? 'done' : ''}">
+              <label style="display:flex;gap:8px;align-items:center;cursor:pointer;">
+                <input type="checkbox" style="width:auto;" ${item.done ? 'checked' : ''} onchange="toggleWatchlistItem(${idx})" />
+                <span>${escapeAttr(item.title)}</span>
+              </label>
+              <button class="btn-reset btn-xs" onclick="removeWatchlistItem(${idx})">Sil</button>
+            </div>
+          `).join('')
+        : '<small style="color:var(--muted)">Henüz film eklenmemiş.</small>';
     }
 
     renderTabs();
     buildGrid();
     renderChallengeList();
+    renderSuggestionsAccordion();
+    renderWatchlist();
   </script>
 </body>
 </html>
