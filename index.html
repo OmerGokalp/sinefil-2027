@@ -63,7 +63,6 @@
       width: 46px !important; height: 30px; border-radius: 8px; background: var(--blue) !important; color: #fff !important;
       font-size: 0.85rem; font-weight: 700; text-align: center; padding: 2px 4px !important; border: none !important; flex-shrink: 0;
     }
-    .fill-pill { font-size: 0.72rem; font-weight: 600; color: var(--ok); background: #eaf5ef; padding: 3px 7px; border-radius: 999px; white-space: nowrap; }
     input { width: 100%; font-family: 'Poppins', sans-serif; font-size: 0.84rem; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
     .draw-row { display: grid; grid-template-columns: 1fr 72px; gap: 6px; margin-bottom: 7px; }
     .prompts-box { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--border); }
@@ -107,9 +106,7 @@
     .sug-movie { font-size: 0.84rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
     .sug-meta { margin-top: 4px; display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); }
     .sug-author { background: #e8f1f8; color: #2b5f82; padding: 1px 7px; border-radius: 999px; font-weight: 600; }
-    .sug-actions { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .sug-apply { background: #eaf5ef; color: var(--ok); border: 1px solid #bfe0ce; padding: 2px 7px; font-size: 0.72rem; border-radius: 6px; }
-    .sug-del { background: #fbeae8; color: var(--red); border: 1px solid #ecc2bd; padding: 2px 6px; font-size: 0.72rem; border-radius: 6px; }
+    .sug-del { background: #fbeae8; color: var(--red); border: 1px solid #ecc2bd; padding: 2px 6px; font-size: 0.72rem; border-radius: 6px; flex-shrink: 0; }
     .s-form { display: grid; grid-template-columns: 150px 1fr auto; gap: 7px; }
     @media (max-width: 600px) { .s-form { grid-template-columns: 1fr; } }
     .personal-box { border-left: 4px solid var(--gold); }
@@ -215,14 +212,14 @@
       item25: "2027'de vizyona giren bir film",
       winners: { country: null, director: null, actor: null },
       angles: { country: 0, director: 0, actor: 0 },
-      suggestions: {},    // { [itemIdx]: [{ by, movie }] }
-      memberChecks: {},   // { [slotIdx]: { [itemIdx]: true } }
-      memberWatched: {},  // { [slotIdx]: { [itemIdx]: "Film adı" } }
-      watchlists: {},     // { [slotIdx]: [{ title, done }] }
+      suggestions: {},
+      memberChecks: {},
+      memberWatched: {},
+      watchlists: {},
       spinTrigger: null
     };
 
-    let activeView = 'all'; // 'all' veya 0..6
+    let activeView = 'all';
     const openAccordions = new Set();
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (e) {}
@@ -242,21 +239,23 @@
 
     function normalizeParticipants(arr) {
       const base = Array.isArray(arr) && arr.length === 7 ? arr : state.participants;
-      return base.map((p, i) => ({
-        ...emptyP(i),
-        ...p,
-        orderNo: Number.isFinite(Number(p?.orderNo)) && Number(p.orderNo) > 0 ? Number(p.orderNo) : i + 1
-      }));
+      return base.map((p, i) => {
+        const merged = {
+          ...emptyP(i),
+          ...p,
+          orderNo: Number.isFinite(Number(p?.orderNo)) && Number(p.orderNo) > 0 ? Number(p.orderNo) : i + 1
+        };
+        if (typeof merged.prompt1 === 'string' && merged.prompt1.trim().toLowerCase() === 'dune part three') {
+          merged.prompt1 = '';
+        }
+        return merged;
+      });
     }
 
     function getOrderedParticipants() {
       return state.participants
         .map((p, slotIdx) => ({ p, slotIdx }))
         .sort((a, b) => (a.p.orderNo - b.p.orderNo) || (a.slotIdx - b.slotIdx));
-    }
-
-    function countFilledPrompts(p) {
-      return ['prompt1', 'prompt2', 'prompt3'].filter(k => (p[k] || '').trim().length > 0).length;
     }
 
     function countMemberTicks(slotIdx) {
@@ -325,7 +324,7 @@
       const allBtn = `<button class="tab-btn ${activeView === 'all' ? 'active' : ''}" onclick="setView('all')">Tüm Oda</button>`;
       const memberBtns = getOrderedParticipants().map(({ p, slotIdx }) => {
         const label = (p.name || `${p.orderNo}. Kişi`).trim();
-        const badge = activeView === 'all' ? '' : ` <span class="tab-badge">✓ ${countMemberTicks(slotIdx)}/25</span>`;
+        const badge = ` <span class="tab-badge">✓ ${countMemberTicks(slotIdx)}/25</span>`;
         return `<button class="tab-btn ${activeView === slotIdx ? 'active' : ''}" onclick="setView(${slotIdx})">#${p.orderNo} ${escapeAttr(label)}${badge}</button>`;
       }).join('');
       document.getElementById('memberTabs').innerHTML = allBtn + memberBtns;
@@ -514,12 +513,6 @@
       pushUpdate();
     };
 
-    window.applySuggestionToPrompt = (slotIdx, promptKey, movieTitle) => {
-      state.participants[slotIdx][promptKey] = movieTitle;
-      buildGrid();
-      pushUpdate();
-    };
-
     window.addWatchlistItem = () => {
       if (activeView === 'all') return;
       const input = document.getElementById('watchlistInput');
@@ -650,38 +643,34 @@
 
       gridEl.classList.toggle('single-focus', isPersonal);
 
-      const cards = entries.map(({ p, i }) => {
-        const filled = countFilledPrompts(p);
-        return `
-          <div class="p-card">
-            <div class="p-card-header">
-              <input class="p-num-input" type="number" min="1" max="99" title="Katılımcı numarası"
-                data-p="${i}" data-f="orderNo" value="${escapeAttr(p.orderNo ?? (i + 1))}"
-                oninput="updateField(${i},'orderNo',this.value)" />
-              <input data-p="${i}" data-f="name" placeholder="İsim" value="${escapeAttr(p.name || '')}" oninput="updateField(${i},'name',this.value)" />
-              <span class="fill-pill">${filled}/3 dolu</span>
-              <button class="btn-reset btn-xs" onclick="resetParticipant(${i})">Sıfırla</button>
-            </div>
-            <div class="draw-row">
-              <input data-p="${i}" data-f="country" placeholder="Ülke" value="${escapeAttr(p.country || '')}" oninput="updateField(${i},'country',this.value)" />
-              <input data-p="${i}" data-f="countryMult" type="number" step="0.1" min="0" value="${p.countryMult ?? 1}" oninput="updateField(${i},'countryMult',this.value)" />
-            </div>
-            <div class="draw-row">
-              <input data-p="${i}" data-f="director" placeholder="Yönetmen" value="${escapeAttr(p.director || '')}" oninput="updateField(${i},'director',this.value)" />
-              <input data-p="${i}" data-f="directorMult" type="number" step="0.1" min="0" value="${p.directorMult ?? 1}" oninput="updateField(${i},'directorMult',this.value)" />
-            </div>
-            <div class="draw-row">
-              <input data-p="${i}" data-f="actor" placeholder="Oyuncu" value="${escapeAttr(p.actor || '')}" oninput="updateField(${i},'actor',this.value)" />
-              <input data-p="${i}" data-f="actorMult" type="number" step="0.1" min="0" value="${p.actorMult ?? 1}" oninput="updateField(${i},'actorMult',this.value)" />
-            </div>
-            <div class="prompts-box">
-              <input data-p="${i}" data-f="prompt1" placeholder="Madde 1" value="${escapeAttr(p.prompt1 || '')}" oninput="updateField(${i},'prompt1',this.value)" />
-              <input data-p="${i}" data-f="prompt2" placeholder="Madde 2" value="${escapeAttr(p.prompt2 || '')}" oninput="updateField(${i},'prompt2',this.value)" />
-              <input data-p="${i}" data-f="prompt3" placeholder="Madde 3" value="${escapeAttr(p.prompt3 || '')}" oninput="updateField(${i},'prompt3',this.value)" />
-            </div>
+      const cards = entries.map(({ p, i }) => `
+        <div class="p-card">
+          <div class="p-card-header">
+            <input class="p-num-input" type="number" min="1" max="99" title="Katılımcı numarası"
+              data-p="${i}" data-f="orderNo" value="${escapeAttr(p.orderNo ?? (i + 1))}"
+              oninput="updateField(${i},'orderNo',this.value)" />
+            <input data-p="${i}" data-f="name" placeholder="İsim" value="${escapeAttr(p.name || '')}" oninput="updateField(${i},'name',this.value)" />
+            <button class="btn-reset btn-xs" onclick="resetParticipant(${i})">Sıfırla</button>
           </div>
-        `;
-      }).join('');
+          <div class="draw-row">
+            <input data-p="${i}" data-f="country" placeholder="Ülke" value="${escapeAttr(p.country || '')}" oninput="updateField(${i},'country',this.value)" />
+            <input data-p="${i}" data-f="countryMult" type="number" step="0.1" min="0" value="${p.countryMult ?? 1}" oninput="updateField(${i},'countryMult',this.value)" />
+          </div>
+          <div class="draw-row">
+            <input data-p="${i}" data-f="director" placeholder="Yönetmen" value="${escapeAttr(p.director || '')}" oninput="updateField(${i},'director',this.value)" />
+            <input data-p="${i}" data-f="directorMult" type="number" step="0.1" min="0" value="${p.directorMult ?? 1}" oninput="updateField(${i},'directorMult',this.value)" />
+          </div>
+          <div class="draw-row">
+            <input data-p="${i}" data-f="actor" placeholder="Oyuncu" value="${escapeAttr(p.actor || '')}" oninput="updateField(${i},'actor',this.value)" />
+            <input data-p="${i}" data-f="actorMult" type="number" step="0.1" min="0" value="${p.actorMult ?? 1}" oninput="updateField(${i},'actorMult',this.value)" />
+          </div>
+          <div class="prompts-box">
+            <input data-p="${i}" data-f="prompt1" placeholder="Madde 1" value="${escapeAttr(p.prompt1 || '')}" oninput="updateField(${i},'prompt1',this.value)" />
+            <input data-p="${i}" data-f="prompt2" placeholder="Madde 2" value="${escapeAttr(p.prompt2 || '')}" oninput="updateField(${i},'prompt2',this.value)" />
+            <input data-p="${i}" data-f="prompt3" placeholder="Madde 3" value="${escapeAttr(p.prompt3 || '')}" oninput="updateField(${i},'prompt3',this.value)" />
+          </div>
+        </div>
+      `).join('');
 
       const wheels = `
         <div class="wheels-panel-inline">
@@ -719,21 +708,19 @@
     function getChallengeItems() {
       const w = state.winners || {};
       const items = [
-        { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: 'Ülke', slotIdx: null, key: null },
-        { t: w.director ? `Bir ${w.director.value} filmi` : '[Çekiliş Bekleniyor] Yönetmen filmi', tag: 'Yönetmen', slotIdx: null, key: null },
-        { t: w.actor ? `${w.actor.value}'ın başrolünde oynadığı bir film` : '[Çekiliş Bekleniyor] Oyuncu filmi', tag: 'Oyuncu', slotIdx: null, key: null }
+        { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: 'Ülke' },
+        { t: w.director ? `Bir ${w.director.value} filmi` : '[Çekiliş Bekleniyor] Yönetmen filmi', tag: 'Yönetmen' },
+        { t: w.actor ? `${w.actor.value}'ın başrolünde oynadığı bir film` : '[Çekiliş Bekleniyor] Oyuncu filmi', tag: 'Oyuncu' }
       ];
       getOrderedParticipants().forEach(({ p, slotIdx }) => {
         const num = p.orderNo ?? (slotIdx + 1);
         const owner = p.name || `${num}. Kişi`;
         ['prompt1', 'prompt2', 'prompt3'].forEach((k, m) => items.push({
           t: p[k] || `${owner} - Madde ${m + 1}`,
-          tag: `#${num} ${owner}`,
-          slotIdx,
-          key: k
+          tag: `#${num} ${owner}`
         }));
       });
-      items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus', slotIdx: null, key: null });
+      items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus' });
       return items;
     }
 
@@ -801,24 +788,15 @@
       const html = items.map((x, idx) => {
         const sugs = Array.isArray(state.suggestions?.[String(idx)]) ? state.suggestions[String(idx)] : [];
         const isOpen = openAccordions.has(idx);
-        const cardsHtml = sugs.map((s, sIdx) => {
-          const canApply = x.slotIdx !== null && x.key;
-          const applyBtn = canApply
-            ? `<button class="sug-apply" title="Bu maddeye yaz" onclick="applySuggestionToPrompt(${x.slotIdx},'${x.key}','${escapeAttr(s.movie)}')">✓ Al</button>`
-            : '';
-          return `
-            <div class="sug-card">
-              <div>
-                <div class="sug-movie">${escapeAttr(s.movie)}</div>
-                <div class="sug-meta"><span class="sug-author">Öneren: ${escapeAttr(s.by || 'Anonim')}</span></div>
-              </div>
-              <div class="sug-actions">
-                ${applyBtn}
-                <button class="sug-del" title="Öneriyi sil" onclick="removeSuggestion(${idx}, ${sIdx})">×</button>
-              </div>
+        const cardsHtml = sugs.map((s, sIdx) => `
+          <div class="sug-card">
+            <div>
+              <div class="sug-movie">${escapeAttr(s.movie)}</div>
+              <div class="sug-meta"><span class="sug-author">Öneren: ${escapeAttr(s.by || 'Anonim')}</span></div>
             </div>
-          `;
-        }).join('');
+            <button class="sug-del" title="Öneriyi sil" onclick="removeSuggestion(${idx}, ${sIdx})">×</button>
+          </div>
+        `).join('');
 
         return `
           <details class="item-acc" ${isOpen ? 'open' : ''} ontoggle="toggleAccordion(${idx}, this.open)">
