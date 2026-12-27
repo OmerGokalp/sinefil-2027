@@ -29,11 +29,37 @@
       box-shadow: 0 12px 35px rgba(0,0,0,0.24);
     }
     .paper { background: var(--paper); border-radius: 8px; padding: 26px 30px 34px; }
-    header { text-align: center; padding-bottom: 16px; border-bottom: 2px dashed var(--border); margin-bottom: 16px; }
+    header { text-align: center; padding-bottom: 16px; border-bottom: 2px dashed var(--border); margin-bottom: 14px; }
     header h1 { font-family: 'Pacifico', cursive; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; }
+    .countdown-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(217,75,61,0.12), rgba(82,153,199,0.12));
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; margin-bottom: 12px;
+    }
+    .countdown-title { font-size: 0.84rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .countdown-units { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cd-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 4px 10px; min-width: 64px; text-align: center;
+    }
+    .cd-num { display: block; font-size: 0.96rem; font-weight: 700; color: var(--red); line-height: 1.15; }
+    .cd-lbl { font-size: 0.64rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .room-bar, .stats-strip, .member-tabs {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+    }
+    .trust-shame-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(217,75,61,0.09); border: 1px solid rgba(217,75,61,0.35); border-left: 5px solid var(--red);
+      border-radius: 10px; padding: 9px 14px; margin-bottom: 12px; font-size: 0.8rem;
+    }
+    .trust-shame-strip.all-signed {
+      background: rgba(46,125,82,0.1); border-color: rgba(46,125,82,0.35); border-left-color: var(--ok);
+    }
+    .trust-shame-names { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .shame-pill {
+      background: var(--card); border: 1px solid rgba(217,75,61,0.35); color: var(--red);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
     }
     .stats-strip { justify-content: flex-start; gap: 10px; font-size: 0.78rem; color: var(--muted); }
     .stats-btn { background: none; border: none; color: inherit; font: inherit; padding: 0; cursor: pointer; text-decoration: underline dotted; }
@@ -59,6 +85,7 @@
     }
     .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
     .tab-btn.wheels-tab.active { background: var(--gold); color: #1b1e24; border-color: var(--gold); }
+    .tab-btn.trust-tab.active { background: var(--ok); color: #fff; border-color: var(--ok); }
     .tab-badge { font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; background: var(--badge-bg); }
     .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); }
     .mini-award { font-size: 0.66rem; padding: 1px 5px; border-radius: 999px; background: rgba(201,151,54,0.22); color: var(--gold); }
@@ -68,18 +95,38 @@
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-gold { background: var(--gold); color: #1b1e24; }
     .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--ink); }
+    .btn-restore:not(:disabled) { background: rgba(46,125,82,0.14); color: var(--ok); border-color: rgba(46,125,82,0.45); }
     .btn-reset { background: rgba(217,75,61,0.14); color: var(--red); border: 1px solid rgba(217,75,61,0.35); }
     .btn-xs { padding: 4px 8px; font-size: 0.74rem; border-radius: 6px; }
-    .participants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .participants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; margin-bottom: 14px; }
     .participants-grid.single-focus { grid-template-columns: minmax(320px, 520px) 1fr; }
     @media (max-width: 1020px) {
       .participants-grid, .participants-grid.single-focus { grid-template-columns: repeat(2, 1fr); }
       .wheels-panel-inline { grid-column: 1 / -1 !important; }
     }
     @media (max-width: 680px) { .participants-grid, .participants-grid.single-focus { grid-template-columns: 1fr; } }
-    .p-card, .wheels-panel-inline, .challenge-sheet, .panel-box, .fun-wheel-card {
+    .p-card, .wheels-panel-inline, .challenge-sheet, .panel-box, .fun-wheel-card, .trust-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
     }
+    .trust-banner {
+      border-left: 5px solid var(--ok);
+      background: linear-gradient(135deg, var(--card), var(--paper));
+      padding: 18px 20px; margin-bottom: 16px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .trust-banner h2 { font-family: 'Pacifico', cursive; font-weight: 400; font-size: 1.7rem; margin-bottom: 6px; }
+    .trust-banner p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .sig-pad-wrap {
+      position: relative; border: 1.5px dashed var(--border); border-radius: 10px;
+      background: var(--paper); overflow: hidden; margin: 8px 0;
+    }
+    .sig-canvas { width: 100%; height: 112px; display: block; touch-action: none; cursor: crosshair; }
+    .sig-line {
+      position: absolute; left: 14px; right: 14px; bottom: 20px; height: 1px;
+      background: var(--border); pointer-events: none; opacity: 0.7;
+    }
+    .sig-status { font-size: 0.72rem; color: var(--muted); }
+    .sig-status.signed { color: var(--ok); font-weight: 600; }
     .wheels-panel-inline { grid-column: span 2; border: 2px dashed var(--blue); display: flex; flex-direction: column; justify-content: space-between; }
     .participants-grid.single-focus .wheels-panel-inline { grid-column: auto; }
     .p-card-header { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
@@ -91,6 +138,7 @@
       width: 100%; font-family: 'Poppins', sans-serif; font-size: 0.84rem; padding: 6px 9px;
       border: 1px solid var(--border); border-radius: 6px; background: var(--input-bg); color: var(--ink);
     }
+    input:disabled { opacity: 0.72; cursor: not-allowed; background: var(--paper); }
     .draw-row { display: grid; grid-template-columns: 1fr 72px; gap: 6px; margin-bottom: 7px; }
     .prompts-box { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--border); }
     .wheels-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -103,19 +151,26 @@
       border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 14px solid var(--red);
     }
     .wheel-result {
-      min-height: 44px; background: var(--card); border: 1px solid var(--border);
+      min-height: 54px; background: var(--card); border: 1px solid var(--border);
       border-radius: 8px; padding: 7px 9px; font-size: 0.82rem; font-weight: 600; margin-bottom: 8px;
-      display: flex; flex-direction: column; justify-content: center; gap: 2px;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+    }
+    .wheel-result-prompt {
+      display: inline-block; width: fit-content; max-width: 100%; margin: 0 auto;
+      background: var(--pill-bg); color: var(--pill-ink); padding: 1px 8px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .fun-wheels-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
     @media (max-width: 960px) { .fun-wheels-grid { grid-template-columns: 1fr; } }
     .checklist-scroll {
       max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--paper); padding: 6px; display: grid; gap: 4px;
+      background: var(--paper); padding: 6px; display: grid; gap: 4px; margin-top: 6px;
     }
     .check-item { display: flex; align-items: flex-start; gap: 7px; font-size: 0.78rem; padding: 4px 6px; border-radius: 6px; cursor: pointer; background: var(--card); }
     .check-item input { width: auto; margin-top: 3px; }
+    .check-item.is-excluded span { text-decoration: line-through; opacity: 0.65; }
     .history-log { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.74rem; }
+    .wheel-hint { color: var(--muted); font-size: 0.72rem; margin-top: 4px; }
     .challenge-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
     @media (max-width: 780px) { .challenge-columns { grid-template-columns: 1fr; } }
     .challenge-item { border-bottom: 1px solid var(--border); padding: 9px 4px; font-size: 0.88rem; display: flex; gap: 6px; align-items: flex-start; }
@@ -140,10 +195,30 @@
     .summary-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .toggle-icon { font-size: 0.72rem; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; }
     .acc-body { padding: 12px; background: var(--card); border-top: 1px dashed var(--border); display: grid; gap: 10px; }
+    .search-group { margin-bottom: 14px; }
+    .search-group-title { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
     .suggestion-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
     .sug-card {
       background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--blue);
       border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .sug-card.is-match {
+      border-color: var(--gold); border-left-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(201,151,54,0.28);
+    }
+    .sug-item-pill {
+      display: inline-block; width: fit-content; max-width: 100%;
+      background: var(--paper-dark); border: 1px solid var(--border); color: var(--muted);
+      padding: 2px 7px; border-radius: 999px; font-size: 0.69rem; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    mark.sug-mark {
+      background: rgba(227,168,59,0.38); color: var(--ink);
+      padding: 0 2px; border-radius: 3px; font-weight: 700;
+    }
+    .sug-summary {
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
     }
     .sug-movie { font-size: 0.84rem; font-weight: 600; line-height: 1.3; }
     .sug-meta { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.72rem; color: var(--muted); }
@@ -151,6 +226,12 @@
     .sug-transfer-row { display: flex; gap: 5px; align-items: center; justify-content: space-between; }
     .sug-transfer-row select { width: auto; min-width: 110px; font-size: 0.72rem; padding: 3px 6px; }
     .meta-pill { background: var(--meta-pill-bg); color: var(--meta-pill-ink); padding: 1px 7px; border-radius: 999px; font-weight: 500; }
+    .prompt-pill { background: var(--pill-bg); color: var(--pill-ink); padding: 1px 7px; border-radius: 999px; font-weight: 600; }
+    .archive-divider {
+      margin-top: 24px; padding-top: 14px; border-top: 2px dashed var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      color: var(--muted); font-size: 0.82rem;
+    }
     .toast-msg {
       position: fixed; bottom: 20px; right: 20px; z-index: 999;
       background: var(--ink); color: var(--card); padding: 9px 14px; border-radius: 9px;
@@ -164,21 +245,31 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--paper); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 0.83rem;
     }
-    .watchlist-info { display: flex; flex-direction: column; gap: 2px; }
+    .watchlist-info { display: flex; flex-direction: column; gap: 3px; }
     .watchlist-sub { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.72rem; color: var(--muted); }
     .watchlist-row.done .watchlist-title { text-decoration: line-through; color: var(--muted); }
-    .p-form { display: grid; grid-template-columns: 1.2fr 0.9fr 76px 86px 96px 1fr auto; gap: 6px; }
-    @media (max-width: 920px) { .p-form { grid-template-columns: 1fr 1fr; } }
+    .p-form { display: grid; grid-template-columns: 1.2fr 1.1fr 0.9fr 76px 86px 96px 1fr auto; gap: 6px; }
+    @media (max-width: 1020px) { .p-form { grid-template-columns: 1fr 1fr; } }
     @media print {
       body { background: #fff; padding: 0; }
       .airmail-wrapper { background: none; padding: 0; box-shadow: none; }
-      .room-bar, .stats-strip, .common-panel, .leader-slider-wrap, .member-tabs, #participantsGrid, #item25Row, #suggestionsSection, #personalWatchlistSection, #funWheelsSection, button { display: none !important; }
+      .countdown-banner, .room-bar, .stats-strip, .trust-shame-strip, .common-panel, .leader-slider-wrap, .member-tabs, .archive-divider, #participantsGrid, #item25Row, #suggestionsSection, #personalWatchlistSection, #funWheelsSection, #trustSection, button { display: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="airmail-wrapper">
     <div class="paper">
+      <div class="countdown-banner" aria-live="polite">
+        <div class="countdown-title">⏳ 2027 Challenge Bitişine Kalan Süre <span class="meta-pill">31 Aralık 2027 • 23:59</span></div>
+        <div class="countdown-units" id="countdownUnits">
+          <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl">Gün</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-lbl">Saat</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-lbl">Dakika</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-lbl">Saniye</span></div>
+        </div>
+      </div>
+
       <header>
         <h1>Sinefil Güvercin Film Challenge</h1>
         <p style="color:var(--muted)">2027 • 7 Katılımcı Canlı Ortak Oda</p>
@@ -192,7 +283,7 @@
           <button class="btn-outline btn-xs" onclick="copyInviteLink(true)">İzleyici Linki</button>
           <button class="btn-outline btn-xs" onclick="exportBackup()">Yedek Al</button>
           <button class="btn-outline btn-xs" id="undoBtn" onclick="undoLastReset()" disabled>Geri Al</button>
-          <button class="btn-reset btn-xs" data-write onclick="resetAllList()">Sıfırla</button>
+          <button class="btn-reset btn-xs" data-write onclick="resetAllList()">Listeyi Sıfırla</button>
         </div>
         <div class="btn-row">
           <button class="btn-outline btn-xs" onclick="downloadCardPng()">PNG Kart</button>
@@ -203,6 +294,7 @@
       </div>
 
       <div class="stats-strip" id="statsStrip"></div>
+      <div class="trust-shame-strip" id="trustShameStrip" aria-live="polite"></div>
       <div class="common-panel" id="commonMoviesPanel"></div>
 
       <div class="leader-slider-wrap">
@@ -213,15 +305,11 @@
 
       <div id="memberTabs" class="member-tabs"></div>
 
-      <div id="participantsGrid" class="participants-grid"></div>
-
-      <div id="item25Row" style="margin-bottom:18px; display:flex; gap:10px; align-items:center;">
-        <label style="font-weight:600; font-size:0.86rem;">25. Madde (Bonus):</label>
-        <input id="item25" style="max-width:420px" data-write oninput="schedulePush()" />
-      </div>
-
       <section id="sharedChallengeSection" class="challenge-sheet">
-        <h2 style="font-family:'Pacifico',cursive; text-align:center; font-weight:400; margin-bottom:14px;">Sinefil Güvercin Film Challenge 2027</h2>
+        <div class="section-head" style="justify-content:center; gap:10px; margin-bottom:14px;">
+          <h2 style="font-family:'Pacifico',cursive; text-align:center; font-weight:400;">Sinefil Güvercin Film Challenge 2027</h2>
+          <span class="meta-pill">🔒 Maddeler Kilitli</span>
+        </div>
         <div class="challenge-columns"><div id="colLeft"></div><div id="colRight"></div></div>
       </section>
 
@@ -231,6 +319,17 @@
           <div class="meta-pill" id="memberBreakdown"></div>
         </div>
         <div class="challenge-columns"><div id="memberColLeft"></div><div id="memberColRight"></div></div>
+      </section>
+
+      <section id="trustSection" style="display:none;">
+        <div class="trust-banner">
+          <div class="section-head">
+            <h2>Bizde İnsana Güven Vardır</h2>
+            <span class="meta-pill" id="trustCountBadge">0/7 İmza</span>
+          </div>
+          <p>“Bir başkasının listesine, o kişinin rızası ve onayı olmadan hiçbir değişiklik yapmayacağıma söz veriyorum.”</p>
+        </div>
+        <div id="trustGrid" class="trust-grid"></div>
       </section>
 
       <section id="funWheelsSection" style="display:none;">
@@ -244,10 +343,11 @@
             <div class="wheel-result" id="res-prompts">Çevirmek için madde seç</div>
             <div class="btn-row">
               <button class="btn-primary" onclick="spinLocalWheel('prompts')">Madde Çek</button>
-              <label class="meta-pill" style="cursor:pointer;"><input type="checkbox" id="excludeDrawnToggle" style="width:auto;margin-right:4px;" />Çıkanı hariç tut</label>
-              <button class="btn-outline btn-xs" onclick="resetExcluded('prompts')">Hariçleri Sıfırla</button>
+              <label class="meta-pill" style="cursor:pointer;"><input type="checkbox" id="excludeDrawnToggle-prompts" style="width:auto;margin-right:4px;" checked onchange="setExcludeMode('prompts', this.checked)" />Çıkanı hariç tut</label>
+              <button class="btn-outline btn-restore btn-xs" id="reset-ex-prompts" onclick="resetExcluded('prompts')" title="Sadece 25 Madde çarkından çıkarılanları geri getirir" disabled>Çıkanları Geri Al</button>
             </div>
-            <div class="btn-row">
+            <p class="wheel-hint">Her çarkın “Çıkanı hariç tut” ayarı ve “Çıkanları Geri Al” listesi kendi içinde ayrı çalışır.</p>
+            <div class="btn-row" style="margin-top:8px;">
               <button class="btn-outline btn-xs" onclick="selectAllPrompts(true)">Hepsini Ekle</button>
               <button class="btn-outline btn-xs" onclick="selectAllPrompts(false)">Hepsini Kaldır</button>
               <button class="btn-gold btn-xs" onclick="selectUnfinishedPrompts()">Tamamlamadıklarım</button>
@@ -265,7 +365,8 @@
               <div class="wheel-result" id="res-suggestions">Önerilerden rastgele film çek</div>
               <div class="btn-row">
                 <button class="btn-blue" onclick="spinLocalWheel('suggestions')">Öneriden Film Çek</button>
-                <button class="btn-outline btn-xs" onclick="resetExcluded('suggestions')">Hariçleri Sıfırla</button>
+                <label class="meta-pill" style="cursor:pointer;"><input type="checkbox" id="excludeDrawnToggle-suggestions" style="width:auto;margin-right:4px;" checked onchange="setExcludeMode('suggestions', this.checked)" />Çıkanı hariç tut</label>
+                <button class="btn-outline btn-restore btn-xs" id="reset-ex-suggestions" onclick="resetExcluded('suggestions')" title="Sadece bu öneri filtresinden çıkarılanları geri getirir" disabled>Çıkanları Geri Al</button>
               </div>
               <div class="history-log" id="history-suggestions"></div>
             </div>
@@ -278,7 +379,8 @@
               <div class="wheel-result" id="res-watchlist">Bir katılımcı listesi seç</div>
               <div class="btn-row">
                 <button class="btn-gold" onclick="spinLocalWheel('watchlist')">Listeden Film Çek</button>
-                <button class="btn-outline btn-xs" onclick="resetExcluded('watchlist')">Hariçleri Sıfırla</button>
+                <label class="meta-pill" style="cursor:pointer;"><input type="checkbox" id="excludeDrawnToggle-watchlist" style="width:auto;margin-right:4px;" checked onchange="setExcludeMode('watchlist', this.checked)" />Çıkanı hariç tut</label>
+                <button class="btn-outline btn-restore btn-xs" id="reset-ex-watchlist" onclick="resetExcluded('watchlist')" title="Sadece seçili katılımcının listesinden çıkarılanları geri getirir" disabled>Çıkanları Geri Al</button>
               </div>
               <div class="history-log" id="history-watchlist"></div>
             </div>
@@ -289,8 +391,14 @@
       <section id="suggestionsSection" class="panel-box">
         <div class="section-head">
           <h3>💬 Maddeler İçin Film Önerileri</h3>
-          <input id="sugSearchInput" style="max-width:260px;" placeholder="Film, yönetmen veya yıl ara..." oninput="renderSuggestionsAccordion()" />
+          <div class="btn-row">
+            <input id="sugSearchInput" style="width:260px;" placeholder="Film, yönetmen, yıl veya madde ara..." oninput="renderSuggestionsAccordion()" />
+            <button class="btn-outline btn-xs" type="button" onclick="clearSuggestionSearch()">Temizle</button>
+            <button class="btn-outline btn-xs" type="button" id="sugOpenAllBtn" onclick="setAllAccordions(true)">Hepsini Aç</button>
+            <button class="btn-outline btn-xs" type="button" id="sugCloseAllBtn" onclick="setAllAccordions(false)">Hepsini Kapat</button>
+          </div>
         </div>
+        <div id="sugSearchSummary" class="sug-summary" style="display:none;"></div>
         <div id="suggestionsAccordion"></div>
       </section>
 
@@ -299,6 +407,7 @@
           <h3 id="watchlistTitle">🎬 İzlemeyi Düşündüklerim</h3>
           <div class="btn-row">
             <input id="wlSearchInput" style="width:180px;" placeholder="Ara..." oninput="renderWatchlist()" />
+            <select id="wlPromptFilter" style="width:210px;" onchange="renderWatchlist()"></select>
             <select id="wlFilterSelect" style="width:130px;" onchange="renderWatchlist()">
               <option value="all">Tümü</option>
               <option value="open">İzlenmedi</option>
@@ -308,6 +417,7 @@
         </div>
         <div class="p-form">
           <input id="watchlistInput" placeholder="Film adı..." />
+          <select id="watchlistPrompt" title="Hangi madde için?"></select>
           <input id="watchlistDirector" placeholder="Yönetmen..." />
           <input id="watchlistYear" type="number" min="1888" max="2035" placeholder="Yıl" />
           <input id="watchlistRating" type="number" min="1" max="5" step="0.5" placeholder="Puan (1-5)" />
@@ -317,6 +427,18 @@
         </div>
         <div id="watchlistItems" class="watchlist-list"></div>
       </section>
+
+      <div id="archiveDivider" class="archive-divider">
+        <strong>🔒 Kesinleşmiş Çekiliş &amp; Katılımcı Madde Arşivi</strong>
+        <span>Ülke, yönetmen, oyuncu çekilişleri ve 25 madde kilitlidir; salt arşiv amaçlı altta tutulur.</span>
+      </div>
+
+      <div id="participantsGrid" class="participants-grid"></div>
+
+      <div id="item25Row" style="margin-top:6px; display:flex; gap:10px; align-items:center;">
+        <label style="font-weight:600; font-size:0.86rem;">25. Madde (Bonus):</label>
+        <input id="item25" style="max-width:420px" disabled title="Maddeler kesinleştiği için kilitli" />
+      </div>
     </div>
   </div>
   <div id="toastBox" class="toast-msg" style="display:none;"></div>
@@ -336,7 +458,17 @@
       measurementId: "G-DNMV38M1S6"
     };
 
+    const DRAW_LOCKED = true;
+    const PROMPTS_LOCKED = true;
+    const LOCKED_WINNERS = {
+      country: { orderNo: 7, name: 'Kıvılcım', value: 'Yunanistan', weight: 1 },
+      director: { orderNo: 6, name: 'Sevde', value: 'Atıf Yılmaz', weight: 1 },
+      actor: { orderNo: 4, name: 'Cennet', value: 'Rachel Weisz', weight: 1 }
+    };
+
     const COLORS = ['#d94b3d', '#5299c7', '#e3a83b', '#4d9b72', '#8e6bb5', '#e07a5f', '#3d7c8a'];
+    const WHEEL_KINDS = ['prompts', 'suggestions', 'watchlist'];
+    const CHALLENGE_DEADLINE = new Date('2027-12-31T23:59:59+03:00').getTime();
     const params = new URLSearchParams(location.search);
     const isReadOnly = params.get('mod') === 'izleyici';
     let roomId = (params.get('oda') || 'sinefil-2027').replace(/[^a-zA-Z0-9_-]/g, '') || 'sinefil-2027';
@@ -346,24 +478,81 @@
     let state = {
       participants: Array.from({ length: 7 }, (_, i) => emptyP(i)),
       item25: "2027'de vizyona giren bir film",
-      winners: { country: null, director: null, actor: null },
+      winners: { ...LOCKED_WINNERS },
       angles: { country: 0, director: 0, actor: 0 },
-      suggestions: {}, memberChecks: {}, memberWatched: {}, watchlists: {}, spinTrigger: null
+      suggestions: {}, memberChecks: {}, memberWatched: {}, watchlists: {},
+      signatures: {}, spinTrigger: null
     };
 
-    let activeView = 'all', commonOpen = false, toastTimer = null;
+    const activeWinners = () => (DRAW_LOCKED ? LOCKED_WINNERS : (state.winners || {}));
+
+    let activeView = 'all', commonOpen = false, toastTimer = null, sigAbortController = null;
     const openAccordions = new Set();
     const selectedPromptIndices = new Set(Array.from({ length: 25 }, (_, i) => i));
-    const excludedKeys = { prompts: new Set(), suggestions: new Set(), watchlist: new Set() };
+    const excludedByKind = { prompts: new Set(), suggestions: new Set(), watchlist: new Set() };
+    const excludeMode = { prompts: true, suggestions: true, watchlist: true };
     const wheelHistory = { prompts: [], suggestions: [], watchlist: [] };
     const localAngles = { prompts: 0, suggestions: 0, watchlist: 0 };
     const localSpinning = { prompts: false, suggestions: false, watchlist: false };
-    let isRemoteApplying = false, pushTimer = null, gridBuilt = false, db = null;
+    let isRemoteApplying = false, pushTimer = null, db = null;
 
     const THEME_KEY = 'sinefil_theme_2027';
     const UNDO_KEY = `sinefil_undo_${roomId}`;
     const WHEEL_USER_KEY = `sinefil_wheel_user_${roomId}`;
+    const EXCLUDED_KEY = `sinefil_wheel_excluded_${roomId}`;
+    const EXCLUDE_MODE_KEY = `sinefil_wheel_exmode_${roomId}`;
     let selectedWheelUser = (() => { try { return localStorage.getItem(WHEEL_USER_KEY) ?? '0'; } catch { return '0'; } })();
+
+    let countdownTimer = null;
+    function updateCountdown() {
+      const diff = CHALLENGE_DEADLINE - Date.now();
+      const pad = n => String(Math.max(0, n)).padStart(2, '0');
+      if (diff <= 0) {
+        ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '00'; });
+        if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = String(d);
+      document.getElementById('cd-hours').textContent = pad(h);
+      document.getElementById('cd-mins').textContent = pad(m);
+      document.getElementById('cd-secs').textContent = pad(s);
+    }
+    updateCountdown();
+    countdownTimer = setInterval(updateCountdown, 1000);
+
+    const normKeyPart = v => String(v ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const normalizeTr = v => String(v ?? '').toLocaleLowerCase('tr').normalize('NFC').trim();
+    const getExcludedSet = kind => excludedByKind[kind] || (excludedByKind[kind] = new Set());
+
+    function loadExcludedState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(EXCLUDED_KEY) || 'null');
+        if (raw && typeof raw === 'object') WHEEL_KINDS.forEach(k => { if (Array.isArray(raw[k])) excludedByKind[k] = new Set(raw[k].filter(x => typeof x === 'string')); });
+      } catch {}
+    }
+    function saveExcludedState() {
+      try {
+        const obj = {}; WHEEL_KINDS.forEach(k => { obj[k] = [...getExcludedSet(k)]; });
+        localStorage.setItem(EXCLUDED_KEY, JSON.stringify(obj));
+      } catch {}
+    }
+    function loadExcludeMode() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(EXCLUDE_MODE_KEY) || 'null');
+        if (raw && typeof raw === 'object') WHEEL_KINDS.forEach(k => { if (typeof raw[k] === 'boolean') excludeMode[k] = raw[k]; });
+      } catch {}
+    }
+    function syncExcludeCheckboxes() {
+      WHEEL_KINDS.forEach(k => { const cb = document.getElementById(`excludeDrawnToggle-${k}`); if (cb) cb.checked = !!excludeMode[k]; });
+    }
+    window.setExcludeMode = (kind, checked) => {
+      excludeMode[kind] = !!checked;
+      try { localStorage.setItem(EXCLUDE_MODE_KEY, JSON.stringify(excludeMode)); } catch {}
+    };
 
     function showToast(msg) {
       const el = document.getElementById('toastBox'); if (!el) return;
@@ -384,6 +573,25 @@
     function saveUndoSnapshot() { try { localStorage.setItem(UNDO_KEY, JSON.stringify(state)); } catch {} syncUndoButton(); }
 
     const escapeAttr = s => String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const escapeRegex = str => String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    function highlightMatch(text, query) {
+      const raw = String(text ?? '');
+      const q = String(query ?? '').trim();
+      if (!q) return escapeAttr(raw);
+      const terms = q.split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length);
+      if (!terms.length) return escapeAttr(raw);
+      const pattern = new RegExp(`(${terms.map(escapeRegex).join('|')})`, 'gi');
+      let out = '', last = 0;
+      for (const m of raw.matchAll(pattern)) {
+        const idx = m.index ?? 0;
+        out += escapeAttr(raw.slice(last, idx));
+        out += `<mark class="sug-mark">${escapeAttr(m[0])}</mark>`;
+        last = idx + m[0].length;
+      }
+      out += escapeAttr(raw.slice(last));
+      return out;
+    }
+
     const normalizeParticipants = arr => (Array.isArray(arr) && arr.length === 7 ? arr : state.participants).map((p, i) => {
       const m = { ...emptyP(i), ...p, orderNo: Number.isFinite(Number(p?.orderNo)) && Number(p.orderNo) > 0 ? Number(p.orderNo) : i + 1 };
       if (typeof m.prompt1 === 'string' && m.prompt1.trim().toLowerCase() === 'dune part three') m.prompt1 = '';
@@ -391,6 +599,39 @@
     });
     const getOrderedParticipants = () => state.participants.map((p, slotIdx) => ({ p, slotIdx })).sort((a,b) => (a.p.orderNo - b.p.orderNo) || (a.slotIdx - b.slotIdx));
     const countMemberTicks = slotIdx => Object.values(state.memberChecks?.[String(slotIdx)] || {}).filter(Boolean).length;
+    const hasValidSignature = slotIdx => {
+      const sig = state.signatures?.[String(slotIdx)];
+      return typeof sig?.dataUrl === 'string' && sig.dataUrl.startsWith('data:image/png;base64,') && sig.dataUrl.length > 200;
+    };
+    const countSignatures = () => state.participants.filter((_, i) => hasValidSignature(i)).length;
+
+    function getSuggestionsForItem(idx) {
+      const bucket = state.suggestions?.[String(idx)] ?? state.suggestions?.[idx];
+      if (!bucket) return [];
+      const arr = Array.isArray(bucket) ? bucket : Object.values(bucket);
+      return arr.map((s, sIdx) => ({ s, sIdx })).filter(({ s }) => s && typeof s === 'object');
+    }
+
+    function getPromptBadgeText(item) {
+      const items = getChallengeItems();
+      const idx = Number.isInteger(Number(item?.promptIndex)) ? Number(item.promptIndex) : -1;
+      if (idx >= 0 && items[idx]) return `#${idx + 1}. ${items[idx].t}`;
+      if (item?.promptLabel) return String(item.promptLabel);
+      return 'Genel / Madde Seçilmedi';
+    }
+
+    function renderTrustWallShameStrip() {
+      const strip = document.getElementById('trustShameStrip');
+      if (!strip) return;
+      const unsigned = getOrderedParticipants().filter(({ slotIdx }) => !hasValidSignature(slotIdx));
+      if (!unsigned.length) {
+        strip.className = 'trust-shame-strip all-signed';
+        strip.innerHTML = `<div class="trust-shame-names"><strong>🕊️ Herkes güven sözünü verdi!</strong><span class="meta-pill">7/7 İmzalı</span></div><button class="btn-outline btn-xs" onclick="setView('trust')">İmzaları Gör</button>`;
+        return;
+      }
+      strip.className = 'trust-shame-strip';
+      strip.innerHTML = `<div class="trust-shame-names"><strong style="color:var(--red);">🚨 Güven Sözü Vermeyenler! (${unsigned.length}/7):</strong>${unsigned.map(({ p }) => `<span class="shame-pill">#${p.orderNo} ${escapeAttr(p.name)}</span>`).join('')}</div><button class="btn-outline btn-xs" onclick="setView('trust')">Güven Sözüne Git</button>`;
+    }
 
     function getCommonMovies() {
       const map = new Map();
@@ -425,9 +666,9 @@
       const fmt = (arr, fn) => arr.slice(0,3).map((x,i)=>`${i+1}. ${escapeAttr(x.name)} (${fn(x)})`).join(' • ') || '—';
       document.getElementById('leaderTrack').innerHTML = [
         `<div class="leader-slide"><strong>🏆 En Çok İzleyen</strong><span>${fmt(watchedTop, x=>`${x.c}/25`)}</span></div>`,
-        `<div class="leader-slide"><strong>💬 En Çok Öneri</strong><span>${fmt(sugTop, x=>x.c)}</span></div>`,
+        `<div class="leader-slide"><strong>💬 En Çok Öneri</strong><span>${fmt(sugTop, x=>`${x.c}`)}</span></div>`,
         `<div class="leader-slide"><strong>🎬 Liste Bitiren</strong><span>${fmt(wlTop, x=>`${x.done}/${x.total}`)}</span></div>`,
-        `<div class="leader-slide"><strong>📅 2027 Filmleri</strong><span>${fmt(y2027Top, x=>x.c)}</span></div>`
+        `<div class="leader-slide"><strong>📅 2027 Filmleri</strong><span>${fmt(y2027Top, x=>`${x.c}`)}</span></div>`
       ].join('');
     }
 
@@ -443,7 +684,7 @@
       const itemHits = Array.from({ length: 25 }, (_, idx) => state.participants.filter((_, i) => state.memberChecks?.[String(i)]?.[String(idx)]).length);
       const maxHit = Math.max(...itemHits), topIdx = itemHits.indexOf(maxHit), common = getCommonMovies();
       const sugCount = Object.values(state.suggestions || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
-      document.getElementById('statsStrip').innerHTML = `<span>📊 Ort. tamamlanma: <strong>${avg.toFixed(1)}/25 (%${avgPct})</strong></span><span>🔥 En popüler madde: <strong>${maxHit > 0 ? `#${topIdx + 1} (${maxHit}/7)` : '—'}</strong></span><button class="stats-btn" onclick="toggleCommonPanel()">🤝 Ortak filmler: <strong>${common.length}</strong></button><span>💬 Toplam öneri: <strong>${sugCount}</strong></span>`;
+      document.getElementById('statsStrip').innerHTML = `<span>📊 Ort. tamamlanma: <strong>${avg.toFixed(1)}/25 (%${avgPct})</strong></span><span>🔥 En popüler madde: <strong>${maxHit > 0 ? `#${topIdx + 1} (${maxHit}/7)` : '—'}</strong></span><button class="stats-btn" onclick="toggleCommonPanel()">🤝 Ortak filmler: <strong>${common.length}</strong></button><span>💬 Toplam öneri: <strong>${sugCount}</strong></span><span>✍️ Güven sözü: <strong>${countSignatures()}/7</strong></span>`;
       renderCommonMoviesPanel();
     }
 
@@ -457,17 +698,109 @@
         const awards = [c===25?'<span class="mini-award">🏆 25/25</span>':'', (c>0&&c===maxTicks)?'<span class="mini-award">⚡ Lider</span>':'', (topSugAuthor&&label===topSugAuthor)?'<span class="mini-award">💬 Önerici</span>':'', finishedWl?'<span class="mini-award">🎬 Liste OK</span>':''].join('');
         return `<button class="tab-btn ${activeView === slotIdx ? 'active' : ''}" onclick="setView(${slotIdx})">#${p.orderNo} ${escapeAttr(label)} <span class="tab-badge">✓ ${c}/25</span>${awards}</button>`;
       }).join('');
-      document.getElementById('memberTabs').innerHTML = allBtn + memberBtns + `<button class="tab-btn wheels-tab ${activeView === 'wheels' ? 'active' : ''}" onclick="setView('wheels')">🎡 Çarklar</button>`;
+      const wheelsBtn = `<button class="tab-btn wheels-tab ${activeView === 'wheels' ? 'active' : ''}" onclick="setView('wheels')">🎡 Çarklar</button>`;
+      const trustBtn = `<button class="tab-btn trust-tab ${activeView === 'trust' ? 'active' : ''}" onclick="setView('trust')">🤝 Güven Sözü <span class="tab-badge">${countSignatures()}/7</span></button>`;
+      document.getElementById('memberTabs').innerHTML = allBtn + memberBtns + wheelsBtn + trustBtn;
     }
 
     window.setView = view => {
-      activeView = view; const isWheels = view === 'wheels';
-      document.getElementById('participantsGrid').style.display = isWheels ? 'none' : '';
-      document.getElementById('item25Row').style.display = isWheels ? 'none' : 'flex';
+      activeView = view;
+      const isSpecialTab = view === 'wheels' || view === 'trust';
+      document.getElementById('archiveDivider').style.display = isSpecialTab ? 'none' : 'flex';
+      document.getElementById('participantsGrid').style.display = isSpecialTab ? 'none' : '';
+      document.getElementById('item25Row').style.display = isSpecialTab ? 'none' : 'flex';
       if (typeof view === 'number') saveWheelUser(view);
-      renderTabs(); if (!isWheels) buildGrid();
-      renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); renderWatchlist(); renderFunWheelsView(); applyReadOnlyUI();
+      renderTabs();
+      if (!isSpecialTab) buildGrid();
+      renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); renderWatchlist(); renderFunWheelsView(); renderTrustView(); renderTrustWallShameStrip(); applyReadOnlyUI();
     };
+
+    function bindSignatureCanvases() {
+      if (sigAbortController) { sigAbortController.abort(); sigAbortController = null; }
+      sigAbortController = new AbortController();
+      const { signal } = sigAbortController;
+      const inkColor = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#2b2623';
+      document.querySelectorAll('.sig-canvas').forEach(canvas => {
+        const slotIdx = canvas.dataset.slot;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const saved = state.signatures?.[slotIdx]?.dataUrl;
+        if (saved) {
+          const img = new Image();
+          img.onload = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0, canvas.width, canvas.height); };
+          img.src = saved;
+        }
+        if (isReadOnly) return;
+        let drawing = false, lastX = 0, lastY = 0;
+        const getPos = e => {
+          const rect = canvas.getBoundingClientRect();
+          const pt = e.touches?.[0] || e.changedTouches?.[0] || e;
+          return { x: ((pt.clientX - rect.left) / rect.width) * canvas.width, y: ((pt.clientY - rect.top) / rect.height) * canvas.height };
+        };
+        const start = e => {
+          e.preventDefault(); drawing = true;
+          canvas.setPointerCapture?.(e.pointerId);
+          const p = getPos(e); lastX = p.x; lastY = p.y;
+          ctx.strokeStyle = inkColor; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(lastX + 0.1, lastY + 0.1); ctx.stroke();
+        };
+        const move = e => {
+          if (!drawing) return; e.preventDefault();
+          const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); lastX = p.x; lastY = p.y;
+        };
+        const end = () => {
+          if (!drawing) return; drawing = false;
+          state.signatures[slotIdx] = { dataUrl: canvas.toDataURL('image/png'), updatedAt: Date.now() };
+          schedulePush();
+          const st = document.getElementById(`sig-status-${slotIdx}`);
+          if (st) { st.textContent = 'İmzalandı (kaydediliyor)'; st.className = 'sig-status signed'; }
+          const badge = document.getElementById('trustCountBadge');
+          if (badge) badge.textContent = `${countSignatures()}/7 İmza`;
+          renderTrustWallShameStrip();
+        };
+        canvas.addEventListener('pointerdown', start, { signal });
+        canvas.addEventListener('pointermove', move, { signal });
+        canvas.addEventListener('pointerup', end, { signal });
+        canvas.addEventListener('pointercancel', end, { signal });
+      });
+    }
+
+    window.clearSignature = slotIdx => {
+      if (isReadOnly) return;
+      const canvas = document.getElementById(`sig-canvas-${slotIdx}`);
+      if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      delete state.signatures[String(slotIdx)];
+      pushUpdate();
+      showToast(`${state.participants[slotIdx]?.name || 'Kişi'} imzası temizlendi.`);
+    };
+
+    function renderTrustView() {
+      const sec = document.getElementById('trustSection');
+      if (activeView !== 'trust') { sec.style.display = 'none'; return; }
+      sec.style.display = 'block';
+      document.getElementById('trustCountBadge').textContent = `${countSignatures()}/7 İmza`;
+      const ordered = getOrderedParticipants();
+      document.getElementById('trustGrid').innerHTML = ordered.map(({ p, slotIdx }) => {
+        const sig = state.signatures?.[String(slotIdx)];
+        const signed = hasValidSignature(slotIdx);
+        const timeText = sig?.updatedAt ? new Date(sig.updatedAt).toLocaleDateString('tr-TR') : '';
+        return `<div class="trust-card">
+          <div class="section-head" style="margin-bottom:4px;">
+            <strong>#${p.orderNo} ${escapeAttr(p.name)}</strong>
+            <span class="sig-status ${signed ? 'signed' : ''}" id="sig-status-${slotIdx}">${signed ? `✓ İmzalı${timeText ? ` (${timeText})` : ''}` : 'Henüz imza yok'}</span>
+          </div>
+          <div class="sig-pad-wrap">
+            <div class="sig-line"></div>
+            <canvas class="sig-canvas" id="sig-canvas-${slotIdx}" data-slot="${slotIdx}" width="320" height="112"></canvas>
+          </div>
+          <div class="btn-row" style="justify-content:space-between;">
+            <small style="color:var(--muted)">Kutunun içine imzanı çiz</small>
+            <button class="btn-outline btn-xs" data-write onclick="clearSignature(${slotIdx})">Temizle</button>
+          </div>
+        </div>`;
+      }).join('');
+      bindSignatureCanvases();
+    }
 
     window.switchRoom = v => { const u = new URL(location.href); u.searchParams.set('oda', (v||'sinefil-2027').trim().replace(/[^a-zA-Z0-9_-]/g,'')); location.href = u; };
     window.copyInviteLink = ro => { const u = new URL(location.href); if (ro) u.searchParams.set('mod','izleyici'); else u.searchParams.delete('mod'); navigator.clipboard?.writeText(u.toString()); showToast(ro ? 'İzleyici linki kopyalandı' : 'Davet linki kopyalandı'); };
@@ -489,23 +822,65 @@
 
     function pushUpdate(extra = {}) {
       if (isRemoteApplying || isReadOnly) return;
-      const el = document.getElementById('item25'); if (el) state.item25 = el.value;
-      const payload = { ...state, ...extra };
+      const el = document.getElementById('item25');
+      if (!PROMPTS_LOCKED && el) state.item25 = el.value;
+      const payload = { ...state, winners: activeWinners(), ...extra };
       if (db) set(ref(db, `rooms/${roomId}`), payload).catch(e => { document.getElementById('syncStatus').textContent = `Hata: ${e.message}`; });
-      renderStats(); renderLeaderSlider(); renderTabs(); renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); renderFunWheelsView(); drawAllWheels();
+      renderStats(); renderTrustWallShameStrip(); renderLeaderSlider(); renderTabs(); renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); renderFunWheelsView(); drawAllWheels();
     }
-    const schedulePush = extra => { if (isRemoteApplying || isReadOnly) return; clearTimeout(pushTimer); renderStats(); renderLeaderSlider(); renderTabs(); pushTimer = setTimeout(() => pushUpdate(extra), 250); };
+    const schedulePush = extra => { if (isRemoteApplying || isReadOnly) return; clearTimeout(pushTimer); renderStats(); renderTrustWallShameStrip(); renderLeaderSlider(); renderTabs(); pushTimer = setTimeout(() => pushUpdate(extra), 250); };
     window.pushUpdate = pushUpdate; window.schedulePush = schedulePush;
 
-    window.updateField = (idx, field, val) => { if (isReadOnly) return; if (field === 'orderNo') state.participants[idx].orderNo = Math.max(1, parseInt(val, 10) || (idx + 1)); else if (field.endsWith('Mult')) state.participants[idx][field] = parseFloat(val) || 0; else state.participants[idx][field] = val; schedulePush(); };
-    window.resetParticipant = idx => { if (isReadOnly || !confirm(`${state.participants[idx].name} sıfırlansın mı?`)) return; saveUndoSnapshot(); state.participants[idx] = emptyP(idx); buildGrid(); pushUpdate(); };
-    window.resetAllList = () => { if (isReadOnly || !confirm('Tüm liste sıfırlansın mı?')) return; saveUndoSnapshot(); state = { participants: Array.from({length:7},(_,i)=>emptyP(i)), item25:"2027'de vizyona giren bir film", winners:{country:null,director:null,actor:null}, angles:{country:0,director:0,actor:0}, suggestions:{}, memberChecks:{}, memberWatched:{}, watchlists:{}, spinTrigger:null }; buildGrid(); pushUpdate(); };
+    window.updateField = (idx, field, val) => {
+      if (isReadOnly) return;
+      if (PROMPTS_LOCKED && ['orderNo', 'name', 'country', 'countryMult', 'director', 'directorMult', 'actor', 'actorMult', 'prompt1', 'prompt2', 'prompt3'].includes(field)) {
+        showToast('Maddeler kesinleştiği için kilitli.');
+        return;
+      }
+      if (field === 'orderNo') state.participants[idx].orderNo = Math.max(1, parseInt(val, 10) || (idx + 1));
+      else if (field.endsWith('Mult')) state.participants[idx][field] = parseFloat(val) || 0;
+      else state.participants[idx][field] = val;
+      schedulePush();
+    };
+    window.resetParticipant = idx => {
+      if (isReadOnly) return;
+      if (PROMPTS_LOCKED) { showToast('Maddeler kilitli olduğu için sıfırlanamaz.'); return; }
+      if (!confirm(`${state.participants[idx].name} sıfırlansın mı?`)) return;
+      saveUndoSnapshot(); state.participants[idx] = emptyP(idx); buildGrid(); pushUpdate();
+    };
+    window.resetAllList = () => {
+      if (isReadOnly || !confirm('İzleme işaretleri, öneriler ve kişisel listeler sıfırlansın mı? (Kilitli maddeler ve imzalar korunur.)')) return;
+      saveUndoSnapshot();
+      state = {
+        ...state,
+        winners: { ...LOCKED_WINNERS },
+        suggestions: {}, memberChecks: {}, memberWatched: {}, watchlists: {},
+        signatures: state.signatures || {}, spinTrigger: null
+      };
+      WHEEL_KINDS.forEach(k => getExcludedSet(k).clear());
+      saveExcludedState();
+      buildGrid();
+      pushUpdate();
+    };
     window.undoLastReset = () => { if (isReadOnly) return; try { const raw = localStorage.getItem(UNDO_KEY); if (!raw) return; state = JSON.parse(raw); localStorage.removeItem(UNDO_KEY); syncUndoButton(); renderAll(); pushUpdate(); } catch {} };
 
     window.toggleMemberTick = (slotIdx, itemIdx) => { if (isReadOnly) return; const m = state.memberChecks[String(slotIdx)] || {}; m[String(itemIdx)] = !m[String(itemIdx)]; state.memberChecks[String(slotIdx)] = m; pushUpdate(); };
     window.updateMemberWatched = (slotIdx, itemIdx, val) => { if (isReadOnly) return; const m = state.memberWatched[String(slotIdx)] || {}; m[String(itemIdx)] = val; state.memberWatched[String(slotIdx)] = m; schedulePush(); };
 
     window.toggleAccordion = (idx, open) => { if (open) openAccordions.add(idx); else openAccordions.delete(idx); };
+    window.setAllAccordions = open => {
+      openAccordions.clear();
+      if (open) {
+        const total = getChallengeItems().length;
+        for (let i = 0; i < total; i++) openAccordions.add(i);
+      }
+      renderSuggestionsAccordion();
+    };
+    window.clearSuggestionSearch = () => {
+      const inp = document.getElementById('sugSearchInput');
+      if (inp) { inp.value = ''; inp.focus(); }
+      renderSuggestionsAccordion();
+    };
     window.addSuggestion = idx => {
       if (isReadOnly) return;
       const movie = document.getElementById(`sug-movie-${idx}`)?.value.trim(); if (!movie) return;
@@ -523,20 +898,34 @@
       saveWheelUser(targetSlot);
       const s = (state.suggestions[String(idx)] || [])[sIdx]; if (!s) return;
       const title = (s.movie || s.title || '').trim(); if (!title) return;
+      const promptItem = getChallengeItems()[idx];
+      const promptLabel = promptItem ? `${idx + 1}. ${promptItem.t}` : `Madde ${idx + 1}`;
       const list = state.watchlists[String(targetSlot)] || [];
-      if (list.some(x => (x.title || '').trim().toLowerCase() === title.toLowerCase())) {
-        showToast(`„${title}” zaten ${state.participants[targetSlot].name} listesinde`); return;
-      }
-      list.push({ title, director: s.director || '', year: s.year || '', rating: '', platform: '', note: '', done: false });
+      if (list.some(x => (x.title || '').trim().toLowerCase() === title.toLowerCase())) { showToast(`„${title}” zaten ${state.participants[targetSlot].name} listesinde`); return; }
+      list.push({ title, director: s.director || '', year: s.year || '', rating: '', platform: '', note: '', promptIndex: idx, promptLabel, done: false });
       state.watchlists[String(targetSlot)] = list; pushUpdate();
-      showToast(`„${title}” → #${state.participants[targetSlot].orderNo} ${state.participants[targetSlot].name} listesine eklendi`);
+      showToast(`„${title}” (${idx + 1}. Madde) → #${state.participants[targetSlot].orderNo} ${state.participants[targetSlot].name} listesine eklendi`);
     };
 
     window.addWatchlistItem = () => {
       if (isReadOnly || typeof activeView !== 'number') return;
       const title = document.getElementById('watchlistInput')?.value.trim(); if (!title) return;
+      const rawPrompt = document.getElementById('watchlistPrompt')?.value ?? '';
+      const promptIndex = rawPrompt === '' ? null : Number(rawPrompt);
+      const items = getChallengeItems();
+      const promptLabel = Number.isInteger(promptIndex) && items[promptIndex] ? `${promptIndex + 1}. ${items[promptIndex].t}` : '';
       const list = state.watchlists[String(activeView)] || [];
-      list.push({ title, director: document.getElementById('watchlistDirector')?.value.trim() || '', year: document.getElementById('watchlistYear')?.value.trim() || '', rating: document.getElementById('watchlistRating')?.value.trim() || '', platform: document.getElementById('watchlistPlatform')?.value.trim() || '', note: document.getElementById('watchlistNote')?.value.trim() || '', done: false });
+      list.push({
+        title,
+        director: document.getElementById('watchlistDirector')?.value.trim() || '',
+        year: document.getElementById('watchlistYear')?.value.trim() || '',
+        rating: document.getElementById('watchlistRating')?.value.trim() || '',
+        platform: document.getElementById('watchlistPlatform')?.value.trim() || '',
+        note: document.getElementById('watchlistNote')?.value.trim() || '',
+        promptIndex: Number.isInteger(promptIndex) ? promptIndex : null,
+        promptLabel,
+        done: false
+      });
       state.watchlists[String(activeView)] = list;
       ['watchlistInput','watchlistDirector','watchlistYear','watchlistRating','watchlistPlatform','watchlistNote'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
       pushUpdate(); renderWatchlist();
@@ -548,98 +937,365 @@
     function drawWheel(cat) {
       const c = document.getElementById('canvas-' + cat); if (!c) return;
       const ctx = c.getContext('2d'), cx = c.width/2, cy = c.height/2, r = cx-3; ctx.clearRect(0,0,c.width,c.height);
-      const pool = getPool(cat); if (!pool.length) { ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--wheel-empty').trim(); ctx.fill(); return; }
+      const pool = getPool(cat); if (!pool.length) { ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--wheel-empty').trim() || '#e6ddcc'; ctx.fill(); return; }
       const total = pool.reduce((s,x)=>s+x.weight,0); let a = state.angles[cat]||0;
       pool.forEach(item => { const sl = (item.weight/total)*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a,a+sl); ctx.closePath(); ctx.fillStyle = item.color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.save(); ctx.translate(cx,cy); ctx.rotate(a+sl/2); ctx.textAlign='right'; ctx.fillStyle='#fff'; ctx.font='600 10px Poppins, sans-serif'; ctx.fillText(`#${item.orderNo} ${item.value.slice(0,10)}`,r-8,3); ctx.restore(); a+=sl; });
     }
     const drawAllWheels = () => ['country','director','actor'].forEach(drawWheel);
-    function animateWheel(cat, targetAngle, winner) { const start = state.angles[cat]||0, t0 = performance.now(); const frame = now => { const t = Math.min(1,(now-t0)/3000); state.angles[cat] = start+(targetAngle-start)*(1-Math.pow(1-t,3)); drawWheel(cat); if (t<1) requestAnimationFrame(frame); else { state.winners[cat]=winner; renderWinners(); renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); } }; requestAnimationFrame(frame); }
-    window.spinWheel = cat => { if (isReadOnly) return; const pool = getPool(cat); if (!pool.length) return alert(`${cat} için öneri girin.`); const total = pool.reduce((s,x)=>s+x.weight,0); let r = Math.random()*total, idx = 0; for (; idx < pool.length-1; idx++) { if (r < pool[idx].weight) break; r -= pool[idx].weight; } let acc = 0; for (let i=0;i<idx;i++) acc += (pool[i].weight/total)*Math.PI*2; const center = acc + (pool[idx].weight/total)*Math.PI, cur = state.angles[cat]||0; const desired = ((-Math.PI/2 - center)%(Math.PI*2)+Math.PI*2)%(Math.PI*2); const targetAngle = cur + Math.PI*12 + ((desired - ((cur%(Math.PI*2)+Math.PI*2)%(Math.PI*2)) + Math.PI*2)%(Math.PI*2)); state.winners[cat] = pool[idx]; pushUpdate({ winners: state.winners, spinTrigger: { id: Date.now()+'-'+cat, cat, targetAngle, winner: pool[idx] } }); };
-    window.spinAll = () => { spinWheel('country'); setTimeout(()=>spinWheel('director'),250); setTimeout(()=>spinWheel('actor'),500); };
+    window.spinWheel = () => { if (DRAW_LOCKED) showToast('Çekiliş tamamlandı ve kilitlendi.'); };
+    window.spinAll = () => { if (DRAW_LOCKED) showToast('Çekiliş tamamlandı ve kilitlendi.'); };
 
-    function getLocalPool(kind) {
+    function getRawLocalPool(kind) {
       const items = getChallengeItems();
-      if (kind === 'prompts') return items.map((x,idx)=>({key:`p-${idx}`,idx,label:`${idx+1}. ${x.t}`,short:`${idx+1}.`,sub:x.tag})).filter(x=>selectedPromptIndices.has(x.idx) && !excludedKeys.prompts.has(x.key));
-      if (kind === 'suggestions') { const f = document.getElementById('sugFilterSelect')?.value || 'all', out = []; Object.entries(state.suggestions||{}).forEach(([k,arr]) => { if (f!=='all' && f!==k) return; (arr||[]).forEach((s,i)=>{ const t=(s.movie||s.title||'').trim(); if(!t)return; const key=`s-${k}-${i}`; if(excludedKeys.suggestions.has(key))return; out.push({key,label:t,short:t.slice(0,12),sub:[s.director,s.year,s.by?`Öneren: ${s.by}`:''].filter(Boolean).join(' • ')}); }); }); return out; }
+      if (kind === 'prompts') return items.map((x, idx) => ({ key: `p:${idx}`, idx, label: `${idx + 1}. ${x.t}`, short: `${idx + 1}.`, sub: x.tag })).filter(x => selectedPromptIndices.has(x.idx));
+      if (kind === 'suggestions') {
+        const f = document.getElementById('sugFilterSelect')?.value || 'all', out = [];
+        Object.entries(state.suggestions || {}).forEach(([k, arr]) => {
+          if (f !== 'all' && f !== k) return;
+          const pIdx = Number(k);
+          const promptTitle = Number.isInteger(pIdx) && items[pIdx] ? `#${pIdx + 1}. ${items[pIdx].t}` : `Madde ${Number(k) + 1}`;
+          const promptBadge = Number.isInteger(pIdx) && items[pIdx] ? `#${pIdx + 1}` : 'Madde';
+          const dupCounter = new Map();
+          (arr || []).forEach(s => {
+            const t = (s?.movie || s?.title || '').trim(); if (!t) return;
+            const base = `s:${k}:${normKeyPart(t)}|${normKeyPart(s.director)}|${normKeyPart(s.year)}`;
+            const occ = (dupCounter.get(base) || 0) + 1; dupCounter.set(base, occ);
+            out.push({
+              key: `${base}#${occ}`,
+              label: t,
+              short: t.slice(0, 12),
+              promptBadge,
+              promptLabel: promptTitle,
+              sub: [`📌 ${promptTitle}`, s.director, s.year, s.by ? `Öneren: ${s.by}` : ''].filter(Boolean).join(' • ')
+            });
+          });
+        });
+        return out;
+      }
       const sel = document.getElementById('wlMemberSelect')?.value; if (sel === undefined || sel === '') return [];
-      return (state.watchlists[String(sel)]||[]).map((item,i)=>({item,i})).filter(({item})=>item && item.title && !item.done).filter(({i})=>!excludedKeys.watchlist.has(`w-${sel}-${i}`)).map(({item,i})=>({key:`w-${sel}-${i}`,label:item.title,short:item.title.slice(0,12),sub:[item.director,item.year,item.platform].filter(Boolean).join(' • ')}));
+      const dupCounter = new Map(), out = [];
+      (state.watchlists[String(sel)] || []).forEach(item => {
+        if (!item || !item.title || item.done) return;
+        const hasIdx = Number.isInteger(Number(item?.promptIndex)) && Number(item.promptIndex) >= 0;
+        const pIdx = hasIdx ? Number(item.promptIndex) : -1;
+        const promptTitle = hasIdx && items[pIdx] ? `#${pIdx + 1}. ${items[pIdx].t}` : (item?.promptLabel ? String(item.promptLabel) : 'Madde Seçilmedi');
+        const promptBadge = hasIdx ? `#${pIdx + 1}` : (item?.promptLabel ? 'Madde' : 'Genel');
+        const base = `w:${sel}:${normKeyPart(item.title)}|${normKeyPart(item.director)}|${normKeyPart(item.year)}`;
+        const occ = (dupCounter.get(base) || 0) + 1; dupCounter.set(base, occ);
+        out.push({
+          key: `${base}#${occ}`,
+          label: item.title,
+          short: item.title.slice(0, 12),
+          promptBadge,
+          promptLabel: promptTitle,
+          sub: [`📌 ${promptTitle}`, item.director, item.year, item.platform].filter(Boolean).join(' • ')
+        });
+      });
+      return out;
+    }
+    const getExcludedInCurrentScope = kind => { const exSet = getExcludedSet(kind); return getRawLocalPool(kind).filter(item => exSet.has(item.key)); };
+    const getLocalPool = kind => { const exSet = getExcludedSet(kind); return getRawLocalPool(kind).filter(item => !exSet.has(item.key)); };
+    function syncExcludedButton(kind) { const btn = document.getElementById(`reset-ex-${kind}`); if (!btn) return; const count = getExcludedInCurrentScope(kind).length; btn.textContent = count > 0 ? `Çıkanları Geri Al (${count})` : 'Çıkanları Geri Al'; btn.disabled = count === 0 || !!localSpinning[kind]; }
+    const syncExcludedButtons = () => WHEEL_KINDS.forEach(syncExcludedButton);
+    function renderWheelHistory(kind) {
+      const el = document.getElementById(`history-${kind}`); if (!el) return;
+      const list = wheelHistory[kind] || [];
+      el.innerHTML = list.length ? list.map((h, i) => {
+        const title = typeof h === 'string' ? h : h.label;
+        const badge = typeof h === 'object' && h.promptBadge ? ` [${h.promptBadge}]` : '';
+        return `<span class="meta-pill" title="${escapeAttr(typeof h === 'object' && h.promptLabel ? h.promptLabel : title)}">${i === 0 ? 'Son: ' : ''}${escapeAttr(title.slice(0, 24))}${escapeAttr(badge)}</span>`;
+      }).join('') : '';
+    }
+    function renderPromptsChecklist() {
+      const box = document.getElementById('promptsChecklist'); if (!box) return;
+      const items = getChallengeItems(), exSet = getExcludedSet('prompts');
+      box.innerHTML = items.map((x, i) => {
+        const isSelected = selectedPromptIndices.has(i), isExcluded = isSelected && exSet.has(`p:${i}`);
+        return `<label class="check-item ${isExcluded ? 'is-excluded' : ''}"><input type="checkbox" ${isSelected ? 'checked' : ''} onchange="togglePromptInWheel(${i},this.checked)" /><span><strong>${i + 1}.</strong> ${escapeAttr(x.t)}${isExcluded ? ' <span class="meta-pill">çıktı</span>' : ''}</span></label>`;
+      }).join('');
     }
     function drawLocalWheel(kind) {
       const c = document.getElementById(`canvas-${kind}`); if (!c) return;
       const ctx = c.getContext('2d'), cx = c.width/2, cy = c.height/2, r = cx-4; ctx.clearRect(0,0,c.width,c.height);
-      const pool = getLocalPool(kind), ce = document.getElementById(kind==='prompts'?'promptWheelCount':kind==='suggestions'?'sugWheelCount':'wlWheelCount'), ex = excludedKeys[kind].size;
-      if (ce) ce.textContent = kind==='prompts'?`${pool.length}/25${ex?` (-${ex})`:''}`:`${pool.length} film${ex?` (-${ex})`:''}`;
-      if (!pool.length) { ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--wheel-empty').trim(); ctx.fill(); return; }
+      const pool = getLocalPool(kind), exCount = getExcludedInCurrentScope(kind).length;
+      const ce = document.getElementById(kind==='prompts'?'promptWheelCount':kind==='suggestions'?'sugWheelCount':'wlWheelCount');
+      if (ce) ce.textContent = kind==='prompts' ? `${pool.length}/25${exCount ? ` (${exCount} çıktı)` : ''}` : `${pool.length} film${exCount ? ` (${exCount} çıktı)` : ''}`;
+      syncExcludedButton(kind);
+      if (!pool.length) { ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--wheel-empty').trim() || '#e6ddcc'; ctx.fill(); return; }
       const sl = (Math.PI*2)/pool.length; let a = localAngles[kind]||0;
       pool.forEach((item,i)=>{ ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a,a+sl); ctx.closePath(); ctx.fillStyle=COLORS[i%COLORS.length]; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke(); ctx.save(); ctx.translate(cx,cy); ctx.rotate(a+sl/2); ctx.textAlign='right'; ctx.fillStyle='#fff'; ctx.font='600 9px Poppins, sans-serif'; ctx.fillText(item.short,r-8,3); ctx.restore(); a+=sl; });
     }
-    const drawAllLocalWheels = () => ['prompts','suggestions','watchlist'].forEach(drawLocalWheel);
-    window.drawLocalWheel = drawLocalWheel; window.resetExcluded = kind => { excludedKeys[kind].clear(); drawLocalWheel(kind); };
-    window.spinLocalWheel = kind => {
-      if (localSpinning[kind]) return; const pool = getLocalPool(kind); if (!pool.length) return alert('Çark boş! Önce madde/film seç veya hariçleri sıfırla.');
-      const idx = Math.floor(Math.random()*pool.length), sl = (Math.PI*2)/pool.length, center = idx*sl+sl/2, cur = localAngles[kind]||0;
-      const desired = ((-Math.PI/2 - center)%(Math.PI*2)+Math.PI*2)%(Math.PI*2), targetAngle = cur + Math.PI*12 + ((desired - ((cur%(Math.PI*2)+Math.PI*2)%(Math.PI*2)) + Math.PI*2)%(Math.PI*2));
-      localSpinning[kind] = true; const t0 = performance.now();
-      const frame = now => { const t = Math.min(1,(now-t0)/2500); localAngles[kind] = cur+(targetAngle-cur)*(1-Math.pow(1-t,3)); drawLocalWheel(kind); if (t<1) requestAnimationFrame(frame); else {
-        localSpinning[kind]=false; const w=pool[idx]; document.getElementById(`res-${kind}`).innerHTML = `<span>${escapeAttr(w.label)}</span>${w.sub?`<small style="color:var(--ok)">${escapeAttr(w.sub)}</small>`:''}`;
-        if (document.getElementById('excludeDrawnToggle')?.checked) excludedKeys[kind].add(w.key);
-        wheelHistory[kind] = [w.label, ...wheelHistory[kind].filter(x=>x!==w.label)].slice(0,10);
-        document.getElementById(`history-${kind}`).innerHTML = wheelHistory[kind].map(h=>`<span class="meta-pill">${escapeAttr(h.slice(0,24))}</span>`).join(''); drawLocalWheel(kind);
-      }}; requestAnimationFrame(frame);
+    const drawAllLocalWheels = () => WHEEL_KINDS.forEach(drawLocalWheel);
+    window.drawLocalWheel = drawLocalWheel;
+    window.resetExcluded = kind => {
+      if (localSpinning[kind]) return;
+      const exSet = getExcludedSet(kind), inScope = getExcludedInCurrentScope(kind);
+      if (!inScope.length) { syncExcludedButton(kind); showToast('Bu çarkta geri alınacak öğe yok.'); return; }
+      inScope.forEach(item => exSet.delete(item.key)); saveExcludedState();
+      if (kind === 'prompts') renderPromptsChecklist();
+      drawLocalWheel(kind); showToast(`Bu çarktan çıkarılan ${inScope.length} öğe geri eklendi.`);
     };
-    window.togglePromptInWheel = (i,ch) => { if(ch)selectedPromptIndices.add(i); else selectedPromptIndices.delete(i); drawLocalWheel('prompts'); };
-    window.selectAllPrompts = ch => { excludedKeys.prompts.clear(); selectedPromptIndices.clear(); if(ch) for(let i=0;i<25;i++)selectedPromptIndices.add(i); renderFunWheelsView(); };
-    window.selectUnfinishedPrompts = () => { const slot = String(document.getElementById('promptMemberSelect')?.value ?? selectedWheelUser); saveWheelUser(slot); const map = state.memberChecks[slot] || {}; excludedKeys.prompts.clear(); selectedPromptIndices.clear(); for (let i=0;i<25;i++) if (!map[String(i)]) selectedPromptIndices.add(i); renderFunWheelsView(); };
+    window.spinLocalWheel = kind => {
+      if (localSpinning[kind]) return; const pool = getLocalPool(kind); if (!pool.length) return alert('Çark boş! Önce madde/film seç veya "Çıkanları Geri Al" butonuna bas.');
+      const idx = Math.floor(Math.random() * pool.length), w = pool[idx], sl = (Math.PI * 2) / pool.length, center = idx * sl + sl / 2, cur = localAngles[kind] || 0;
+      const desired = ((-Math.PI / 2 - center) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const targetAngle = cur + Math.PI * 12 + ((desired - ((cur % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2));
+      localSpinning[kind] = true; syncExcludedButton(kind); const t0 = performance.now();
+      const frame = now => {
+        const t = Math.max(0, Math.min(1, (now - t0) / 2500));
+        localAngles[kind] = cur + (targetAngle - cur) * (1 - Math.pow(1 - t, 3));
+        drawLocalWheel(kind);
+        if (t < 1) requestAnimationFrame(frame);
+        else {
+          localSpinning[kind] = false;
+          const resEl = document.getElementById(`res-${kind}`);
+          if (resEl) {
+            const promptLine = w.promptLabel ? `<span class="wheel-result-prompt" title="${escapeAttr(w.promptLabel)}">📌 ${escapeAttr(w.promptLabel)}</span>` : '';
+            const metaLine = w.sub ? `<small style="color:var(--ok)">${escapeAttr(w.sub)}</small>` : '';
+            resEl.innerHTML = `<span>${escapeAttr(w.label)}</span>${promptLine}${metaLine}`;
+          }
+          if (document.getElementById(`excludeDrawnToggle-${kind}`)?.checked) { getExcludedSet(kind).add(w.key); saveExcludedState(); }
+          wheelHistory[kind] = [{ label: w.label, promptBadge: w.promptBadge || '', promptLabel: w.promptLabel || '' }, ...wheelHistory[kind]].slice(0, 3);
+          renderWheelHistory(kind); if (kind === 'prompts') renderPromptsChecklist(); drawLocalWheel(kind);
+        }
+      };
+      requestAnimationFrame(frame);
+    };
+    window.togglePromptInWheel = (i, ch) => { if (ch) { selectedPromptIndices.add(i); getExcludedSet('prompts').delete(`p:${i}`); saveExcludedState(); } else selectedPromptIndices.delete(i); renderPromptsChecklist(); drawLocalWheel('prompts'); };
+    window.selectAllPrompts = ch => { getExcludedSet('prompts').clear(); saveExcludedState(); selectedPromptIndices.clear(); if (ch) for (let i = 0; i < 25; i++) selectedPromptIndices.add(i); renderPromptsChecklist(); drawLocalWheel('prompts'); };
+    window.selectUnfinishedPrompts = () => { const slot = String(document.getElementById('promptMemberSelect')?.value ?? selectedWheelUser); saveWheelUser(slot); const map = state.memberChecks[slot] || {}; getExcludedSet('prompts').clear(); saveExcludedState(); selectedPromptIndices.clear(); for (let i = 0; i < 25; i++) if (!map[String(i)]) selectedPromptIndices.add(i); renderPromptsChecklist(); drawLocalWheel('prompts'); };
 
     function renderFunWheelsView() {
       const sec = document.getElementById('funWheelsSection'); if (activeView !== 'wheels') { sec.style.display='none'; return; }
       sec.style.display = 'block'; const items = getChallengeItems(), ordered = getOrderedParticipants();
       const pm = document.getElementById('promptMemberSelect'); if (pm) { pm.innerHTML = ordered.map(({p,slotIdx})=>`<option value="${slotIdx}">#${p.orderNo} ${escapeAttr(p.name)} (${countMemberTicks(slotIdx)}/25 tamam)</option>`).join(''); if ([...pm.options].some(o=>o.value===selectedWheelUser)) pm.value = selectedWheelUser; }
-      document.getElementById('promptsChecklist').innerHTML = items.map((x,i)=>`<label class="check-item"><input type="checkbox" ${selectedPromptIndices.has(i)?'checked':''} onchange="togglePromptInWheel(${i},this.checked)" /><span><strong>${i+1}.</strong> ${escapeAttr(x.t)}</span></label>`).join('');
       const ss = document.getElementById('sugFilterSelect'), prevS = ss.value || 'all'; ss.innerHTML = `<option value="all">Tüm Öneriler</option>` + items.map((x,i)=> (state.suggestions[String(i)]||[]).length ? `<option value="${i}">${i+1}. ${escapeAttr(x.t.slice(0,36))} (${state.suggestions[String(i)].length})</option>` : '').join(''); if ([...ss.options].some(o=>o.value===prevS)) ss.value = prevS;
       const ws = document.getElementById('wlMemberSelect'), prevW = ws.value || selectedWheelUser; ws.innerHTML = ordered.map(({p,slotIdx})=>`<option value="${slotIdx}">#${p.orderNo} ${escapeAttr(p.name)}</option>`).join(''); if ([...ws.options].some(o=>o.value===prevW)) ws.value = prevW;
-      drawAllLocalWheels();
+      syncExcludeCheckboxes(); renderPromptsChecklist(); WHEEL_KINDS.forEach(renderWheelHistory); drawAllLocalWheels(); syncExcludedButtons();
     }
 
     function buildGrid() {
       const gridEl = document.getElementById('participantsGrid'), isPersonal = typeof activeView === 'number';
+      const lockAttr = PROMPTS_LOCKED ? 'disabled title="Maddeler kesinleştiği için kilitli"' : '';
+      const drawLockAttr = DRAW_LOCKED ? 'disabled title="Çekiliş tamamlandığı için kilitli"' : '';
       gridEl.classList.toggle('single-focus', isPersonal);
       const entries = isPersonal ? [{p:state.participants[activeView],i:activeView}] : state.participants.map((p,i)=>({p,i}));
-      gridEl.innerHTML = entries.map(({p,i})=>`<div class="p-card"><div class="p-card-header"><input class="p-num-input" type="number" min="1" max="99" data-write value="${p.orderNo}" oninput="updateField(${i},'orderNo',this.value)" /><input data-write value="${escapeAttr(p.name)}" placeholder="İsim" oninput="updateField(${i},'name',this.value)" /><button class="btn-reset btn-xs" data-write onclick="resetParticipant(${i})">Sıfırla</button></div><div class="draw-row"><input data-write value="${escapeAttr(p.country)}" placeholder="Ülke" oninput="updateField(${i},'country',this.value)" /><input data-write type="number" step="0.1" value="${p.countryMult}" oninput="updateField(${i},'countryMult',this.value)" /></div><div class="draw-row"><input data-write value="${escapeAttr(p.director)}" placeholder="Yönetmen" oninput="updateField(${i},'director',this.value)" /><input data-write type="number" step="0.1" value="${p.directorMult}" oninput="updateField(${i},'directorMult',this.value)" /></div><div class="draw-row"><input data-write value="${escapeAttr(p.actor)}" placeholder="Oyuncu" oninput="updateField(${i},'actor',this.value)" /><input data-write type="number" step="0.1" value="${p.actorMult}" oninput="updateField(${i},'actorMult',this.value)" /></div><div class="prompts-box"><input data-write value="${escapeAttr(p.prompt1)}" placeholder="Madde 1" oninput="updateField(${i},'prompt1',this.value)" /><input data-write value="${escapeAttr(p.prompt2)}" placeholder="Madde 2" oninput="updateField(${i},'prompt2',this.value)" /><input data-write value="${escapeAttr(p.prompt3)}" placeholder="Madde 3" oninput="updateField(${i},'prompt3',this.value)" /></div></div>`).join('') + `<div class="wheels-panel-inline"><div class="section-head"><h3>🎡 Çekiliş Çarkları</h3><button class="btn-primary" data-write onclick="spinAll()">Çekiliş Yap</button></div><div class="wheels-row">${['country','director','actor'].map(cat=>`<div class="wheel-box"><strong style="font-size:0.8rem">${cat==='country'?'Ülke':cat==='director'?'Yönetmen':'Oyuncu'}</strong><canvas class="wheel-canvas" id="canvas-${cat}" width="190" height="190"></canvas><div class="wheel-result" id="res-${cat}">Henüz çekilmedi</div><button class="btn-blue btn-xs" data-write onclick="spinWheel('${cat}')">Çevir</button></div>`).join('')}</div></div>`;
-      document.getElementById('item25').value = state.item25 || ''; gridBuilt = true; drawAllWheels(); renderWinners();
+      gridEl.innerHTML = entries.map(({p,i})=>`<div class="p-card"><div class="p-card-header"><input class="p-num-input" type="number" min="1" max="99" ${lockAttr} value="${p.orderNo}" oninput="updateField(${i},'orderNo',this.value)" /><input ${lockAttr} value="${escapeAttr(p.name)}" placeholder="İsim" oninput="updateField(${i},'name',this.value)" /><button class="btn-reset btn-xs" ${lockAttr} onclick="resetParticipant(${i})">Kilitli</button></div><div class="draw-row"><input ${lockAttr} value="${escapeAttr(p.country)}" placeholder="Ülke" oninput="updateField(${i},'country',this.value)" /><input ${lockAttr} type="number" step="0.1" value="${p.countryMult}" oninput="updateField(${i},'countryMult',this.value)" /></div><div class="draw-row"><input ${lockAttr} value="${escapeAttr(p.director)}" placeholder="Yönetmen" oninput="updateField(${i},'director',this.value)" /><input ${lockAttr} type="number" step="0.1" value="${p.directorMult}" oninput="updateField(${i},'directorMult',this.value)" /></div><div class="draw-row"><input ${lockAttr} value="${escapeAttr(p.actor)}" placeholder="Oyuncu" oninput="updateField(${i},'actor',this.value)" /><input ${lockAttr} type="number" step="0.1" value="${p.actorMult}" oninput="updateField(${i},'actorMult',this.value)" /></div><div class="prompts-box"><input ${lockAttr} value="${escapeAttr(p.prompt1)}" placeholder="Madde 1" oninput="updateField(${i},'prompt1',this.value)" /><input ${lockAttr} value="${escapeAttr(p.prompt2)}" placeholder="Madde 2" oninput="updateField(${i},'prompt2',this.value)" /><input ${lockAttr} value="${escapeAttr(p.prompt3)}" placeholder="Madde 3" oninput="updateField(${i},'prompt3',this.value)" /></div></div>`).join('') + `<div class="wheels-panel-inline"><div class="section-head"><h3>🎡 Çekiliş Çarkları <span class="meta-pill">🔒 Kilitli</span></h3><button class="btn-primary" ${drawLockAttr} onclick="spinAll()">🔒 Kilitli</button></div><div class="wheels-row">${['country','director','actor'].map(cat=>`<div class="wheel-box"><strong style="font-size:0.8rem">${cat==='country'?'Ülke':cat==='director'?'Yönetmen':'Oyuncu'}</strong><canvas class="wheel-canvas" id="canvas-${cat}" width="190" height="190"></canvas><div class="wheel-result" id="res-${cat}">Henüz çekilmedi</div><button class="btn-blue btn-xs" ${drawLockAttr} onclick="spinWheel('${cat}')">🔒 Kilitli</button></div>`).join('')}</div></div>`;
+      document.getElementById('item25').value = state.item25 || '';
+      drawAllWheels();
+      renderWinners();
     }
 
-    function renderWinners() { ['country','director','actor'].forEach(cat=>{ const el=document.getElementById('res-'+cat), w=state.winners?.[cat]; if(el) el.innerHTML = w ? `${w.value}<br><small style="color:var(--ok)">#${w.orderNo??''} ${w.name} (${w.weight}x)</small>` : 'Henüz çekilmedi'; }); }
-    function getChallengeItems() { const w = state.winners||{}; const items = [{t: w.country?`${w.country.value} Sinemasından bir film`:'[Çekiliş Bekleniyor] Ülke filmi', tag:'Ülke'},{t: w.director?`Bir ${w.director.value} filmi`:'[Çekiliş Bekleniyor] Yönetmen filmi', tag:'Yönetmen'},{t: w.actor?`${w.actor.value}'ın başrolünde oynadığı bir film`:'[Çekiliş Bekleniyor] Oyuncu filmi', tag:'Oyuncu'}]; getOrderedParticipants().forEach(({p})=>['prompt1','prompt2','prompt3'].forEach((k,m)=>items.push({t:p[k]||`${p.name} - Madde ${m+1}`,tag:`#${p.orderNo} ${p.name}`}))); items.push({t:state.item25||'Bonus Madde',tag:'Bonus'}); return items; }
-    function renderSharedChallengeList() { const s = document.getElementById('sharedChallengeSection'), m = document.getElementById('memberChallengeSection'); if (activeView !== 'all') { s.style.display='none'; m.style.display = activeView==='wheels'?'none':'block'; return; } s.style.display='block'; m.style.display='none'; const items = getChallengeItems(), r = (x,i)=>`<div class="challenge-item"><strong>${i+1}.</strong><span>${escapeAttr(x.t)}</span><span class="tag">${escapeAttr(x.tag)}</span></div>`; document.getElementById('colLeft').innerHTML = items.slice(0,13).map(r).join(''); document.getElementById('colRight').innerHTML = items.slice(13,25).map((x,i)=>r(x,i+13)).join(''); }
+    function renderWinners() {
+      const winners = activeWinners();
+      ['country','director','actor'].forEach(cat => {
+        const el = document.getElementById('res-' + cat), w = winners?.[cat];
+        if (el) el.innerHTML = w ? `${escapeAttr(w.value)}<br><small style="color:var(--ok)">#${w.orderNo??''} ${escapeAttr(w.name)}</small>` : 'Henüz çekilmedi';
+      });
+    }
+    function getChallengeItems() {
+      const w = activeWinners();
+      const items = [
+        { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: `#${w.country?.orderNo ?? 7} ${w.country?.name ?? 'Kıvılcım'} • Ülke` },
+        { t: w.director ? `Bir ${w.director.value} filmi` : '[Çekiliş Bekleniyor] Yönetmen filmi', tag: `#${w.director?.orderNo ?? 6} ${w.director?.name ?? 'Sevde'} • Yönetmen` },
+        { t: w.actor ? `${w.actor.value}'ın başrolünde oynadığı bir film` : '[Çekiliş Bekleniyor] Oyuncu filmi', tag: `#${w.actor?.orderNo ?? 4} ${w.actor?.name ?? 'Cennet'} • Oyuncu` }
+      ];
+      getOrderedParticipants().forEach(({ p }) => ['prompt1','prompt2','prompt3'].forEach((k, m) => items.push({ t: p[k] || `${p.name} - Madde ${m+1}`, tag: `#${p.orderNo} ${p.name}` })));
+      items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus' });
+      return items;
+    }
+    function renderSharedChallengeList() { const s = document.getElementById('sharedChallengeSection'), m = document.getElementById('memberChallengeSection'); if (activeView !== 'all') { s.style.display='none'; m.style.display = typeof activeView==='number'?'block':'none'; return; } s.style.display='block'; m.style.display='none'; const items = getChallengeItems(), r = (x,i)=>`<div class="challenge-item"><strong>${i+1}.</strong><span>${escapeAttr(x.t)}</span><span class="tag">${escapeAttr(x.tag)}</span></div>`; document.getElementById('colLeft').innerHTML = items.slice(0,13).map(r).join(''); document.getElementById('colRight').innerHTML = items.slice(13,25).map((x,i)=>r(x,i+13)).join(''); }
     function renderMemberChallengeList() { if (typeof activeView !== 'number') return; const p = state.participants[activeView], ticks = state.memberChecks[String(activeView)]||{}, watched = state.memberWatched[String(activeView)]||{}; document.getElementById('memberSheetTitle').textContent = `#${p.orderNo} ${p.name} — Sinefil Güvercin Film Challenge 2027`; const wl = state.watchlists[String(activeView)]||[], y2027 = wl.filter(x=>x.year==='2027').length, dirs = new Set(wl.map(x=>x.director).filter(Boolean)).size, countries = new Set(state.participants.map(x=>(x.country||'').trim().toLowerCase()).filter(Boolean)).size; document.getElementById('memberBreakdown').textContent = `2027: ${y2027} • Yönetmen: ${dirs} • Ülke: ${countries}`; const items = getChallengeItems(), r = (x,i)=>`<div class="member-item"><div class="member-item-top"><button class="tick-btn ${ticks[String(i)]?'checked':''}" onclick="toggleMemberTick(${activeView},${i})">✓</button><strong>${i+1}.</strong><span>${escapeAttr(x.t)}</span><span class="tag">${escapeAttr(x.tag)}</span></div><input class="watched-input" data-write value="${escapeAttr(watched[String(i)]||'')}" placeholder="İzlediğin film..." oninput="updateMemberWatched(${activeView},${i},this.value)" /></div>`; document.getElementById('memberColLeft').innerHTML = items.slice(0,13).map(r).join(''); document.getElementById('memberColRight').innerHTML = items.slice(13,25).map((x,i)=>r(x,i+13)).join(''); }
 
-    function renderSuggestionsAccordion() {
-      const sec = document.getElementById('suggestionsSection'); if (activeView !== 'all') { sec.style.display='none'; return; }
-      sec.style.display = 'block'; const q = (document.getElementById('sugSearchInput')?.value||'').toLowerCase().trim(), ordered = getOrderedParticipants();
-      const defaultTarget = typeof activeView === 'number' ? String(activeView) : selectedWheelUser;
-      document.getElementById('suggestionsAccordion').innerHTML = getChallengeItems().map((x,idx)=>{
-        const sugs = (state.suggestions[String(idx)]||[]).map((s,sIdx)=>({s,sIdx})).filter(({s})=>!q || `${s.movie||''} ${s.director||''} ${s.year||''} ${s.by||''}`.toLowerCase().includes(q));
-        const open = openAccordions.has(idx) || !!q;
-        return `<details class="item-acc" ${open?'open':''} ontoggle="toggleAccordion(${idx},this.open)"><summary><span>${idx+1}. ${escapeAttr(x.t)}</span><span class="summary-right"><span class="tag">${sugs.length} öneri</span><span class="toggle-icon">${open?'▾ Gizle':'▸ Göster'}</span></span></summary><div class="acc-body">${sugs.length?`<div class="suggestion-list">${sugs.map(({s,sIdx})=>`<div class="sug-card"><div><div class="sug-movie">${escapeAttr(s.movie||s.title||'')}</div><div class="sug-meta"><span class="sug-author">${escapeAttr(s.by||'Anonim')}</span>${s.director?`<span class="meta-pill">🎬 ${escapeAttr(s.director)}</span>`:''}${s.year?`<span class="meta-pill">📅 ${escapeAttr(s.year)}</span>`:''}</div></div><div class="sug-transfer-row"><select id="sug-target-${idx}-${sIdx}" data-write>${ordered.map(({p,slotIdx})=>`<option value="${slotIdx}" ${String(slotIdx)===defaultTarget?'selected':''}>#${p.orderNo} ${escapeAttr(p.name)}</option>`).join('')}</select><button class="btn-outline btn-xs" data-write onclick="transferSuggestionToWatchlist(${idx},${sIdx})">Listeye Ekle</button><button class="btn-reset btn-xs sug-del" onclick="removeSuggestion(${idx},${sIdx})">×</button></div></div>`).join('')}</div>`:'<small style="color:var(--muted)">Öneri yok.</small>'}<div class="s-form"><input id="sug-by-${idx}" data-write placeholder="Öneren" /><input id="sug-movie-${idx}" data-write placeholder="Film adı..." /><input id="sug-dir-${idx}" data-write placeholder="Yönetmen..." /><input id="sug-year-${idx}" data-write type="number" placeholder="Yıl" /><button class="btn-blue btn-xs" data-write onclick="addSuggestion(${idx})">Öner</button></div></div></details>`;
-      }).join('');
+    function renderSuggestionCard(item, idx, s, sIdx, ordered, defaultTarget, rawQuery, showItemBadge) {
+      const title = s.movie || s.title || s.film || s.name || '';
+      const itemBadge = showItemBadge
+        ? `<span class="sug-item-pill" title="${escapeAttr(`${idx + 1}. ${item.t || ''}`)}">#${idx + 1} ${highlightMatch(item.t || '', rawQuery)}</span>`
+        : '';
+      return `<div class="sug-card ${rawQuery ? 'is-match' : ''}">
+        <div>
+          ${itemBadge}
+          <div class="sug-movie" style="${showItemBadge ? 'margin-top:5px;' : ''}">${highlightMatch(title, rawQuery)}</div>
+          <div class="sug-meta">
+            <span class="sug-author">${highlightMatch(s.by || 'Anonim', rawQuery)}</span>
+            ${s.director ? `<span class="meta-pill">🎬 ${highlightMatch(s.director, rawQuery)}</span>` : ''}
+            ${s.year ? `<span class="meta-pill">📅 ${highlightMatch(s.year, rawQuery)}</span>` : ''}
+          </div>
+        </div>
+        <div class="sug-transfer-row">
+          <select id="sug-target-${idx}-${sIdx}" data-write>${ordered.map(({ p, slotIdx }) => `<option value="${slotIdx}" ${String(slotIdx) === defaultTarget ? 'selected' : ''}>#${p.orderNo} ${escapeAttr(p.name)}</option>`).join('')}</select>
+          <button class="btn-outline btn-xs" data-write onclick="transferSuggestionToWatchlist(${idx},${sIdx})">Listeye Ekle</button>
+          <button class="btn-reset btn-xs sug-del" onclick="removeSuggestion(${idx},${sIdx})">×</button>
+        </div>
+      </div>`;
     }
 
-    function renderWatchlist() { const sec = document.getElementById('personalWatchlistSection'); if (typeof activeView !== 'number') { sec.style.display='none'; return; } sec.style.display = 'block'; const p = state.participants[activeView]; document.getElementById('watchlistTitle').textContent = `🎬 ${p.name} — İzlemeyi Düşündüklerim`; const q = (document.getElementById('wlSearchInput')?.value||'').toLowerCase().trim(), f = document.getElementById('wlFilterSelect')?.value||'all'; const rows = (state.watchlists[String(activeView)]||[]).map((item,idx)=>({item,idx})).filter(({item})=> (f==='all'||(f==='done'&&item.done)||(f==='open'&&!item.done)) && (!q || `${item.title} ${item.director||''} ${item.platform||''} ${item.note||''}`.toLowerCase().includes(q))); document.getElementById('watchlistItems').innerHTML = rows.length ? rows.map(({item,idx})=>`<div class="watchlist-row ${item.done?'done':''}"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;"><input type="checkbox" style="width:auto" data-write ${item.done?'checked':''} onchange="toggleWatchlistItem(${idx})" /><div class="watchlist-info"><span class="watchlist-title">${escapeAttr(item.title)}</span><div class="watchlist-sub">${item.director?`<span class="meta-pill">🎬 ${escapeAttr(item.director)}</span>`:''}${item.year?`<span class="meta-pill">📅 ${escapeAttr(item.year)}</span>`:''}${item.rating?`<span class="meta-pill">⭐ ${escapeAttr(item.rating)}/5</span>`:''}${item.platform?`<span class="meta-pill">📺 ${escapeAttr(item.platform)}</span>`:''}${item.note?`<span class="meta-pill">📝 ${escapeAttr(item.note)}</span>`:''}</div></div></label><button class="btn-reset btn-xs" data-write onclick="removeWatchlistItem(${idx})">Sil</button></div>`).join('') : '<small style="color:var(--muted)">Film bulunamadı.</small>'; }
+    function renderSuggestionsAccordion() {
+      const sec = document.getElementById('suggestionsSection');
+      if (!sec) return;
+      if (activeView !== 'all') { sec.style.display = 'none'; return; }
+      sec.style.display = 'block';
 
-    function renderAll() { renderStats(); renderLeaderSlider(); renderTabs(); buildGrid(); renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); renderWatchlist(); renderFunWheelsView(); applyReadOnlyUI(); syncUndoButton(); }
+      const rawQuery = (document.getElementById('sugSearchInput')?.value || '').trim();
+      const q = normalizeTr(rawQuery);
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const ordered = getOrderedParticipants();
+      const defaultTarget = typeof activeView === 'number' ? String(activeView) : selectedWheelUser;
+      const items = getChallengeItems();
+      const summaryEl = document.getElementById('sugSearchSummary');
+      const container = document.getElementById('suggestionsAccordion');
+      const openAllBtn = document.getElementById('sugOpenAllBtn');
+      const closeAllBtn = document.getElementById('sugCloseAllBtn');
+
+      const matchesTerms = text => {
+        if (!terms.length) return true;
+        const hay = normalizeTr(text);
+        return terms.every(t => hay.includes(t));
+      };
+
+      if (openAllBtn) openAllBtn.style.display = terms.length ? 'none' : '';
+      if (closeAllBtn) closeAllBtn.style.display = terms.length ? 'none' : '';
+
+      if (terms.length) {
+        const matchedCards = [];
+        const matchedItemIndices = new Set();
+
+        items.forEach((x, idx) => {
+          const allSugs = getSuggestionsForItem(idx);
+          const itemText = `${idx + 1} ${x.t || ''} ${x.tag || ''}`;
+          const itemMatch = matchesTerms(itemText);
+
+          if (itemMatch) matchedItemIndices.add(idx);
+
+          allSugs.forEach(({ s, sIdx }) => {
+            const title = s.movie || s.title || s.film || s.name || '';
+            const blob = `${title} ${s.director || ''} ${s.year || ''} ${s.by || ''} ${itemText}`;
+            if (matchesTerms(blob)) {
+              matchedCards.push({ x, idx, s, sIdx });
+              matchedItemIndices.add(idx);
+            }
+          });
+        });
+
+        if (summaryEl) {
+          summaryEl.style.display = 'flex';
+          summaryEl.innerHTML = `<span>🔎 <strong>"${escapeAttr(rawQuery)}"</strong> için <strong>${matchedItemIndices.size}</strong> eşleşen madde ve <strong>${matchedCards.length}</strong> film önerisi</span>`;
+        }
+
+        const accEntries = [...matchedItemIndices]
+          .sort((a, b) => a - b)
+          .map(idx => {
+            const x = items[idx];
+            const allSugs = getSuggestionsForItem(idx);
+            const itemText = `${idx + 1} ${x.t || ''} ${x.tag || ''}`;
+            const sugs = matchesTerms(itemText)
+              ? allSugs
+              : allSugs.filter(({ s }) => matchesTerms(`${s.movie || s.title || s.film || s.name || ''} ${s.director || ''} ${s.year || ''} ${s.by || ''}`));
+            return { x, idx, sugs, totalCount: allSugs.length };
+          });
+
+        const itemsHtml = accEntries.length
+          ? `<div class="search-group"><div class="search-group-title">📌 Eşleşen Maddeler (${accEntries.length})</div>${accEntries.map(({ x, idx, sugs, totalCount }) => {
+              const open = openAccordions.has(idx) || sugs.length > 0;
+              return `<details class="item-acc" ${open ? 'open' : ''} ontoggle="toggleAccordion(${idx},this.open)"><summary><span>${idx + 1}. ${highlightMatch(x.t, rawQuery)}</span><span class="summary-right"><span class="tag">${sugs.length}/${totalCount} öneri</span><span class="toggle-icon">${open ? '▾ Gizle' : '▸ Göster'}</span></span></summary><div class="acc-body">${sugs.length ? `<div class="suggestion-list">${sugs.map(({ s, sIdx }) => renderSuggestionCard(x, idx, s, sIdx, ordered, defaultTarget, rawQuery, false)).join('')}</div>` : '<small style="color:var(--muted)">Eşleşen öneri yok.</small>'}</div></details>`;
+            }).join('')}</div>`
+          : '';
+
+        const cardsHtml = matchedCards.length
+          ? `<div class="search-group"><div class="search-group-title">🎬 Eşleşen Film Önerileri (${matchedCards.length})</div><div class="suggestion-list">${matchedCards.map(({ x, idx, s, sIdx }) => renderSuggestionCard(x, idx, s, sIdx, ordered, defaultTarget, rawQuery, true)).join('')}</div></div>`
+          : '';
+
+        if (!itemsHtml && !cardsHtml) {
+          container.innerHTML = `<small style="color:var(--muted)">"${escapeAttr(rawQuery)}" ile eşleşen madde veya film önerisi bulunamadı.</small>`;
+          return;
+        }
+        container.innerHTML = itemsHtml + cardsHtml;
+        applyReadOnlyUI();
+        return;
+      }
+
+      if (summaryEl) { summaryEl.style.display = 'none'; summaryEl.innerHTML = ''; }
+
+      container.innerHTML = items.map((x, idx) => {
+        const sugs = getSuggestionsForItem(idx);
+        const open = openAccordions.has(idx);
+        return `<details class="item-acc" ${open ? 'open' : ''} ontoggle="toggleAccordion(${idx},this.open)"><summary><span>${idx + 1}. ${escapeAttr(x.t)}</span><span class="summary-right"><span class="tag">${sugs.length} öneri</span><span class="toggle-icon">${open ? '▾ Gizle' : '▸ Göster'}</span></span></summary><div class="acc-body">${sugs.length ? `<div class="suggestion-list">${sugs.map(({ s, sIdx }) => renderSuggestionCard(x, idx, s, sIdx, ordered, defaultTarget, '', false)).join('')}</div>` : '<small style="color:var(--muted)">Öneri yok.</small>'}<div class="s-form"><input id="sug-by-${idx}" data-write placeholder="Öneren" /><input id="sug-movie-${idx}" data-write placeholder="Film adı..." /><input id="sug-dir-${idx}" data-write placeholder="Yönetmen..." /><input id="sug-year-${idx}" data-write type="number" placeholder="Yıl" /><button class="btn-blue btn-xs" data-write onclick="addSuggestion(${idx})">Öner</button></div></div></details>`;
+      }).join('');
+      applyReadOnlyUI();
+    }
+    window.renderSuggestionsAccordion = renderSuggestionsAccordion;
+
+    function syncWatchlistPromptSelects(items) {
+      const addSel = document.getElementById('watchlistPrompt');
+      if (addSel) {
+        const prev = addSel.value;
+        addSel.innerHTML = `<option value="">Madde seç (opsiyonel)</option>` + items.map((x, i) => `<option value="${i}">${i + 1}. ${escapeAttr(x.t.slice(0, 42))}</option>`).join('');
+        if ([...addSel.options].some(o => o.value === prev)) addSel.value = prev;
+      }
+      const fltSel = document.getElementById('wlPromptFilter');
+      if (fltSel) {
+        const prevF = fltSel.value || 'all';
+        fltSel.innerHTML = `<option value="all">Tüm Maddeler</option><option value="none">Madde Seçilmedi</option>` + items.map((x, i) => `<option value="${i}">${i + 1}. ${escapeAttr(x.t.slice(0, 34))}</option>`).join('');
+        if ([...fltSel.options].some(o => o.value === prevF)) fltSel.value = prevF;
+      }
+    }
+
+    function renderWatchlist() {
+      const sec = document.getElementById('personalWatchlistSection');
+      if (typeof activeView !== 'number') { sec.style.display = 'none'; return; }
+      sec.style.display = 'block';
+      const p = state.participants[activeView];
+      document.getElementById('watchlistTitle').textContent = `🎬 ${p.name} — İzlemeyi Düşündüklerim`;
+      const items = getChallengeItems();
+      syncWatchlistPromptSelects(items);
+      const q = normalizeTr(document.getElementById('wlSearchInput')?.value || '');
+      const f = document.getElementById('wlFilterSelect')?.value || 'all';
+      const pf = document.getElementById('wlPromptFilter')?.value || 'all';
+      const rows = (state.watchlists[String(activeView)] || [])
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          const statusOk = f === 'all' || (f === 'done' && item.done) || (f === 'open' && !item.done);
+          const hasIdx = Number.isInteger(Number(item?.promptIndex)) && Number(item.promptIndex) >= 0;
+          const promptOk = pf === 'all'
+            || (pf === 'none' && !hasIdx && !item?.promptLabel)
+            || (hasIdx && String(Number(item.promptIndex)) === pf);
+          const badgeTxt = getPromptBadgeText(item);
+          const searchOk = !q || normalizeTr(`${item.title} ${item.director || ''} ${item.platform || ''} ${item.note || ''} ${badgeTxt}`).includes(q);
+          return statusOk && promptOk && searchOk;
+        });
+      document.getElementById('watchlistItems').innerHTML = rows.length ? rows.map(({ item, idx }) => {
+        const promptBadge = getPromptBadgeText(item);
+        return `<div class="watchlist-row ${item.done ? 'done' : ''}"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;"><input type="checkbox" style="width:auto" data-write ${item.done ? 'checked' : ''} onchange="toggleWatchlistItem(${idx})" /><div class="watchlist-info"><span class="watchlist-title">${escapeAttr(item.title)}</span><div class="watchlist-sub"><span class="prompt-pill">📌 ${escapeAttr(promptBadge)}</span>${item.director ? `<span class="meta-pill">🎬 ${escapeAttr(item.director)}</span>` : ''}${item.year ? `<span class="meta-pill">📅 ${escapeAttr(item.year)}</span>` : ''}${item.rating ? `<span class="meta-pill">⭐ ${escapeAttr(item.rating)}/5</span>` : ''}${item.platform ? `<span class="meta-pill">📺 ${escapeAttr(item.platform)}</span>` : ''}${item.note ? `<span class="meta-pill">📝 ${escapeAttr(item.note)}</span>` : ''}</div></div></label><button class="btn-reset btn-xs" data-write onclick="removeWatchlistItem(${idx})">Sil</button></div>`;
+      }).join('') : '<small style="color:var(--muted)">Film bulunamadı.</small>';
+      applyReadOnlyUI();
+    }
+
+    function renderAll() { renderStats(); renderTrustWallShameStrip(); renderLeaderSlider(); renderTabs(); buildGrid(); renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); renderWatchlist(); renderFunWheelsView(); renderTrustView(); applyReadOnlyUI(); syncUndoButton(); }
+
+    loadExcludedState();
+    loadExcludeMode();
     const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })() || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    renderAll(); applyTheme(savedTheme);
+    renderAll();
+    applyTheme(savedTheme);
 
     try {
       db = getDatabase(initializeApp(firebaseConfig));
       onValue(ref(db, `rooms/${roomId}`), snap => {
         const val = snap.val(); if (!val) { document.getElementById('syncStatus').textContent = `Canlı: ${roomId}`; return; }
-        isRemoteApplying = true; const prev = state.spinTrigger?.id;
-        state = { ...state, ...val, participants: normalizeParticipants(val.participants), angles: val.angles||{country:0,director:0,actor:0}, suggestions: val.suggestions||{}, memberChecks: val.memberChecks||{}, memberWatched: val.memberWatched||{}, watchlists: val.watchlists||{} };
+        isRemoteApplying = true;
+        state = {
+          ...state, ...val,
+          participants: normalizeParticipants(val.participants),
+          winners: DRAW_LOCKED ? { ...LOCKED_WINNERS } : (val.winners || {}),
+          angles: val.angles || { country: 0, director: 0, actor: 0 },
+          suggestions: val.suggestions || {},
+          memberChecks: val.memberChecks || {},
+          memberWatched: val.memberWatched || {},
+          watchlists: val.watchlists || {},
+          signatures: val.signatures || {}
+        };
         document.getElementById('syncStatus').textContent = isReadOnly ? `İzleyici: ${roomId}` : `Canlı Bağlı: ${roomId}`;
         renderAll();
-        if (val.spinTrigger && val.spinTrigger.id !== prev) animateWheel(val.spinTrigger.cat, val.spinTrigger.targetAngle, val.spinTrigger.winner);
         isRemoteApplying = false;
       }, e => { document.getElementById('syncStatus').textContent = `Hata: ${e.message}`; });
     } catch (e) { document.getElementById('syncStatus').textContent = `Firebase Hatası: ${e.message}`; }
