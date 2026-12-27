@@ -8,16 +8,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      --bg: #e5dccb;
       --paper: #f7f2e7; --paper-dark: #ede5d4; --ink: #2b2623; --muted: #6c6258;
       --red: #d94b3d; --blue: #5299c7; --gold: #c99736; --border: #d8ccb8;
-      --card: #fffdf8; --ok: #2e7d52;
+      --card: #fffdf8; --ok: #2e7d52; --input-bg: #fff; --badge-bg: rgba(0,0,0,0.08);
+      --pill-bg: #e8f1f8; --pill-ink: #2b5f82; --meta-pill-bg: #efe8da; --meta-pill-ink: #5b5247;
+      --wheel-empty: #e6ddcc; --airmail-stripe: #fffdf8;
+    }
+    [data-theme="dark"] {
+      --bg: #121417;
+      --paper: #1b1e24; --paper-dark: #232730; --ink: #ece8e1; --muted: #a69f95;
+      --red: #e05b4d; --blue: #64a8d6; --gold: #ddb04c; --border: #343a46;
+      --card: #21252d; --ok: #46a874; --input-bg: #16191f; --badge-bg: rgba(255,255,255,0.14);
+      --pill-bg: #243849; --pill-ink: #9fd0f0; --meta-pill-bg: #2c313c; --meta-pill-ink: #d4cec4;
+      --wheel-empty: #2a2f3a; --airmail-stripe: #21252d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Poppins', sans-serif; background: #e5dccb; color: var(--ink); padding: 18px; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--ink); padding: 18px; transition: background 0.2s, color 0.2s; }
     .airmail-wrapper {
       max-width: 1240px; margin: 0 auto; padding: 14px; border-radius: 14px;
-      background: repeating-linear-gradient(-45deg, var(--red) 0 18px, #fffdf8 18px 32px, var(--blue) 32px 50px, #fffdf8 50px 64px);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+      background: repeating-linear-gradient(-45deg, var(--red) 0 18px, var(--airmail-stripe) 18px 32px, var(--blue) 32px 50px, var(--airmail-stripe) 50px 64px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.24);
     }
     .paper { background: var(--paper); border-radius: 8px; padding: 26px 30px 34px; }
     header { text-align: center; padding-bottom: 16px; border-bottom: 2px dashed var(--border); margin-bottom: 20px; }
@@ -38,13 +49,13 @@
       display: inline-flex; align-items: center; gap: 6px;
     }
     .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .tab-badge { font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; background: rgba(0,0,0,0.08); }
+    .tab-badge { font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; background: var(--badge-bg); }
     .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); }
     button { font-family: 'Poppins', sans-serif; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
     .btn-primary { background: var(--red); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--ink); }
-    .btn-reset { background: #fbeae8; color: var(--red); border: 1px solid #ecc2bd; }
+    .btn-reset { background: rgba(217, 75, 61, 0.14); color: var(--red); border: 1px solid rgba(217, 75, 61, 0.35); }
     .btn-xs { padding: 4px 8px; font-size: 0.74rem; border-radius: 6px; }
     .participants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
     .participants-grid.single-focus { grid-template-columns: minmax(320px, 520px) 1fr; }
@@ -63,19 +74,25 @@
       width: 46px !important; height: 30px; border-radius: 8px; background: var(--blue) !important; color: #fff !important;
       font-size: 0.85rem; font-weight: 700; text-align: center; padding: 2px 4px !important; border: none !important; flex-shrink: 0;
     }
-    input { width: 100%; font-family: 'Poppins', sans-serif; font-size: 0.84rem; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+    input {
+      width: 100%; font-family: 'Poppins', sans-serif; font-size: 0.84rem; padding: 6px 9px;
+      border: 1px solid var(--border); border-radius: 6px; background: var(--input-bg); color: var(--ink);
+    }
     .draw-row { display: grid; grid-template-columns: 1fr 72px; gap: 6px; margin-bottom: 7px; }
     .prompts-box { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--border); }
     .wheels-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 720px) { .wheels-row { grid-template-columns: 1fr; } }
     .wheel-box { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
-    .wheel-canvas { width: 190px; height: 190px; border-radius: 50%; border: 3px solid #fff; margin: 8px auto; display: block; }
-    .wheel-result { min-height: 40px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; }
+    .wheel-canvas { width: 190px; height: 190px; border-radius: 50%; border: 3px solid var(--card); margin: 8px auto; display: block; }
+    .wheel-result {
+      min-height: 40px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px; font-size: 0.82rem; font-weight: 600; margin-bottom: 8px;
+    }
     .challenge-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
     @media (max-width: 780px) { .challenge-columns { grid-template-columns: 1fr; } }
-    .challenge-item { border-bottom: 1px solid #d7cbb8; padding: 9px 4px; font-size: 0.88rem; display: flex; gap: 6px; align-items: flex-start; }
+    .challenge-item { border-bottom: 1px solid var(--border); padding: 9px 4px; font-size: 0.88rem; display: flex; gap: 6px; align-items: flex-start; }
     .tag { margin-left: auto; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
-    .member-item { border-bottom: 1px solid #d7cbb8; padding: 10px 4px; display: grid; gap: 6px; }
+    .member-item { border-bottom: 1px solid var(--border); padding: 10px 4px; display: grid; gap: 6px; }
     .member-item-top { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
     .tick-btn {
       width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border);
@@ -93,30 +110,36 @@
     details.item-acc summary::-webkit-details-marker { display: none; }
     .summary-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .toggle-icon {
-      font-size: 0.72rem; color: var(--muted); background: #fff; border: 1px solid var(--border);
+      font-size: 0.72rem; color: var(--muted); background: var(--card); border: 1px solid var(--border);
       padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px;
     }
     .acc-body { padding: 12px; background: var(--card); border-top: 1px dashed var(--border); display: grid; gap: 10px; }
-    .suggestion-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+    .suggestion-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
     .sug-card {
       background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--blue);
       border-radius: 8px; padding: 8px 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .sug-movie { font-size: 0.84rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
-    .sug-meta { margin-top: 4px; display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); }
-    .sug-author { background: #e8f1f8; color: #2b5f82; padding: 1px 7px; border-radius: 999px; font-weight: 600; }
-    .sug-del { background: #fbeae8; color: var(--red); border: 1px solid #ecc2bd; padding: 2px 6px; font-size: 0.72rem; border-radius: 6px; flex-shrink: 0; }
-    .s-form { display: grid; grid-template-columns: 150px 1fr auto; gap: 7px; }
-    @media (max-width: 600px) { .s-form { grid-template-columns: 1fr; } }
+    .sug-meta { margin-top: 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); }
+    .sug-author { background: var(--pill-bg); color: var(--pill-ink); padding: 1px 7px; border-radius: 999px; font-weight: 600; }
+    .meta-pill { background: var(--meta-pill-bg); color: var(--meta-pill-ink); padding: 1px 7px; border-radius: 999px; font-weight: 500; }
+    .sug-del { background: rgba(217, 75, 61, 0.14); color: var(--red); border: 1px solid rgba(217, 75, 61, 0.35); padding: 2px 6px; font-size: 0.72rem; border-radius: 6px; flex-shrink: 0; }
+    .s-form { display: grid; grid-template-columns: 130px 1.2fr 1fr 84px auto; gap: 7px; }
+    @media (max-width: 780px) { .s-form { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .s-form { grid-template-columns: 1fr; } }
     .personal-box { border-left: 4px solid var(--gold); }
     .watchlist-list { margin-top: 8px; display: grid; gap: 6px; }
     .watchlist-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--paper); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 0.83rem;
     }
-    .watchlist-row.done span { text-decoration: line-through; color: var(--muted); }
-    .p-form { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+    .watchlist-info { display: flex; flex-direction: column; gap: 2px; }
+    .watchlist-sub { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.72rem; color: var(--muted); }
+    .watchlist-row.done .watchlist-title { text-decoration: line-through; color: var(--muted); }
+    .p-form { display: grid; grid-template-columns: 1.3fr 1fr 88px auto; gap: 6px; }
+    @media (max-width: 680px) { .p-form { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .p-form { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -135,7 +158,10 @@
           <button class="btn-outline btn-xs" onclick="exportBackup()">JSON Yedek Al</button>
           <button class="btn-reset btn-xs" onclick="resetAllList()">Tüm Listeyi Sıfırla</button>
         </div>
-        <span class="status-dot" id="syncStatus">Bağlanıyor...</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn-outline btn-xs" id="themeToggleBtn" onclick="toggleTheme()">🌙 Karanlık Mod</button>
+          <span class="status-dot" id="syncStatus">Bağlanıyor...</span>
+        </div>
       </div>
 
       <div id="memberTabs" class="member-tabs"></div>
@@ -171,7 +197,9 @@
       <section id="personalWatchlistSection" class="panel-box personal-box" style="display:none;">
         <h3 id="watchlistTitle">🎬 İzlemeyi Düşündüklerim</h3>
         <div class="p-form" style="margin-top:8px;">
-          <input id="watchlistInput" placeholder="İzlemeyi düşündüğün filmi yaz..." />
+          <input id="watchlistInput" placeholder="Film adı..." />
+          <input id="watchlistDirector" placeholder="Yönetmen..." />
+          <input id="watchlistYear" type="number" min="1888" max="2035" placeholder="Yıl" />
           <button class="btn-blue btn-xs" onclick="addWatchlistItem()">Listeye Ekle</button>
         </div>
         <div id="watchlistItems" class="watchlist-list"></div>
@@ -194,6 +222,24 @@
       appId: "1:105381411496:web:46cf797c057843c5c2a09d",
       measurementId: "G-DNMV38M1S6"
     };
+
+    const THEME_KEY = 'sinefil_theme_2027';
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️ Aydınlık Mod' : '🌙 Karanlık Mod';
+      drawAllWheels();
+    }
+    window.toggleTheme = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyTheme(next);
+    };
+    const savedTheme = (() => {
+      try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+    })() || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
 
     const COLORS = ['#d94b3d', '#5299c7', '#e3a83b', '#4d9b72', '#8e6bb5', '#e07a5f', '#3d7c8a'];
     const params = new URLSearchParams(location.search);
@@ -490,18 +536,24 @@
     window.addSuggestion = (itemIdx) => {
       const byInput = document.getElementById(`sug-by-${itemIdx}`);
       const movieInput = document.getElementById(`sug-movie-${itemIdx}`);
+      const directorInput = document.getElementById(`sug-dir-${itemIdx}`);
+      const yearInput = document.getElementById(`sug-year-${itemIdx}`);
       const movie = (movieInput?.value || '').trim();
       if (!movie) return;
+      const director = (directorInput?.value || '').trim();
+      const year = (yearInput?.value || '').trim();
       const defaultAuthor = activeView === 'all'
         ? 'Anonim'
         : (state.participants[activeView]?.name || `${activeView + 1}. Kişi`);
       const by = (byInput?.value || '').trim() || defaultAuthor;
       const key = String(itemIdx);
       const list = Array.isArray(state.suggestions[key]) ? state.suggestions[key] : [];
-      list.push({ by, movie });
+      list.push({ by, movie, director, year });
       state.suggestions[key] = list;
       openAccordions.add(itemIdx);
       movieInput.value = '';
+      if (directorInput) directorInput.value = '';
+      if (yearInput) yearInput.value = '';
       pushUpdate();
     };
 
@@ -515,14 +567,20 @@
 
     window.addWatchlistItem = () => {
       if (activeView === 'all') return;
-      const input = document.getElementById('watchlistInput');
-      const title = (input?.value || '').trim();
+      const titleInput = document.getElementById('watchlistInput');
+      const dirInput = document.getElementById('watchlistDirector');
+      const yearInput = document.getElementById('watchlistYear');
+      const title = (titleInput?.value || '').trim();
       if (!title) return;
+      const director = (dirInput?.value || '').trim();
+      const year = (yearInput?.value || '').trim();
       const key = String(activeView);
       const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
-      list.push({ title, done: false });
+      list.push({ title, director, year, done: false });
       state.watchlists[key] = list;
-      input.value = '';
+      titleInput.value = '';
+      if (dirInput) dirInput.value = '';
+      if (yearInput) yearInput.value = '';
       pushUpdate();
       renderWatchlist();
     };
@@ -570,7 +628,8 @@
       const pool = getPool(cat);
       if (!pool.length) {
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fillStyle = '#e6ddcc'; ctx.fill(); return;
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--wheel-empty').trim() || '#e6ddcc';
+        ctx.fill(); return;
       }
       const total = pool.reduce((s, x) => s + x.weight, 0);
       let angle = state.angles[cat] || 0;
@@ -791,8 +850,12 @@
         const cardsHtml = sugs.map((s, sIdx) => `
           <div class="sug-card">
             <div>
-              <div class="sug-movie">${escapeAttr(s.movie)}</div>
-              <div class="sug-meta"><span class="sug-author">Öneren: ${escapeAttr(s.by || 'Anonim')}</span></div>
+              <div class="sug-movie">${escapeAttr(s.movie || s.title || '')}</div>
+              <div class="sug-meta">
+                <span class="sug-author">Öneren: ${escapeAttr(s.by || 'Anonim')}</span>
+                ${s.director ? `<span class="meta-pill">🎬 ${escapeAttr(s.director)}</span>` : ''}
+                ${s.year ? `<span class="meta-pill">📅 ${escapeAttr(s.year)}</span>` : ''}
+              </div>
             </div>
             <button class="sug-del" title="Öneriyi sil" onclick="removeSuggestion(${idx}, ${sIdx})">×</button>
           </div>
@@ -810,8 +873,10 @@
             <div class="acc-body">
               ${cardsHtml ? `<div class="suggestion-list">${cardsHtml}</div>` : '<small style="color:var(--muted)">Bu madde için henüz öneri yok.</small>'}
               <div class="s-form">
-                <input id="sug-by-${idx}" placeholder="Öneren kişi (ör. Ayşe)" />
-                <input id="sug-movie-${idx}" placeholder="Bu madde için film öner..." />
+                <input id="sug-by-${idx}" placeholder="Öneren kişi" />
+                <input id="sug-movie-${idx}" placeholder="Film adı..." />
+                <input id="sug-dir-${idx}" placeholder="Yönetmen..." />
+                <input id="sug-year-${idx}" type="number" min="1888" max="2035" placeholder="Yıl" />
                 <button class="btn-blue btn-xs" onclick="addSuggestion(${idx})">Öner</button>
               </div>
             </div>
@@ -836,7 +901,15 @@
             <div class="watchlist-row ${item.done ? 'done' : ''}">
               <label style="display:flex;gap:8px;align-items:center;cursor:pointer;">
                 <input type="checkbox" style="width:auto;" ${item.done ? 'checked' : ''} onchange="toggleWatchlistItem(${idx})" />
-                <span>${escapeAttr(item.title)}</span>
+                <div class="watchlist-info">
+                  <span class="watchlist-title">${escapeAttr(item.title)}</span>
+                  ${(item.director || item.year) ? `
+                    <div class="watchlist-sub">
+                      ${item.director ? `<span class="meta-pill">🎬 ${escapeAttr(item.director)}</span>` : ''}
+                      ${item.year ? `<span class="meta-pill">📅 ${escapeAttr(item.year)}</span>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
               </label>
               <button class="btn-reset btn-xs" onclick="removeWatchlistItem(${idx})">Sil</button>
             </div>
