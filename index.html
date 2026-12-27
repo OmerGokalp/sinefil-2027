@@ -8,16 +8,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #e5dccb;
-      --paper: #f7f2e7; --paper-dark: #ede5d4; --ink: #2b2623; --muted: #6c6258;
+      --bg: #e5dccb; --paper: #f7f2e7; --paper-dark: #ede5d4; --ink: #2b2623; --muted: #6c6258;
       --red: #d94b3d; --blue: #5299c7; --gold: #c99736; --border: #d8ccb8;
       --card: #fffdf8; --ok: #2e7d52; --input-bg: #fff; --badge-bg: rgba(0,0,0,0.08);
       --pill-bg: #e8f1f8; --pill-ink: #2b5f82; --meta-pill-bg: #efe8da; --meta-pill-ink: #5b5247;
       --wheel-empty: #e6ddcc; --airmail-stripe: #fffdf8;
     }
     [data-theme="dark"] {
-      --bg: #121417;
-      --paper: #1b1e24; --paper-dark: #232730; --ink: #ece8e1; --muted: #a69f95;
+      --bg: #121417; --paper: #1b1e24; --paper-dark: #232730; --ink: #ece8e1; --muted: #a69f95;
       --red: #e05b4d; --blue: #64a8d6; --gold: #ddb04c; --border: #343a46;
       --card: #21252d; --ok: #46a874; --input-bg: #16191f; --badge-bg: rgba(255,255,255,0.14);
       --pill-bg: #243849; --pill-ink: #9fd0f0; --meta-pill-bg: #2c313c; --meta-pill-ink: #d4cec4;
@@ -31,40 +29,55 @@
       box-shadow: 0 12px 35px rgba(0,0,0,0.24);
     }
     .paper { background: var(--paper); border-radius: 8px; padding: 26px 30px 34px; }
-    header { text-align: center; padding-bottom: 16px; border-bottom: 2px dashed var(--border); margin-bottom: 20px; }
+    header { text-align: center; padding-bottom: 16px; border-bottom: 2px dashed var(--border); margin-bottom: 16px; }
     header h1 { font-family: 'Pacifico', cursive; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; }
-    .room-bar {
+    .room-bar, .stats-strip, .member-tabs {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
     }
-    .room-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .status-dot { font-size: 0.8rem; font-weight: 600; color: var(--ok); }
-    .member-tabs {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+    .stats-strip { justify-content: flex-start; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+    .stats-btn { background: none; border: none; color: inherit; font: inherit; padding: 0; cursor: pointer; text-decoration: underline dotted; }
+    .common-panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; margin-bottom: 12px; display: none; gap: 7px; flex-wrap: wrap; align-items: center; font-size: 0.78rem;
     }
+    .leader-slider-wrap {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+    }
+    .leader-track { display: flex; gap: 8px; overflow-x: auto; scroll-behavior: smooth; flex: 1; scrollbar-width: none; }
+    .leader-track::-webkit-scrollbar { display: none; }
+    .leader-slide { min-width: 240px; flex: 0 0 auto; background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.75rem; }
+    .leader-slide strong { display: block; font-size: 0.78rem; margin-bottom: 2px; }
+    .room-controls, .btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .status-dot { font-size: 0.8rem; font-weight: 600; color: var(--ok); }
+    .member-tabs { justify-content: flex-start; gap: 6px; padding: 8px 10px; margin-bottom: 18px; }
     .tab-btn {
       background: var(--paper); border: 1px solid var(--border); color: var(--ink);
       padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .tab-btn.wheels-tab.active { background: var(--gold); color: #1b1e24; border-color: var(--gold); }
     .tab-badge { font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; background: var(--badge-bg); }
     .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); }
+    .mini-award { font-size: 0.66rem; padding: 1px 5px; border-radius: 999px; background: rgba(201,151,54,0.22); color: var(--gold); }
     button { font-family: 'Poppins', sans-serif; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--red); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
+    .btn-gold { background: var(--gold); color: #1b1e24; }
     .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--ink); }
-    .btn-reset { background: rgba(217, 75, 61, 0.14); color: var(--red); border: 1px solid rgba(217, 75, 61, 0.35); }
+    .btn-reset { background: rgba(217,75,61,0.14); color: var(--red); border: 1px solid rgba(217,75,61,0.35); }
     .btn-xs { padding: 4px 8px; font-size: 0.74rem; border-radius: 6px; }
-    .participants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .participants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
     .participants-grid.single-focus { grid-template-columns: minmax(320px, 520px) 1fr; }
     @media (max-width: 1020px) {
       .participants-grid, .participants-grid.single-focus { grid-template-columns: repeat(2, 1fr); }
       .wheels-panel-inline { grid-column: 1 / -1 !important; }
     }
     @media (max-width: 680px) { .participants-grid, .participants-grid.single-focus { grid-template-columns: 1fr; } }
-    .p-card, .wheels-panel-inline, .challenge-sheet, .panel-box {
+    .p-card, .wheels-panel-inline, .challenge-sheet, .panel-box, .fun-wheel-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
     }
     .wheels-panel-inline { grid-column: span 2; border: 2px dashed var(--blue); display: flex; flex-direction: column; justify-content: space-between; }
@@ -74,7 +87,7 @@
       width: 46px !important; height: 30px; border-radius: 8px; background: var(--blue) !important; color: #fff !important;
       font-size: 0.85rem; font-weight: 700; text-align: center; padding: 2px 4px !important; border: none !important; flex-shrink: 0;
     }
-    input {
+    input, select {
       width: 100%; font-family: 'Poppins', sans-serif; font-size: 0.84rem; padding: 6px 9px;
       border: 1px solid var(--border); border-radius: 6px; background: var(--input-bg); color: var(--ink);
     }
@@ -84,10 +97,25 @@
     @media (max-width: 720px) { .wheels-row { grid-template-columns: 1fr; } }
     .wheel-box { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
     .wheel-canvas { width: 190px; height: 190px; border-radius: 50%; border: 3px solid var(--card); margin: 8px auto; display: block; }
-    .wheel-result {
-      min-height: 40px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px; font-size: 0.82rem; font-weight: 600; margin-bottom: 8px;
+    .wheel-canvas.lg { width: 240px; height: 240px; }
+    .wheel-pointer {
+      width: 0; height: 0; margin: 0 auto -12px; position: relative; z-index: 2;
+      border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 14px solid var(--red);
     }
+    .wheel-result {
+      min-height: 44px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 9px; font-size: 0.82rem; font-weight: 600; margin-bottom: 8px;
+      display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    }
+    .fun-wheels-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+    @media (max-width: 960px) { .fun-wheels-grid { grid-template-columns: 1fr; } }
+    .checklist-scroll {
+      max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--paper); padding: 6px; display: grid; gap: 4px;
+    }
+    .check-item { display: flex; align-items: flex-start; gap: 7px; font-size: 0.78rem; padding: 4px 6px; border-radius: 6px; cursor: pointer; background: var(--card); }
+    .check-item input { width: auto; margin-top: 3px; }
+    .history-log { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.74rem; }
     .challenge-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
     @media (max-width: 780px) { .challenge-columns { grid-template-columns: 1fr; } }
     .challenge-item { border-bottom: 1px solid var(--border); padding: 9px 4px; font-size: 0.88rem; display: flex; gap: 6px; align-items: flex-start; }
@@ -102,6 +130,7 @@
     .tick-btn.checked { background: var(--ok); color: #fff; border-color: var(--ok); }
     .watched-input { font-size: 0.8rem; background: var(--paper); border-style: dashed; }
     .panel-box { margin-top: 18px; }
+    .section-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     details.item-acc { border: 1px solid var(--border); border-radius: 10px; background: var(--paper); margin-bottom: 8px; overflow: hidden; }
     details.item-acc summary {
       list-style: none; cursor: pointer; padding: 9px 13px; font-size: 0.84rem; font-weight: 600;
@@ -109,37 +138,35 @@
     }
     details.item-acc summary::-webkit-details-marker { display: none; }
     .summary-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .toggle-icon {
-      font-size: 0.72rem; color: var(--muted); background: var(--card); border: 1px solid var(--border);
-      padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px;
-    }
+    .toggle-icon { font-size: 0.72rem; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; }
     .acc-body { padding: 12px; background: var(--card); border-top: 1px dashed var(--border); display: grid; gap: 10px; }
     .suggestion-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
     .sug-card {
       background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--blue);
       border-radius: 8px; padding: 8px 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
-    .sug-movie { font-size: 0.84rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
-    .sug-meta { margin-top: 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); }
+    .sug-movie { font-size: 0.84rem; font-weight: 600; line-height: 1.3; }
+    .sug-meta { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.72rem; color: var(--muted); }
     .sug-author { background: var(--pill-bg); color: var(--pill-ink); padding: 1px 7px; border-radius: 999px; font-weight: 600; }
     .meta-pill { background: var(--meta-pill-bg); color: var(--meta-pill-ink); padding: 1px 7px; border-radius: 999px; font-weight: 500; }
-    .sug-del { background: rgba(217, 75, 61, 0.14); color: var(--red); border: 1px solid rgba(217, 75, 61, 0.35); padding: 2px 6px; font-size: 0.72rem; border-radius: 6px; flex-shrink: 0; }
     .s-form { display: grid; grid-template-columns: 130px 1.2fr 1fr 84px auto; gap: 7px; }
     @media (max-width: 780px) { .s-form { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 520px) { .s-form { grid-template-columns: 1fr; } }
     .personal-box { border-left: 4px solid var(--gold); }
     .watchlist-list { margin-top: 8px; display: grid; gap: 6px; }
     .watchlist-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--paper); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 0.83rem;
     }
     .watchlist-info { display: flex; flex-direction: column; gap: 2px; }
     .watchlist-sub { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.72rem; color: var(--muted); }
     .watchlist-row.done .watchlist-title { text-decoration: line-through; color: var(--muted); }
-    .p-form { display: grid; grid-template-columns: 1.3fr 1fr 88px auto; gap: 6px; }
-    @media (max-width: 680px) { .p-form { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 480px) { .p-form { grid-template-columns: 1fr; } }
+    .p-form { display: grid; grid-template-columns: 1.2fr 0.9fr 76px 86px 96px 1fr auto; gap: 6px; }
+    @media (max-width: 920px) { .p-form { grid-template-columns: 1fr 1fr; } }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .airmail-wrapper { background: none; padding: 0; box-shadow: none; }
+      .room-bar, .stats-strip, .common-panel, .leader-slider-wrap, .member-tabs, #participantsGrid, #item25Row, #suggestionsSection, #personalWatchlistSection, #funWheelsSection, button { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -153,54 +180,133 @@
       <div class="room-bar">
         <div class="room-controls">
           <strong>Oda:</strong>
-          <input id="roomInput" style="width:160px" onchange="switchRoom(this.value)" />
-          <button class="btn-outline btn-xs" onclick="copyInviteLink()">Davet Linkini Kopyala</button>
-          <button class="btn-outline btn-xs" onclick="exportBackup()">JSON Yedek Al</button>
-          <button class="btn-reset btn-xs" onclick="resetAllList()">Tüm Listeyi Sıfırla</button>
+          <input id="roomInput" style="width:150px" onchange="switchRoom(this.value)" />
+          <button class="btn-outline btn-xs" onclick="copyInviteLink(false)">Davet Linki</button>
+          <button class="btn-outline btn-xs" onclick="copyInviteLink(true)">İzleyici Linki</button>
+          <button class="btn-outline btn-xs" onclick="exportBackup()">Yedek Al</button>
+          <button class="btn-outline btn-xs" id="undoBtn" onclick="undoLastReset()" disabled>Geri Al</button>
+          <button class="btn-reset btn-xs" data-write onclick="resetAllList()">Sıfırla</button>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;">
+        <div class="btn-row">
+          <button class="btn-outline btn-xs" onclick="downloadCardPng()">PNG Kart</button>
+          <button class="btn-outline btn-xs" onclick="window.print()">Yazdır</button>
           <button class="btn-outline btn-xs" id="themeToggleBtn" onclick="toggleTheme()">🌙 Karanlık Mod</button>
           <span class="status-dot" id="syncStatus">Bağlanıyor...</span>
         </div>
+      </div>
+
+      <div class="stats-strip" id="statsStrip"></div>
+      <div class="common-panel" id="commonMoviesPanel"></div>
+
+      <div class="leader-slider-wrap">
+        <button class="btn-outline btn-xs" onclick="slideLeaders(-1)">◀</button>
+        <div class="leader-track" id="leaderTrack"></div>
+        <button class="btn-outline btn-xs" onclick="slideLeaders(1)">▶</button>
       </div>
 
       <div id="memberTabs" class="member-tabs"></div>
 
       <div id="participantsGrid" class="participants-grid"></div>
 
-      <div style="margin-bottom:18px; display:flex; gap:10px; align-items:center;">
+      <div id="item25Row" style="margin-bottom:18px; display:flex; gap:10px; align-items:center;">
         <label style="font-weight:600; font-size:0.86rem;">25. Madde (Bonus):</label>
-        <input id="item25" style="max-width:420px" oninput="schedulePush()" />
+        <input id="item25" style="max-width:420px" data-write oninput="schedulePush()" />
       </div>
 
       <section id="sharedChallengeSection" class="challenge-sheet">
         <h2 style="font-family:'Pacifico',cursive; text-align:center; font-weight:400; margin-bottom:14px;">Sinefil Güvercin Film Challenge 2027</h2>
-        <div class="challenge-columns">
-          <div id="colLeft"></div>
-          <div id="colRight"></div>
-        </div>
+        <div class="challenge-columns"><div id="colLeft"></div><div id="colRight"></div></div>
       </section>
 
       <section id="memberChallengeSection" class="challenge-sheet" style="display:none;">
-        <h2 id="memberSheetTitle" style="font-family:'Pacifico',cursive; text-align:center; font-weight:400; margin-bottom:14px;">Sinefil Güvercin Film Challenge 2027</h2>
-        <div class="challenge-columns">
-          <div id="memberColLeft"></div>
-          <div id="memberColRight"></div>
+        <div class="section-head">
+          <h2 id="memberSheetTitle" style="font-family:'Pacifico',cursive; font-weight:400;">Sinefil Güvercin Film Challenge 2027</h2>
+          <div class="meta-pill" id="memberBreakdown"></div>
+        </div>
+        <div class="challenge-columns"><div id="memberColLeft"></div><div id="memberColRight"></div></div>
+      </section>
+
+      <section id="funWheelsSection" style="display:none;">
+        <div class="fun-wheels-grid">
+          <div class="fun-wheel-card">
+            <div class="section-head"><h3>🎯 25 Madde Çarkı</h3><span class="meta-pill" id="promptWheelCount">0/25</span></div>
+            <label style="font-size:0.76rem;color:var(--muted);">Kim çeviriyor? (Tamamlamadıklarım için):</label>
+            <select id="promptMemberSelect" onchange="saveWheelUser(this.value)"></select>
+            <div class="wheel-pointer"></div>
+            <canvas class="wheel-canvas lg" id="canvas-prompts" width="240" height="240"></canvas>
+            <div class="wheel-result" id="res-prompts">Çevirmek için madde seç</div>
+            <div class="btn-row">
+              <button class="btn-primary" onclick="spinLocalWheel('prompts')">Madde Çek</button>
+              <label class="meta-pill" style="cursor:pointer;"><input type="checkbox" id="excludeDrawnToggle" style="width:auto;margin-right:4px;" />Çıkanı hariç tut</label>
+              <button class="btn-outline btn-xs" onclick="resetExcluded('prompts')">Hariçleri Sıfırla</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn-outline btn-xs" onclick="selectAllPrompts(true)">Hepsini Ekle</button>
+              <button class="btn-outline btn-xs" onclick="selectAllPrompts(false)">Hepsini Kaldır</button>
+              <button class="btn-gold btn-xs" onclick="selectUnfinishedPrompts()">Tamamlamadıklarım</button>
+            </div>
+            <div id="promptsChecklist" class="checklist-scroll"></div>
+            <div class="history-log" id="history-prompts"></div>
+          </div>
+
+          <div style="display:grid;gap:16px;">
+            <div class="fun-wheel-card">
+              <div class="section-head"><h3>💬 Öneriler Çarkı</h3><span class="meta-pill" id="sugWheelCount">0 film</span></div>
+              <select id="sugFilterSelect" onchange="drawLocalWheel('suggestions')"></select>
+              <div class="wheel-pointer"></div>
+              <canvas class="wheel-canvas" id="canvas-suggestions" width="190" height="190"></canvas>
+              <div class="wheel-result" id="res-suggestions">Önerilerden rastgele film çek</div>
+              <div class="btn-row">
+                <button class="btn-blue" onclick="spinLocalWheel('suggestions')">Öneriden Film Çek</button>
+                <button class="btn-outline btn-xs" onclick="resetExcluded('suggestions')">Hariçleri Sıfırla</button>
+              </div>
+              <div class="history-log" id="history-suggestions"></div>
+            </div>
+
+            <div class="fun-wheel-card">
+              <div class="section-head"><h3>🎬 Kişisel Liste Çarkı</h3><span class="meta-pill" id="wlWheelCount">0 film</span></div>
+              <select id="wlMemberSelect" onchange="drawLocalWheel('watchlist')"></select>
+              <div class="wheel-pointer"></div>
+              <canvas class="wheel-canvas" id="canvas-watchlist" width="190" height="190"></canvas>
+              <div class="wheel-result" id="res-watchlist">Bir katılımcı listesi seç</div>
+              <div class="btn-row">
+                <button class="btn-gold" onclick="spinLocalWheel('watchlist')">Listeden Film Çek</button>
+                <button class="btn-outline btn-xs" onclick="resetExcluded('watchlist')">Hariçleri Sıfırla</button>
+              </div>
+              <div class="history-log" id="history-watchlist"></div>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="suggestionsSection" class="panel-box">
-        <h3 style="margin-bottom:10px;">💬 Maddeler İçin Film Önerileri</h3>
+        <div class="section-head">
+          <h3>💬 Maddeler İçin Film Önerileri</h3>
+          <input id="sugSearchInput" style="max-width:260px;" placeholder="Film, yönetmen veya yıl ara..." oninput="renderSuggestionsAccordion()" />
+        </div>
         <div id="suggestionsAccordion"></div>
       </section>
 
       <section id="personalWatchlistSection" class="panel-box personal-box" style="display:none;">
-        <h3 id="watchlistTitle">🎬 İzlemeyi Düşündüklerim</h3>
-        <div class="p-form" style="margin-top:8px;">
+        <div class="section-head">
+          <h3 id="watchlistTitle">🎬 İzlemeyi Düşündüklerim</h3>
+          <div class="btn-row">
+            <input id="wlSearchInput" style="width:180px;" placeholder="Ara..." oninput="renderWatchlist()" />
+            <select id="wlFilterSelect" style="width:130px;" onchange="renderWatchlist()">
+              <option value="all">Tümü</option>
+              <option value="open">İzlenmedi</option>
+              <option value="done">İzlendi</option>
+            </select>
+          </div>
+        </div>
+        <div class="p-form">
           <input id="watchlistInput" placeholder="Film adı..." />
           <input id="watchlistDirector" placeholder="Yönetmen..." />
           <input id="watchlistYear" type="number" min="1888" max="2035" placeholder="Yıl" />
-          <button class="btn-blue btn-xs" onclick="addWatchlistItem()">Listeye Ekle</button>
+          <input id="watchlistRating" type="number" min="1" max="5" step="0.5" placeholder="Puan (1-5)" />
+          <input id="watchlistPlatform" placeholder="Platform..." />
+          <input id="watchlistNote" placeholder="Kısa not..." />
+          <button class="btn-blue btn-xs" data-write onclick="addWatchlistItem()">Ekle</button>
         </div>
         <div id="watchlistItems" class="watchlist-list"></div>
       </section>
@@ -209,7 +315,6 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
     const firebaseConfig = {
@@ -223,701 +328,475 @@
       measurementId: "G-DNMV38M1S6"
     };
 
-    const THEME_KEY = 'sinefil_theme_2027';
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      const btn = document.getElementById('themeToggleBtn');
-      if (btn) btn.textContent = theme === 'dark' ? '☀️ Aydınlık Mod' : '🌙 Karanlık Mod';
-      drawAllWheels();
-    }
-    window.toggleTheme = () => {
-      const cur = document.documentElement.getAttribute('data-theme') || 'light';
-      const next = cur === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      applyTheme(next);
-    };
-    const savedTheme = (() => {
-      try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
-    })() || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(savedTheme);
-
     const COLORS = ['#d94b3d', '#5299c7', '#e3a83b', '#4d9b72', '#8e6bb5', '#e07a5f', '#3d7c8a'];
     const params = new URLSearchParams(location.search);
-    let roomId = (params.get('oda') || 'sinefil-2027').replace(/[^a-zA-Z0-9_-]/g, '');
+    const isReadOnly = params.get('mod') === 'izleyici';
+    let roomId = (params.get('oda') || 'sinefil-2027').replace(/[^a-zA-Z0-9_-]/g, '') || 'sinefil-2027';
     document.getElementById('roomInput').value = roomId;
 
-    const emptyP = i => ({
-      orderNo: i + 1,
-      name: `${i + 1}. Kişi`, country: '', countryMult: 1,
-      director: '', directorMult: 1, actor: '', actorMult: 1,
-      prompt1: '', prompt2: '', prompt3: ''
-    });
-
+    const emptyP = i => ({ orderNo: i + 1, name: `${i + 1}. Kişi`, country: '', countryMult: 1, director: '', directorMult: 1, actor: '', actorMult: 1, prompt1: '', prompt2: '', prompt3: '' });
     let state = {
       participants: Array.from({ length: 7 }, (_, i) => emptyP(i)),
       item25: "2027'de vizyona giren bir film",
       winners: { country: null, director: null, actor: null },
       angles: { country: 0, director: 0, actor: 0 },
-      suggestions: {},
-      memberChecks: {},
-      memberWatched: {},
-      watchlists: {},
-      spinTrigger: null
+      suggestions: {}, memberChecks: {}, memberWatched: {}, watchlists: {}, spinTrigger: null
     };
 
-    let activeView = 'all';
+    let activeView = 'all', commonOpen = false;
     const openAccordions = new Set();
-    const app = initializeApp(firebaseConfig);
-    try { getAnalytics(app); } catch (e) {}
-    const db = getDatabase(app);
+    const selectedPromptIndices = new Set(Array.from({ length: 25 }, (_, i) => i));
+    const excludedKeys = { prompts: new Set(), suggestions: new Set(), watchlist: new Set() };
+    const wheelHistory = { prompts: [], suggestions: [], watchlist: [] };
+    const localAngles = { prompts: 0, suggestions: 0, watchlist: 0 };
+    const localSpinning = { prompts: false, suggestions: false, watchlist: false };
+    let isRemoteApplying = false, pushTimer = null, gridBuilt = false, db = null;
 
-    let isRemoteApplying = false;
-    let pushTimer = null;
-    let gridBuilt = false;
+    const THEME_KEY = 'sinefil_theme_2027';
+    const UNDO_KEY = `sinefil_undo_${roomId}`;
+    const WHEEL_USER_KEY = `sinefil_wheel_user_${roomId}`;
 
-    function escapeAttr(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+    let selectedWheelUser = (() => {
+      try { const v = localStorage.getItem(WHEEL_USER_KEY); return v !== null ? v : '0'; } catch { return '0'; }
+    })();
+
+    window.saveWheelUser = val => {
+      selectedWheelUser = String(val);
+      try { localStorage.setItem(WHEEL_USER_KEY, selectedWheelUser); } catch {}
+    };
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️ Aydınlık Mod' : '🌙 Karanlık Mod';
+      drawAllWheels(); drawAllLocalWheels();
     }
+    window.toggleTheme = () => {
+      const next = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      applyTheme(next);
+    };
 
-    function normalizeParticipants(arr) {
-      const base = Array.isArray(arr) && arr.length === 7 ? arr : state.participants;
-      return base.map((p, i) => {
-        const merged = {
-          ...emptyP(i),
-          ...p,
-          orderNo: Number.isFinite(Number(p?.orderNo)) && Number(p.orderNo) > 0 ? Number(p.orderNo) : i + 1
-        };
-        if (typeof merged.prompt1 === 'string' && merged.prompt1.trim().toLowerCase() === 'dune part three') {
-          merged.prompt1 = '';
-        }
-        return merged;
+    function syncUndoButton() {
+      const btn = document.getElementById('undoBtn');
+      if (!btn) return;
+      try { btn.disabled = isReadOnly || !localStorage.getItem(UNDO_KEY); } catch { btn.disabled = true; }
+    }
+    function saveUndoSnapshot() { try { localStorage.setItem(UNDO_KEY, JSON.stringify(state)); } catch {} syncUndoButton(); }
+
+    const escapeAttr = s => String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const normalizeParticipants = arr => (Array.isArray(arr) && arr.length === 7 ? arr : state.participants).map((p, i) => {
+      const m = { ...emptyP(i), ...p, orderNo: Number.isFinite(Number(p?.orderNo)) && Number(p.orderNo) > 0 ? Number(p.orderNo) : i + 1 };
+      if (typeof m.prompt1 === 'string' && m.prompt1.trim().toLowerCase() === 'dune part three') m.prompt1 = '';
+      return m;
+    });
+    const getOrderedParticipants = () => state.participants.map((p, slotIdx) => ({ p, slotIdx })).sort((a,b) => (a.p.orderNo - b.p.orderNo) || (a.slotIdx - b.slotIdx));
+    const countMemberTicks = slotIdx => Object.values(state.memberChecks?.[String(slotIdx)] || {}).filter(Boolean).length;
+
+    function getCommonMovies() {
+      const map = new Map();
+      state.participants.forEach((p, slotIdx) => {
+        const seen = new Set();
+        Object.values(state.memberWatched?.[String(slotIdx)] || {}).forEach(raw => {
+          const clean = (raw || '').trim();
+          const key = clean.toLowerCase();
+          if (!key || seen.has(key)) return;
+          seen.add(key);
+          const entry = map.get(key) || { title: clean, names: [] };
+          entry.names.push(p.name || `${p.orderNo}. Kişi`);
+          map.set(key, entry);
+        });
       });
+      return [...map.values()].filter(x => x.names.length >= 2).sort((a,b) => b.names.length - a.names.length);
     }
 
-    function getOrderedParticipants() {
-      return state.participants
-        .map((p, slotIdx) => ({ p, slotIdx }))
-        .sort((a, b) => (a.p.orderNo - b.p.orderNo) || (a.slotIdx - b.slotIdx));
+    window.toggleCommonPanel = () => { commonOpen = !commonOpen; renderCommonMoviesPanel(); };
+    function renderCommonMoviesPanel() {
+      const el = document.getElementById('commonMoviesPanel');
+      if (!commonOpen) { el.style.display = 'none'; return; }
+      const list = getCommonMovies();
+      el.style.display = 'flex';
+      el.innerHTML = list.length
+        ? list.map(x => `<span class="meta-pill">🎬 <strong>${escapeAttr(x.title)}</strong> (${x.names.length}/7: ${escapeAttr(x.names.join(', '))})</span>`).join('')
+        : '<span style="color:var(--muted)">Henüz en az 2 kişinin ortak yazdığı film yok.</span>';
     }
 
-    function countMemberTicks(slotIdx) {
-      const map = state.memberChecks?.[String(slotIdx)] || {};
-      return Object.values(map).filter(Boolean).length;
+    window.slideLeaders = dir => { document.getElementById('leaderTrack')?.scrollBy({ left: dir * 260, behavior: 'smooth' }); };
+    function renderLeaderSlider() {
+      const ordered = getOrderedParticipants();
+      const watchedTop = ordered.map(({ p, slotIdx }) => ({ name: p.name, c: countMemberTicks(slotIdx) })).sort((a,b) => b.c - a.c);
+      const sugTotals = {};
+      Object.values(state.suggestions || {}).forEach(arr => (arr || []).forEach(s => { const k = (s.by || '').trim(); if (k) sugTotals[k] = (sugTotals[k] || 0) + 1; }));
+      const sugTop = Object.entries(sugTotals).sort((a,b) => b[1]-a[1]).map(([name,c]) => ({ name, c }));
+      const wlTop = ordered.map(({ p, slotIdx }) => {
+        const wl = state.watchlists?.[String(slotIdx)] || [];
+        return { name: p.name, done: wl.filter(x=>x.done).length, total: wl.length };
+      }).sort((a,b) => b.done - a.done);
+      const y2027Top = ordered.map(({ p, slotIdx }) => ({
+        name: p.name,
+        c: (state.watchlists?.[String(slotIdx)] || []).filter(x => x.year === '2027').length
+      })).sort((a,b) => b.c - a.c);
+
+      const fmt = (arr, fn) => arr.slice(0,3).map((x,i)=>`${i+1}. ${escapeAttr(x.name)} (${fn(x)})`).join(' • ') || '—';
+      document.getElementById('leaderTrack').innerHTML = [
+        `<div class="leader-slide"><strong>🏆 En Çok İzleyen</strong><span>${fmt(watchedTop, x=>`${x.c}/25`)}</span></div>`,
+        `<div class="leader-slide"><strong>💬 En Çok Öneri</strong><span>${fmt(sugTop, x=>x.c)}</span></div>`,
+        `<div class="leader-slide"><strong>🎬 Liste Bitiren</strong><span>${fmt(wlTop, x=>`${x.done}/${x.total}`)}</span></div>`,
+        `<div class="leader-slide"><strong>📅 2027 Filmleri</strong><span>${fmt(y2027Top, x=>x.c)}</span></div>`
+      ].join('');
     }
 
-    subscribeRoom();
-
-    function subscribeRoom() {
-      const roomRef = ref(db, `rooms/${roomId}`);
-      onValue(roomRef, snap => {
-        const val = snap.val();
-        if (!val) {
-          document.getElementById('syncStatus').textContent = `Canlı: ${roomId} (boş oda)`;
-          if (!gridBuilt) { renderAllViews(); }
-          return;
-        }
-        isRemoteApplying = true;
-        const prevTrigger = state.spinTrigger?.id;
-        state = {
-          ...state,
-          ...val,
-          participants: normalizeParticipants(val.participants),
-          angles: val.angles || { country: 0, director: 0, actor: 0 },
-          suggestions: val.suggestions || {},
-          memberChecks: val.memberChecks || {},
-          memberWatched: val.memberWatched || {},
-          watchlists: val.watchlists || {}
-        };
-        document.getElementById('syncStatus').textContent = `Canlı Bağlı: ${roomId}`;
-
-        renderTabs();
-        if (!gridBuilt) {
-          buildGrid();
-        } else {
-          syncInputsFromState();
-        }
-        renderWinners();
-        renderSharedChallengeList();
-        renderMemberChallengeList();
-        renderSuggestionsAccordion();
-        renderWatchlist();
-        drawAllWheels();
-
-        if (val.spinTrigger && val.spinTrigger.id !== prevTrigger) {
-          animateWheel(val.spinTrigger.cat, val.spinTrigger.targetAngle, val.spinTrigger.winner);
-        }
-        isRemoteApplying = false;
-      }, err => {
-        document.getElementById('syncStatus').textContent = `İzin/Bağlantı Hatası: ${err.message}`;
-        document.getElementById('syncStatus').style.color = '#d94b3d';
-      });
+    function applyReadOnlyUI() {
+      if (!isReadOnly) return;
+      document.querySelectorAll('[data-write], .tick-btn, .sug-del').forEach(el => { el.disabled = true; el.style.pointerEvents = 'none'; el.style.opacity = '0.55'; });
+      document.getElementById('syncStatus').textContent = `İzleyici Modu: ${roomId}`;
+      syncUndoButton();
     }
 
-    function renderAllViews() {
-      renderTabs();
-      buildGrid();
-      renderSharedChallengeList();
-      renderMemberChallengeList();
-      renderSuggestionsAccordion();
-      renderWatchlist();
+    function renderStats() {
+      const counts = state.participants.map((_, i) => countMemberTicks(i));
+      const avg = counts.reduce((a,b) => a+b, 0) / 7;
+      const avgPct = ((avg / 25) * 100).toFixed(0);
+      const itemHits = Array.from({ length: 25 }, (_, idx) => state.participants.filter((_, i) => state.memberChecks?.[String(i)]?.[String(idx)]).length);
+      const maxHit = Math.max(...itemHits);
+      const topIdx = itemHits.indexOf(maxHit);
+      const common = getCommonMovies();
+      const sugCount = Object.values(state.suggestions || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
+      document.getElementById('statsStrip').innerHTML = `
+        <span>📊 Ort. tamamlanma: <strong>${avg.toFixed(1)}/25 (%${avgPct})</strong></span>
+        <span>🔥 En popüler madde: <strong>${maxHit > 0 ? `#${topIdx + 1} (${maxHit}/7)` : '—'}</strong></span>
+        <button class="stats-btn" onclick="toggleCommonPanel()">🤝 Ortak filmler: <strong>${common.length}</strong></button>
+        <span>💬 Toplam öneri: <strong>${sugCount}</strong></span>
+      `;
+      renderCommonMoviesPanel();
     }
 
     function renderTabs() {
+      const counts = state.participants.map((_, i) => countMemberTicks(i));
+      const maxTicks = Math.max(...counts);
+      const sugTotals = {};
+      Object.values(state.suggestions || {}).forEach(arr => (arr || []).forEach(s => { sugTotals[s.by] = (sugTotals[s.by] || 0) + 1; }));
+      const topSugAuthor = Object.entries(sugTotals).sort((a,b) => b[1]-a[1])[0]?.[0];
+
       const allBtn = `<button class="tab-btn ${activeView === 'all' ? 'active' : ''}" onclick="setView('all')">Tüm Oda</button>`;
       const memberBtns = getOrderedParticipants().map(({ p, slotIdx }) => {
         const label = (p.name || `${p.orderNo}. Kişi`).trim();
-        const badge = ` <span class="tab-badge">✓ ${countMemberTicks(slotIdx)}/25</span>`;
-        return `<button class="tab-btn ${activeView === slotIdx ? 'active' : ''}" onclick="setView(${slotIdx})">#${p.orderNo} ${escapeAttr(label)}${badge}</button>`;
+        const c = counts[slotIdx];
+        const wl = state.watchlists?.[String(slotIdx)] || [];
+        const finishedWl = wl.length > 0 && wl.every(x => x.done);
+        const awards = [
+          c === 25 ? '<span class="mini-award">🏆 25/25</span>' : '',
+          (c > 0 && c === maxTicks) ? '<span class="mini-award">⚡ Lider</span>' : '',
+          (topSugAuthor && label === topSugAuthor) ? '<span class="mini-award">💬 Önerici</span>' : '',
+          finishedWl ? '<span class="mini-award">🎬 Liste OK</span>' : ''
+        ].join('');
+        return `<button class="tab-btn ${activeView === slotIdx ? 'active' : ''}" onclick="setView(${slotIdx})">#${p.orderNo} ${escapeAttr(label)} <span class="tab-badge">✓ ${c}/25</span>${awards}</button>`;
       }).join('');
-      document.getElementById('memberTabs').innerHTML = allBtn + memberBtns;
+      const wheelsBtn = `<button class="tab-btn wheels-tab ${activeView === 'wheels' ? 'active' : ''}" onclick="setView('wheels')">🎡 Çarklar</button>`;
+      document.getElementById('memberTabs').innerHTML = allBtn + memberBtns + wheelsBtn;
     }
 
     window.setView = (view) => {
       activeView = view;
+      const isWheels = view === 'wheels';
+      document.getElementById('participantsGrid').style.display = isWheels ? 'none' : '';
+      document.getElementById('item25Row').style.display = isWheels ? 'none' : 'flex';
+      if (typeof view === 'number') { selectedWheelUser = String(view); try { localStorage.setItem(WHEEL_USER_KEY, selectedWheelUser); } catch {} }
       renderTabs();
-      buildGrid();
-      renderSharedChallengeList();
-      renderMemberChallengeList();
-      renderSuggestionsAccordion();
-      renderWatchlist();
+      if (!isWheels) buildGrid();
+      renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); renderWatchlist(); renderFunWheelsView();
+      applyReadOnlyUI();
     };
 
-    function syncInputsFromState() {
-      const active = document.activeElement;
-      state.participants.forEach((p, i) => {
-        const map = {
-          orderNo: p.orderNo ?? (i + 1),
-          name: p.name ?? '',
-          country: p.country ?? '',
-          countryMult: p.countryMult ?? 1,
-          director: p.director ?? '',
-          directorMult: p.directorMult ?? 1,
-          actor: p.actor ?? '',
-          actorMult: p.actorMult ?? 1,
-          prompt1: p.prompt1 ?? '',
-          prompt2: p.prompt2 ?? '',
-          prompt3: p.prompt3 ?? ''
-        };
-        Object.entries(map).forEach(([field, val]) => {
-          const el = document.querySelector(`[data-p="${i}"][data-f="${field}"]`);
-          if (el && el !== active && String(el.value) !== String(val)) {
-            el.value = val;
-          }
-        });
+    window.switchRoom = v => { const u = new URL(location.href); u.searchParams.set('oda', (v||'sinefil-2027').trim().replace(/[^a-zA-Z0-9_-]/g,'')); location.href = u; };
+    window.copyInviteLink = ro => { const u = new URL(location.href); if (ro) u.searchParams.set('mod','izleyici'); else u.searchParams.delete('mod'); navigator.clipboard?.writeText(u.toString()); alert(ro ? 'İzleyici linki kopyalandı!' : 'Davet linki kopyalandı!'); };
+    window.exportBackup = () => { const b = new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${roomId}-yedek.json`; a.click(); };
+
+    window.downloadCardPng = () => {
+      const items = getChallengeItems();
+      const title = typeof activeView === 'number' ? `#${state.participants[activeView].orderNo} ${state.participants[activeView].name} — 2027` : 'Sinefil Güvercin Film Challenge 2027';
+      const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 1480;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f7f2e7'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#d94b3d'; ctx.lineWidth = 14; ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+      ctx.fillStyle = '#2b2623'; ctx.font = 'bold 40px Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(title, canvas.width / 2, 105);
+      const ticks = typeof activeView === 'number' ? (state.memberChecks[String(activeView)] || {}) : {};
+      items.forEach((x, i) => {
+        const xPos = 70 + (i < 13 ? 0 : 1) * 550, yPos = 185 + (i < 13 ? i : i - 13) * 94;
+        const mark = typeof activeView === 'number' ? (ticks[String(i)] ? '✓ ' : '○ ') : '';
+        ctx.fillStyle = '#2b2623'; ctx.font = '22px Poppins, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(`${i + 1}. ${mark}${x.t.slice(0, 42)}`, xPos, yPos);
+        ctx.fillStyle = '#6c6258'; ctx.font = '16px Poppins, sans-serif'; ctx.fillText(x.tag, xPos, yPos + 26);
       });
-
-      if (activeView !== 'all') {
-        const watchedMap = state.memberWatched?.[String(activeView)] || {};
-        for (let idx = 0; idx < 25; idx++) {
-          const el = document.getElementById(`watched-${activeView}-${idx}`);
-          const expected = watchedMap[String(idx)] || '';
-          if (el && el !== active && el.value !== expected) {
-            el.value = expected;
-          }
-        }
-      }
-
-      const item25El = document.getElementById('item25');
-      if (item25El && item25El !== active && item25El.value !== (state.item25 || '')) {
-        item25El.value = state.item25 || '';
-      }
-    }
-
-    window.switchRoom = (newRoom) => {
-      const clean = (newRoom || 'sinefil-2027').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-      const url = new URL(location.href);
-      url.searchParams.set('oda', clean);
-      location.href = url.toString();
-    };
-
-    window.copyInviteLink = () => {
-      navigator.clipboard?.writeText(location.href);
-      alert('Davet linki kopyalandı! 7 kişiye bu linki gönder.');
-    };
-
-    window.exportBackup = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${roomId}-yedek.json`;
-      a.click();
+      const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = `${roomId}-kart.png`; a.click();
     };
 
     function pushUpdate(extra = {}) {
-      if (isRemoteApplying) return;
-      state.item25 = document.getElementById('item25').value;
+      if (isRemoteApplying || isReadOnly) return;
+      const el = document.getElementById('item25'); if (el) state.item25 = el.value;
       const payload = { ...state, ...extra };
-      set(ref(db, `rooms/${roomId}`), payload);
-      renderTabs();
-      renderSharedChallengeList();
-      renderMemberChallengeList();
-      renderSuggestionsAccordion();
-      drawAllWheels();
+      if (db) set(ref(db, `rooms/${roomId}`), payload).catch(e => { document.getElementById('syncStatus').textContent = `Hata: ${e.message}`; });
+      renderStats(); renderLeaderSlider(); renderTabs(); renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); renderFunWheelsView(); drawAllWheels();
     }
+    const schedulePush = extra => { if (isRemoteApplying || isReadOnly) return; clearTimeout(pushTimer); renderStats(); renderLeaderSlider(); renderTabs(); pushTimer = setTimeout(() => pushUpdate(extra), 250); };
+    window.pushUpdate = pushUpdate; window.schedulePush = schedulePush;
 
-    function schedulePush(extra = {}) {
-      if (isRemoteApplying) return;
-      clearTimeout(pushTimer);
-      renderTabs();
-      renderSharedChallengeList();
-      pushTimer = setTimeout(() => pushUpdate(extra), 250);
-    }
-
-    window.pushUpdate = pushUpdate;
-    window.schedulePush = schedulePush;
-
-    window.updateField = (idx, field, value) => {
-      if (field === 'orderNo') {
-        const parsed = parseInt(value, 10);
-        state.participants[idx].orderNo = Number.isFinite(parsed) && parsed > 0 ? parsed : (idx + 1);
-      } else if (field.endsWith('Mult')) {
-        state.participants[idx][field] = parseFloat(value) || 0;
-      } else {
-        state.participants[idx][field] = value;
-      }
+    window.updateField = (idx, field, val) => {
+      if (isReadOnly) return;
+      if (field === 'orderNo') state.participants[idx].orderNo = Math.max(1, parseInt(val, 10) || (idx + 1));
+      else if (field.endsWith('Mult')) state.participants[idx][field] = parseFloat(val) || 0;
+      else state.participants[idx][field] = val;
       schedulePush();
     };
-
-    window.resetParticipant = (idx) => {
-      if (!confirm(`${state.participants[idx].name} sıfırlansın mı?`)) return;
-      state.participants[idx] = emptyP(idx);
-      buildGrid();
-      pushUpdate();
-    };
-
+    window.resetParticipant = idx => { if (isReadOnly || !confirm(`${state.participants[idx].name} sıfırlansın mı?`)) return; saveUndoSnapshot(); state.participants[idx] = emptyP(idx); buildGrid(); pushUpdate(); };
     window.resetAllList = () => {
-      if (!confirm('Tüm liste ve çekiliş sonuçları sıfırlansın mı?')) return;
-      state = {
-        participants: Array.from({ length: 7 }, (_, i) => emptyP(i)),
-        item25: "2027'de vizyona giren bir film",
-        winners: { country: null, director: null, actor: null },
-        angles: { country: 0, director: 0, actor: 0 },
-        suggestions: {},
-        memberChecks: {},
-        memberWatched: {},
-        watchlists: {},
-        spinTrigger: null
-      };
-      buildGrid();
-      pushUpdate();
+      if (isReadOnly || !confirm('Tüm liste sıfırlansın mı?')) return;
+      saveUndoSnapshot();
+      state = { participants: Array.from({length:7},(_,i)=>emptyP(i)), item25:"2027'de vizyona giren bir film", winners:{country:null,director:null,actor:null}, angles:{country:0,director:0,actor:0}, suggestions:{}, memberChecks:{}, memberWatched:{}, watchlists:{}, spinTrigger:null };
+      buildGrid(); pushUpdate();
     };
+    window.undoLastReset = () => { if (isReadOnly) return; try { const raw = localStorage.getItem(UNDO_KEY); if (!raw) return; state = JSON.parse(raw); localStorage.removeItem(UNDO_KEY); syncUndoButton(); renderAll(); pushUpdate(); } catch {} };
 
-    window.toggleMemberTick = (slotIdx, itemIdx) => {
-      const mKey = String(slotIdx);
-      const iKey = String(itemIdx);
-      const current = state.memberChecks?.[mKey] || {};
-      current[iKey] = !current[iKey];
-      state.memberChecks[mKey] = current;
-      renderTabs();
-      renderMemberChallengeList();
-      pushUpdate();
+    window.toggleMemberTick = (slotIdx, itemIdx) => { if (isReadOnly) return; const m = state.memberChecks[String(slotIdx)] || {}; m[String(itemIdx)] = !m[String(itemIdx)]; state.memberChecks[String(slotIdx)] = m; pushUpdate(); };
+    window.updateMemberWatched = (slotIdx, itemIdx, val) => { if (isReadOnly) return; const m = state.memberWatched[String(slotIdx)] || {}; m[String(itemIdx)] = val; state.memberWatched[String(slotIdx)] = m; schedulePush(); };
+
+    window.toggleAccordion = (idx, open) => { if (open) openAccordions.add(idx); else openAccordions.delete(idx); };
+    window.addSuggestion = idx => {
+      if (isReadOnly) return;
+      const movie = document.getElementById(`sug-movie-${idx}`)?.value.trim(); if (!movie) return;
+      const by = document.getElementById(`sug-by-${idx}`)?.value.trim() || (typeof activeView === 'number' ? state.participants[activeView]?.name : 'Anonim');
+      const director = document.getElementById(`sug-dir-${idx}`)?.value.trim() || '';
+      const year = document.getElementById(`sug-year-${idx}`)?.value.trim() || '';
+      const list = state.suggestions[String(idx)] || []; list.push({ by, movie, director, year }); state.suggestions[String(idx)] = list;
+      openAccordions.add(idx); document.getElementById(`sug-movie-${idx}`).value = ''; pushUpdate();
     };
-
-    window.updateMemberWatched = (slotIdx, itemIdx, val) => {
-      const mKey = String(slotIdx);
-      const iKey = String(itemIdx);
-      const current = state.memberWatched?.[mKey] || {};
-      current[iKey] = val;
-      state.memberWatched[mKey] = current;
-      schedulePush();
-    };
-
-    window.toggleAccordion = (idx, isOpen) => {
-      if (isOpen) openAccordions.add(idx);
-      else openAccordions.delete(idx);
-      const label = document.getElementById(`acc-toggle-${idx}`);
-      if (label) label.textContent = isOpen ? '▾ Gizle' : '▸ Göster';
-    };
-
-    window.addSuggestion = (itemIdx) => {
-      const byInput = document.getElementById(`sug-by-${itemIdx}`);
-      const movieInput = document.getElementById(`sug-movie-${itemIdx}`);
-      const directorInput = document.getElementById(`sug-dir-${itemIdx}`);
-      const yearInput = document.getElementById(`sug-year-${itemIdx}`);
-      const movie = (movieInput?.value || '').trim();
-      if (!movie) return;
-      const director = (directorInput?.value || '').trim();
-      const year = (yearInput?.value || '').trim();
-      const defaultAuthor = activeView === 'all'
-        ? 'Anonim'
-        : (state.participants[activeView]?.name || `${activeView + 1}. Kişi`);
-      const by = (byInput?.value || '').trim() || defaultAuthor;
-      const key = String(itemIdx);
-      const list = Array.isArray(state.suggestions[key]) ? state.suggestions[key] : [];
-      list.push({ by, movie, director, year });
-      state.suggestions[key] = list;
-      openAccordions.add(itemIdx);
-      movieInput.value = '';
-      if (directorInput) directorInput.value = '';
-      if (yearInput) yearInput.value = '';
-      pushUpdate();
-    };
-
-    window.removeSuggestion = (itemIdx, sugIdx) => {
-      const key = String(itemIdx);
-      const list = Array.isArray(state.suggestions[key]) ? state.suggestions[key] : [];
-      list.splice(sugIdx, 1);
-      state.suggestions[key] = list;
-      pushUpdate();
+    window.removeSuggestion = (idx, sIdx) => { if (isReadOnly) return; (state.suggestions[String(idx)] || []).splice(sIdx, 1); pushUpdate(); };
+    window.transferSuggestionToWatchlist = (idx, sIdx) => {
+      if (isReadOnly) return;
+      const targetSlot = typeof activeView === 'number' ? activeView : Number(selectedWheelUser);
+      if (!Number.isInteger(targetSlot) || targetSlot < 0 || targetSlot > 6 || !state.participants[targetSlot]) return;
+      const s = (state.suggestions[String(idx)] || [])[sIdx]; if (!s) return;
+      const list = state.watchlists[String(targetSlot)] || [];
+      list.push({ title: s.movie || s.title, director: s.director || '', year: s.year || '', rating: '', platform: '', note: '', done: false });
+      state.watchlists[String(targetSlot)] = list; pushUpdate(); alert(`${state.participants[targetSlot].name} listesine eklendi!`);
     };
 
     window.addWatchlistItem = () => {
-      if (activeView === 'all') return;
-      const titleInput = document.getElementById('watchlistInput');
-      const dirInput = document.getElementById('watchlistDirector');
-      const yearInput = document.getElementById('watchlistYear');
-      const title = (titleInput?.value || '').trim();
-      if (!title) return;
-      const director = (dirInput?.value || '').trim();
-      const year = (yearInput?.value || '').trim();
-      const key = String(activeView);
-      const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
-      list.push({ title, director, year, done: false });
-      state.watchlists[key] = list;
-      titleInput.value = '';
-      if (dirInput) dirInput.value = '';
-      if (yearInput) yearInput.value = '';
-      pushUpdate();
-      renderWatchlist();
+      if (isReadOnly || typeof activeView !== 'number') return;
+      const title = document.getElementById('watchlistInput')?.value.trim(); if (!title) return;
+      const list = state.watchlists[String(activeView)] || [];
+      list.push({ title, director: document.getElementById('watchlistDirector')?.value.trim() || '', year: document.getElementById('watchlistYear')?.value.trim() || '', rating: document.getElementById('watchlistRating')?.value.trim() || '', platform: document.getElementById('watchlistPlatform')?.value.trim() || '', note: document.getElementById('watchlistNote')?.value.trim() || '', done: false });
+      state.watchlists[String(activeView)] = list;
+      ['watchlistInput','watchlistDirector','watchlistYear','watchlistRating','watchlistPlatform','watchlistNote'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      pushUpdate(); renderWatchlist();
     };
-
-    window.toggleWatchlistItem = (itemIdx) => {
-      if (activeView === 'all') return;
-      const key = String(activeView);
-      const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
-      if (!list[itemIdx]) return;
-      list[itemIdx].done = !list[itemIdx].done;
-      state.watchlists[key] = list;
-      pushUpdate();
-      renderWatchlist();
-    };
-
-    window.removeWatchlistItem = (itemIdx) => {
-      if (activeView === 'all') return;
-      const key = String(activeView);
-      const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
-      list.splice(itemIdx, 1);
-      state.watchlists[key] = list;
-      pushUpdate();
-      renderWatchlist();
-    };
+    window.toggleWatchlistItem = i => { if (isReadOnly || typeof activeView !== 'number') return; const l = state.watchlists[String(activeView)] || []; if (!l[i]) return; l[i].done = !l[i].done; pushUpdate(); renderWatchlist(); };
+    window.removeWatchlistItem = i => { if (isReadOnly || typeof activeView !== 'number') return; (state.watchlists[String(activeView)] || []).splice(i, 1); pushUpdate(); renderWatchlist(); };
 
     function getPool(cat) {
-      const key = cat + 'Mult';
-      return getOrderedParticipants()
-        .map(({ p, slotIdx }) => ({
-          orderNo: p.orderNo ?? (slotIdx + 1),
-          name: (p.name || `${p.orderNo ?? (slotIdx + 1)}. Kişi`).trim(),
-          value: (p[cat] || '').trim(),
-          weight: Math.max(0, Number(p[key]) || 0),
-          color: COLORS[((p.orderNo ?? (slotIdx + 1)) - 1 + COLORS.length) % COLORS.length]
-        }))
-        .filter(x => x.value && x.weight > 0);
+      const k = cat + 'Mult';
+      return getOrderedParticipants().map(({ p }) => ({ orderNo: p.orderNo, name: p.name, value: (p[cat]||'').trim(), weight: Math.max(0, Number(p[k])||0), color: COLORS[(p.orderNo-1+COLORS.length)%COLORS.length] })).filter(x => x.value && x.weight > 0);
     }
-
     function drawWheel(cat) {
-      const canvas = document.getElementById('canvas-' + cat);
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 3;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const c = document.getElementById('canvas-' + cat); if (!c) return;
+      const ctx = c.getContext('2d'), cx = c.width/2, cy = c.height/2, r = cx-3; ctx.clearRect(0,0,c.width,c.height);
       const pool = getPool(cat);
-      if (!pool.length) {
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--wheel-empty').trim() || '#e6ddcc';
-        ctx.fill(); return;
-      }
-      const total = pool.reduce((s, x) => s + x.weight, 0);
-      let angle = state.angles[cat] || 0;
-      pool.forEach(item => {
-        const slice = (item.weight / total) * Math.PI * 2;
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, angle, angle + slice); ctx.closePath();
-        ctx.fillStyle = item.color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle + slice / 2);
-        ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '600 10px Poppins, sans-serif';
-        ctx.fillText(`#${item.orderNo} ${item.value.slice(0, 10)}`, r - 8, 3); ctx.restore();
-        angle += slice;
-      });
+      if (!pool.length) { ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--wheel-empty').trim(); ctx.fill(); return; }
+      const total = pool.reduce((s,x)=>s+x.weight,0); let a = state.angles[cat]||0;
+      pool.forEach(item => { const sl = (item.weight/total)*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a,a+sl); ctx.closePath(); ctx.fillStyle = item.color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.save(); ctx.translate(cx,cy); ctx.rotate(a+sl/2); ctx.textAlign='right'; ctx.fillStyle='#fff'; ctx.font='600 10px Poppins, sans-serif'; ctx.fillText(`#${item.orderNo} ${item.value.slice(0,10)}`,r-8,3); ctx.restore(); a+=sl; });
     }
-
-    function drawAllWheels() { ['country', 'director', 'actor'].forEach(drawWheel); }
-
+    const drawAllWheels = () => ['country','director','actor'].forEach(drawWheel);
     function animateWheel(cat, targetAngle, winner) {
-      const startAngle = state.angles[cat] || 0;
-      const start = performance.now(), dur = 3000;
-      function frame(now) {
-        const t = Math.min(1, (now - start) / dur);
-        const ease = 1 - Math.pow(1 - t, 3);
-        state.angles[cat] = startAngle + (targetAngle - startAngle) * ease;
-        drawWheel(cat);
-        if (t < 1) requestAnimationFrame(frame);
-        else {
-          state.winners[cat] = winner;
-          renderWinners();
-          renderSharedChallengeList();
-          renderMemberChallengeList();
-          renderSuggestionsAccordion();
-        }
-      }
+      const start = state.angles[cat]||0, t0 = performance.now();
+      const frame = now => { const t = Math.min(1,(now-t0)/3000); state.angles[cat] = start+(targetAngle-start)*(1-Math.pow(1-t,3)); drawWheel(cat); if (t<1) requestAnimationFrame(frame); else { state.winners[cat]=winner; renderWinners(); renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); } };
       requestAnimationFrame(frame);
     }
-
-    window.spinWheel = (cat) => {
-      const pool = getPool(cat);
-      if (!pool.length) return alert(`${cat} için öneri girin.`);
-      const total = pool.reduce((s, x) => s + x.weight, 0);
-      let r = Math.random() * total, idx = 0;
-      for (; idx < pool.length - 1; idx++) { if (r < pool[idx].weight) break; r -= pool[idx].weight; }
-      let accum = 0;
-      for (let i = 0; i < idx; i++) accum += (pool[i].weight / total) * Math.PI * 2;
-      const center = accum + ((pool[idx].weight / total) * Math.PI);
-      const cur = state.angles[cat] || 0;
-      const desired = ((-Math.PI / 2 - center) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-      const curMod = ((cur % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-      const delta = (desired - curMod + Math.PI * 2) % (Math.PI * 2);
-      const targetAngle = cur + 6 * Math.PI * 2 + delta;
-
-      const trigger = { id: Date.now() + '-' + cat, cat, targetAngle, winner: pool[idx] };
+    window.spinWheel = cat => {
+      if (isReadOnly) return;
+      const pool = getPool(cat); if (!pool.length) return alert(`${cat} için öneri girin.`);
+      const total = pool.reduce((s,x)=>s+x.weight,0); let r = Math.random()*total, idx = 0;
+      for (; idx < pool.length-1; idx++) { if (r < pool[idx].weight) break; r -= pool[idx].weight; }
+      let acc = 0; for (let i=0;i<idx;i++) acc += (pool[i].weight/total)*Math.PI*2;
+      const center = acc + (pool[idx].weight/total)*Math.PI, cur = state.angles[cat]||0;
+      const desired = ((-Math.PI/2 - center)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+      const targetAngle = cur + Math.PI*12 + ((desired - ((cur%(Math.PI*2)+Math.PI*2)%(Math.PI*2)) + Math.PI*2)%(Math.PI*2));
       state.winners[cat] = pool[idx];
-      clearTimeout(pushTimer);
-      pushUpdate({ winners: state.winners, spinTrigger: trigger });
+      pushUpdate({ winners: state.winners, spinTrigger: { id: Date.now()+'-'+cat, cat, targetAngle, winner: pool[idx] } });
+    };
+    window.spinAll = () => { spinWheel('country'); setTimeout(()=>spinWheel('director'),250); setTimeout(()=>spinWheel('actor'),500); };
+
+    function getLocalPool(kind) {
+      const items = getChallengeItems();
+      if (kind === 'prompts') return items.map((x,idx)=>({key:`p-${idx}`,idx,label:`${idx+1}. ${x.t}`,short:`${idx+1}.`,sub:x.tag})).filter(x=>selectedPromptIndices.has(x.idx) && !excludedKeys.prompts.has(x.key));
+      if (kind === 'suggestions') {
+        const f = document.getElementById('sugFilterSelect')?.value || 'all', out = [];
+        Object.entries(state.suggestions||{}).forEach(([k,arr]) => { if (f!=='all' && f!==k) return; (arr||[]).forEach((s,i)=>{ const t=(s.movie||s.title||'').trim(); if(!t)return; const key=`s-${k}-${i}`; if(excludedKeys.suggestions.has(key))return; out.push({key,label:t,short:t.slice(0,12),sub:[s.director,s.year,s.by?`Öneren: ${s.by}`:''].filter(Boolean).join(' • ')}); }); });
+        return out;
+      }
+      const sel = document.getElementById('wlMemberSelect')?.value; if (sel === undefined || sel === '') return [];
+      return (state.watchlists[String(sel)]||[]).map((item,i)=>({item,i})).filter(({item})=>item && item.title && !item.done).filter(({i})=>!excludedKeys.watchlist.has(`w-${sel}-${i}`)).map(({item,i})=>({key:`w-${sel}-${i}`,label:item.title,short:item.title.slice(0,12),sub:[item.director,item.year,item.platform].filter(Boolean).join(' • ')}));
+    }
+    function drawLocalWheel(kind) {
+      const c = document.getElementById(`canvas-${kind}`); if (!c) return;
+      const ctx = c.getContext('2d'), cx = c.width/2, cy = c.height/2, r = cx-4; ctx.clearRect(0,0,c.width,c.height);
+      const pool = getLocalPool(kind);
+      const ce = document.getElementById(kind==='prompts'?'promptWheelCount':kind==='suggestions'?'sugWheelCount':'wlWheelCount');
+      const ex = excludedKeys[kind].size;
+      if (ce) ce.textContent = kind==='prompts'?`${pool.length}/25${ex?` (-${ex})`:''}`:`${pool.length} film${ex?` (-${ex})`:''}`;
+      if (!pool.length) { ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--wheel-empty').trim(); ctx.fill(); return; }
+      const sl = (Math.PI*2)/pool.length; let a = localAngles[kind]||0;
+      pool.forEach((item,i)=>{ ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,a,a+sl); ctx.closePath(); ctx.fillStyle=COLORS[i%COLORS.length]; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke(); ctx.save(); ctx.translate(cx,cy); ctx.rotate(a+sl/2); ctx.textAlign='right'; ctx.fillStyle='#fff'; ctx.font='600 9px Poppins, sans-serif'; ctx.fillText(item.short,r-8,3); ctx.restore(); a+=sl; });
+    }
+    const drawAllLocalWheels = () => ['prompts','suggestions','watchlist'].forEach(drawLocalWheel);
+    window.drawLocalWheel = drawLocalWheel;
+    window.resetExcluded = kind => { excludedKeys[kind].clear(); drawLocalWheel(kind); };
+    window.spinLocalWheel = kind => {
+      if (localSpinning[kind]) return;
+      const pool = getLocalPool(kind); if (!pool.length) return alert('Çark boş! Önce madde/film seç veya hariçleri sıfırla.');
+      const idx = Math.floor(Math.random()*pool.length), sl = (Math.PI*2)/pool.length, center = idx*sl+sl/2, cur = localAngles[kind]||0;
+      const desired = ((-Math.PI/2 - center)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+      const targetAngle = cur + Math.PI*12 + ((desired - ((cur%(Math.PI*2)+Math.PI*2)%(Math.PI*2)) + Math.PI*2)%(Math.PI*2));
+      localSpinning[kind] = true; const t0 = performance.now();
+      const frame = now => { const t = Math.min(1,(now-t0)/2500); localAngles[kind] = cur+(targetAngle-cur)*(1-Math.pow(1-t,3)); drawLocalWheel(kind); if (t<1) requestAnimationFrame(frame); else {
+        localSpinning[kind]=false; const w=pool[idx];
+        document.getElementById(`res-${kind}`).innerHTML = `<span>${escapeAttr(w.label)}</span>${w.sub?`<small style="color:var(--ok)">${escapeAttr(w.sub)}</small>`:''}`;
+        if (document.getElementById('excludeDrawnToggle')?.checked) excludedKeys[kind].add(w.key);
+        wheelHistory[kind] = [w.label, ...wheelHistory[kind].filter(x=>x!==w.label)].slice(0,10);
+        document.getElementById(`history-${kind}`).innerHTML = wheelHistory[kind].map(h=>`<span class="meta-pill">${escapeAttr(h.slice(0,24))}</span>`).join('');
+        drawLocalWheel(kind);
+      }};
+      requestAnimationFrame(frame);
+    };
+    window.togglePromptInWheel = (i,ch) => { if(ch)selectedPromptIndices.add(i); else selectedPromptIndices.delete(i); drawLocalWheel('prompts'); };
+    window.selectAllPrompts = ch => { excludedKeys.prompts.clear(); selectedPromptIndices.clear(); if(ch) for(let i=0;i<25;i++)selectedPromptIndices.add(i); renderFunWheelsView(); };
+    window.selectUnfinishedPrompts = () => {
+      const sel = document.getElementById('promptMemberSelect')?.value ?? selectedWheelUser;
+      const slot = String(sel);
+      saveWheelUser(slot);
+      const map = state.memberChecks[slot] || {};
+      excludedKeys.prompts.clear();
+      selectedPromptIndices.clear();
+      for (let i=0;i<25;i++) if (!map[String(i)]) selectedPromptIndices.add(i);
+      renderFunWheelsView();
     };
 
-    window.spinAll = () => {
-      spinWheel('country');
-      setTimeout(() => spinWheel('director'), 250);
-      setTimeout(() => spinWheel('actor'), 500);
-    };
+    function renderFunWheelsView() {
+      const sec = document.getElementById('funWheelsSection'); if (activeView !== 'wheels') { sec.style.display='none'; return; }
+      sec.style.display = 'block'; const items = getChallengeItems();
+      const ordered = getOrderedParticipants();
+      const pm = document.getElementById('promptMemberSelect');
+      if (pm) {
+        pm.innerHTML = ordered.map(({p,slotIdx})=>`<option value="${slotIdx}">#${p.orderNo} ${escapeAttr(p.name)} (${countMemberTicks(slotIdx)}/25 tamam)</option>`).join('');
+        if ([...pm.options].some(o=>o.value===selectedWheelUser)) pm.value = selectedWheelUser;
+      }
+      document.getElementById('promptsChecklist').innerHTML = items.map((x,i)=>`<label class="check-item"><input type="checkbox" ${selectedPromptIndices.has(i)?'checked':''} onchange="togglePromptInWheel(${i},this.checked)" /><span><strong>${i+1}.</strong> ${escapeAttr(x.t)}</span></label>`).join('');
+      const ss = document.getElementById('sugFilterSelect'); const prevS = ss.value || 'all';
+      ss.innerHTML = `<option value="all">Tüm Öneriler</option>` + items.map((x,i)=> (state.suggestions[String(i)]||[]).length ? `<option value="${i}">${i+1}. ${escapeAttr(x.t.slice(0,36))} (${state.suggestions[String(i)].length})</option>` : '').join('');
+      if ([...ss.options].some(o=>o.value===prevS)) ss.value = prevS;
+      const ws = document.getElementById('wlMemberSelect'); const prevW = ws.value || selectedWheelUser;
+      ws.innerHTML = ordered.map(({p,slotIdx})=>`<option value="${slotIdx}">#${p.orderNo} ${escapeAttr(p.name)}</option>`).join('');
+      if ([...ws.options].some(o=>o.value===prevW)) ws.value = prevW;
+      drawAllLocalWheels();
+    }
 
     function buildGrid() {
-      const gridEl = document.getElementById('participantsGrid');
-      const isPersonal = activeView !== 'all';
-      const entries = isPersonal
-        ? [{ p: state.participants[activeView], i: activeView }]
-        : state.participants.map((p, i) => ({ p, i }));
-
+      const gridEl = document.getElementById('participantsGrid'); const isPersonal = typeof activeView === 'number';
       gridEl.classList.toggle('single-focus', isPersonal);
-
-      const cards = entries.map(({ p, i }) => `
+      const entries = isPersonal ? [{p:state.participants[activeView],i:activeView}] : state.participants.map((p,i)=>({p,i}));
+      gridEl.innerHTML = entries.map(({p,i})=>`
         <div class="p-card">
           <div class="p-card-header">
-            <input class="p-num-input" type="number" min="1" max="99" title="Katılımcı numarası"
-              data-p="${i}" data-f="orderNo" value="${escapeAttr(p.orderNo ?? (i + 1))}"
-              oninput="updateField(${i},'orderNo',this.value)" />
-            <input data-p="${i}" data-f="name" placeholder="İsim" value="${escapeAttr(p.name || '')}" oninput="updateField(${i},'name',this.value)" />
-            <button class="btn-reset btn-xs" onclick="resetParticipant(${i})">Sıfırla</button>
+            <input class="p-num-input" type="number" min="1" max="99" data-write value="${p.orderNo}" oninput="updateField(${i},'orderNo',this.value)" />
+            <input data-write value="${escapeAttr(p.name)}" placeholder="İsim" oninput="updateField(${i},'name',this.value)" />
+            <button class="btn-reset btn-xs" data-write onclick="resetParticipant(${i})">Sıfırla</button>
           </div>
-          <div class="draw-row">
-            <input data-p="${i}" data-f="country" placeholder="Ülke" value="${escapeAttr(p.country || '')}" oninput="updateField(${i},'country',this.value)" />
-            <input data-p="${i}" data-f="countryMult" type="number" step="0.1" min="0" value="${p.countryMult ?? 1}" oninput="updateField(${i},'countryMult',this.value)" />
-          </div>
-          <div class="draw-row">
-            <input data-p="${i}" data-f="director" placeholder="Yönetmen" value="${escapeAttr(p.director || '')}" oninput="updateField(${i},'director',this.value)" />
-            <input data-p="${i}" data-f="directorMult" type="number" step="0.1" min="0" value="${p.directorMult ?? 1}" oninput="updateField(${i},'directorMult',this.value)" />
-          </div>
-          <div class="draw-row">
-            <input data-p="${i}" data-f="actor" placeholder="Oyuncu" value="${escapeAttr(p.actor || '')}" oninput="updateField(${i},'actor',this.value)" />
-            <input data-p="${i}" data-f="actorMult" type="number" step="0.1" min="0" value="${p.actorMult ?? 1}" oninput="updateField(${i},'actorMult',this.value)" />
-          </div>
+          <div class="draw-row"><input data-write value="${escapeAttr(p.country)}" placeholder="Ülke" oninput="updateField(${i},'country',this.value)" /><input data-write type="number" step="0.1" value="${p.countryMult}" oninput="updateField(${i},'countryMult',this.value)" /></div>
+          <div class="draw-row"><input data-write value="${escapeAttr(p.director)}" placeholder="Yönetmen" oninput="updateField(${i},'director',this.value)" /><input data-write type="number" step="0.1" value="${p.directorMult}" oninput="updateField(${i},'directorMult',this.value)" /></div>
+          <div class="draw-row"><input data-write value="${escapeAttr(p.actor)}" placeholder="Oyuncu" oninput="updateField(${i},'actor',this.value)" /><input data-write type="number" step="0.1" value="${p.actorMult}" oninput="updateField(${i},'actorMult',this.value)" /></div>
           <div class="prompts-box">
-            <input data-p="${i}" data-f="prompt1" placeholder="Madde 1" value="${escapeAttr(p.prompt1 || '')}" oninput="updateField(${i},'prompt1',this.value)" />
-            <input data-p="${i}" data-f="prompt2" placeholder="Madde 2" value="${escapeAttr(p.prompt2 || '')}" oninput="updateField(${i},'prompt2',this.value)" />
-            <input data-p="${i}" data-f="prompt3" placeholder="Madde 3" value="${escapeAttr(p.prompt3 || '')}" oninput="updateField(${i},'prompt3',this.value)" />
+            <input data-write value="${escapeAttr(p.prompt1)}" placeholder="Madde 1" oninput="updateField(${i},'prompt1',this.value)" />
+            <input data-write value="${escapeAttr(p.prompt2)}" placeholder="Madde 2" oninput="updateField(${i},'prompt2',this.value)" />
+            <input data-write value="${escapeAttr(p.prompt3)}" placeholder="Madde 3" oninput="updateField(${i},'prompt3',this.value)" />
           </div>
         </div>
-      `).join('');
-
-      const wheels = `
+      `).join('') + `
         <div class="wheels-panel-inline">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3>🎡 Çekiliş Çarkları</h3>
-            <button class="btn-primary" onclick="spinAll()">Çekiliş Yap</button>
-          </div>
-          <div class="wheels-row">
-            ${['country', 'director', 'actor'].map(cat => `
-              <div class="wheel-box">
-                <strong style="text-transform:uppercase;font-size:0.8rem;">${cat === 'country' ? 'Ülke' : cat === 'director' ? 'Yönetmen' : 'Oyuncu'}</strong>
-                <canvas class="wheel-canvas" id="canvas-${cat}" width="190" height="190"></canvas>
-                <div class="wheel-result" id="res-${cat}">Henüz çekilmedi</div>
-                <button class="btn-blue btn-xs" onclick="spinWheel('${cat}')">Çevir</button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-      gridEl.innerHTML = cards + wheels;
+          <div class="section-head"><h3>🎡 Çekiliş Çarkları</h3><button class="btn-primary" data-write onclick="spinAll()">Çekiliş Yap</button></div>
+          <div class="wheels-row">${['country','director','actor'].map(cat=>`<div class="wheel-box"><strong style="font-size:0.8rem">${cat==='country'?'Ülke':cat==='director'?'Yönetmen':'Oyuncu'}</strong><canvas class="wheel-canvas" id="canvas-${cat}" width="190" height="190"></canvas><div class="wheel-result" id="res-${cat}">Henüz çekilmedi</div><button class="btn-blue btn-xs" data-write onclick="spinWheel('${cat}')">Çevir</button></div>`).join('')}</div>
+        </div>`;
       document.getElementById('item25').value = state.item25 || '';
-      gridBuilt = true;
-      drawAllWheels();
-      renderWinners();
+      gridBuilt = true; drawAllWheels(); renderWinners();
     }
 
-    function renderWinners() {
-      ['country', 'director', 'actor'].forEach(cat => {
-        const el = document.getElementById('res-' + cat);
-        const w = state.winners?.[cat];
-        if (el) el.innerHTML = w ? `${w.value}<br><small style="color:var(--ok)">#${w.orderNo ?? ''} ${w.name} (${w.weight}x)</small>` : 'Henüz çekilmedi';
-      });
-    }
-
+    function renderWinners() { ['country','director','actor'].forEach(cat=>{ const el=document.getElementById('res-'+cat), w=state.winners?.[cat]; if(el) el.innerHTML = w ? `${w.value}<br><small style="color:var(--ok)">#${w.orderNo??''} ${w.name} (${w.weight}x)</small>` : 'Henüz çekilmedi'; }); }
     function getChallengeItems() {
-      const w = state.winners || {};
+      const w = state.winners||{};
       const items = [
-        { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: 'Ülke' },
-        { t: w.director ? `Bir ${w.director.value} filmi` : '[Çekiliş Bekleniyor] Yönetmen filmi', tag: 'Yönetmen' },
-        { t: w.actor ? `${w.actor.value}'ın başrolünde oynadığı bir film` : '[Çekiliş Bekleniyor] Oyuncu filmi', tag: 'Oyuncu' }
+        {t: w.country?`${w.country.value} Sinemasından bir film`:'[Çekiliş Bekleniyor] Ülke filmi', tag:'Ülke'},
+        {t: w.director?`Bir ${w.director.value} filmi`:'[Çekiliş Bekleniyor] Yönetmen filmi', tag:'Yönetmen'},
+        {t: w.actor?`${w.actor.value}'ın başrolünde oynadığı bir film`:'[Çekiliş Bekleniyor] Oyuncu filmi', tag:'Oyuncu'}
       ];
-      getOrderedParticipants().forEach(({ p, slotIdx }) => {
-        const num = p.orderNo ?? (slotIdx + 1);
-        const owner = p.name || `${num}. Kişi`;
-        ['prompt1', 'prompt2', 'prompt3'].forEach((k, m) => items.push({
-          t: p[k] || `${owner} - Madde ${m + 1}`,
-          tag: `#${num} ${owner}`
-        }));
-      });
-      items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus' });
-      return items;
+      getOrderedParticipants().forEach(({p})=>['prompt1','prompt2','prompt3'].forEach((k,m)=>items.push({t:p[k]||`${p.name} - Madde ${m+1}`,tag:`#${p.orderNo} ${p.name}`})));
+      items.push({t:state.item25||'Bonus Madde',tag:'Bonus'}); return items;
     }
 
     function renderSharedChallengeList() {
-      const sharedSec = document.getElementById('sharedChallengeSection');
-      const memberSec = document.getElementById('memberChallengeSection');
-      if (activeView !== 'all') {
-        sharedSec.style.display = 'none';
-        memberSec.style.display = 'block';
-        return;
-      }
-      sharedSec.style.display = 'block';
-      memberSec.style.display = 'none';
-
-      const items = getChallengeItems();
-      const renderItem = (x, idx) => `
-        <div class="challenge-item">
-          <strong>${idx + 1}.</strong>
-          <span>${escapeAttr(x.t)}</span>
-          <span class="tag">${escapeAttr(x.tag)}</span>
-        </div>
-      `;
-      document.getElementById('colLeft').innerHTML = items.slice(0, 13).map((x, i) => renderItem(x, i)).join('');
-      document.getElementById('colRight').innerHTML = items.slice(13, 25).map((x, i) => renderItem(x, i + 13)).join('');
+      const s = document.getElementById('sharedChallengeSection'), m = document.getElementById('memberChallengeSection');
+      if (activeView !== 'all') { s.style.display='none'; m.style.display = activeView==='wheels'?'none':'block'; return; }
+      s.style.display='block'; m.style.display='none';
+      const items = getChallengeItems(), r = (x,i)=>`<div class="challenge-item"><strong>${i+1}.</strong><span>${escapeAttr(x.t)}</span><span class="tag">${escapeAttr(x.tag)}</span></div>`;
+      document.getElementById('colLeft').innerHTML = items.slice(0,13).map(r).join('');
+      document.getElementById('colRight').innerHTML = items.slice(13,25).map((x,i)=>r(x,i+13)).join('');
     }
 
     function renderMemberChallengeList() {
-      if (activeView === 'all') return;
-      const p = state.participants[activeView];
-      const mKey = String(activeView);
-      const ticks = state.memberChecks?.[mKey] || {};
-      const watched = state.memberWatched?.[mKey] || {};
-      document.getElementById('memberSheetTitle').textContent = `#${p.orderNo} ${p.name || `${activeView + 1}. Kişi`} — Sinefil Güvercin Film Challenge 2027`;
-
-      const items = getChallengeItems();
-      const renderItem = (x, idx) => {
-        const isTicked = !!ticks[String(idx)];
-        const watchedVal = watched[String(idx)] || '';
-        return `
-          <div class="member-item">
-            <div class="member-item-top">
-              <button class="tick-btn ${isTicked ? 'checked' : ''}" title="İzlendi olarak işaretle" onclick="toggleMemberTick(${activeView}, ${idx})">✓</button>
-              <strong>${idx + 1}.</strong>
-              <span>${escapeAttr(x.t)}</span>
-              <span class="tag">${escapeAttr(x.tag)}</span>
-            </div>
-            <input class="watched-input" id="watched-${activeView}-${idx}" placeholder="Bu madde için izlediğin film..."
-              value="${escapeAttr(watchedVal)}" oninput="updateMemberWatched(${activeView}, ${idx}, this.value)" />
-          </div>
-        `;
-      };
-      document.getElementById('memberColLeft').innerHTML = items.slice(0, 13).map((x, i) => renderItem(x, i)).join('');
-      document.getElementById('memberColRight').innerHTML = items.slice(13, 25).map((x, i) => renderItem(x, i + 13)).join('');
+      if (typeof activeView !== 'number') return;
+      const p = state.participants[activeView], ticks = state.memberChecks[String(activeView)]||{}, watched = state.memberWatched[String(activeView)]||{};
+      document.getElementById('memberSheetTitle').textContent = `#${p.orderNo} ${p.name} — Sinefil Güvercin Film Challenge 2027`;
+      const wl = state.watchlists[String(activeView)]||[];
+      const y2027 = wl.filter(x=>x.year==='2027').length;
+      const dirs = new Set(wl.map(x=>x.director).filter(Boolean)).size;
+      const countries = new Set(state.participants.map(x=>(x.country||'').trim().toLowerCase()).filter(Boolean)).size;
+      document.getElementById('memberBreakdown').textContent = `2027: ${y2027} • Yönetmen: ${dirs} • Ülke: ${countries}`;
+      const items = getChallengeItems(), r = (x,i)=>`<div class="member-item"><div class="member-item-top"><button class="tick-btn ${ticks[String(i)]?'checked':''}" onclick="toggleMemberTick(${activeView},${i})">✓</button><strong>${i+1}.</strong><span>${escapeAttr(x.t)}</span><span class="tag">${escapeAttr(x.tag)}</span></div><input class="watched-input" data-write value="${escapeAttr(watched[String(i)]||'')}" placeholder="İzlediğin film..." oninput="updateMemberWatched(${activeView},${i},this.value)" /></div>`;
+      document.getElementById('memberColLeft').innerHTML = items.slice(0,13).map(r).join('');
+      document.getElementById('memberColRight').innerHTML = items.slice(13,25).map((x,i)=>r(x,i+13)).join('');
     }
 
     function renderSuggestionsAccordion() {
-      const sugSec = document.getElementById('suggestionsSection');
-      if (activeView !== 'all') {
-        sugSec.style.display = 'none';
-        return;
-      }
-      sugSec.style.display = 'block';
-
-      const items = getChallengeItems();
-      const html = items.map((x, idx) => {
-        const sugs = Array.isArray(state.suggestions?.[String(idx)]) ? state.suggestions[String(idx)] : [];
-        const isOpen = openAccordions.has(idx);
-        const cardsHtml = sugs.map((s, sIdx) => `
-          <div class="sug-card">
-            <div>
-              <div class="sug-movie">${escapeAttr(s.movie || s.title || '')}</div>
-              <div class="sug-meta">
-                <span class="sug-author">Öneren: ${escapeAttr(s.by || 'Anonim')}</span>
-                ${s.director ? `<span class="meta-pill">🎬 ${escapeAttr(s.director)}</span>` : ''}
-                ${s.year ? `<span class="meta-pill">📅 ${escapeAttr(s.year)}</span>` : ''}
-              </div>
-            </div>
-            <button class="sug-del" title="Öneriyi sil" onclick="removeSuggestion(${idx}, ${sIdx})">×</button>
-          </div>
-        `).join('');
-
-        return `
-          <details class="item-acc" ${isOpen ? 'open' : ''} ontoggle="toggleAccordion(${idx}, this.open)">
-            <summary>
-              <span>${idx + 1}. ${escapeAttr(x.t)}</span>
-              <span class="summary-right">
-                <span class="tag">${sugs.length} öneri</span>
-                <span class="toggle-icon" id="acc-toggle-${idx}">${isOpen ? '▾ Gizle' : '▸ Göster'}</span>
-              </span>
-            </summary>
-            <div class="acc-body">
-              ${cardsHtml ? `<div class="suggestion-list">${cardsHtml}</div>` : '<small style="color:var(--muted)">Bu madde için henüz öneri yok.</small>'}
-              <div class="s-form">
-                <input id="sug-by-${idx}" placeholder="Öneren kişi" />
-                <input id="sug-movie-${idx}" placeholder="Film adı..." />
-                <input id="sug-dir-${idx}" placeholder="Yönetmen..." />
-                <input id="sug-year-${idx}" type="number" min="1888" max="2035" placeholder="Yıl" />
-                <button class="btn-blue btn-xs" onclick="addSuggestion(${idx})">Öner</button>
-              </div>
-            </div>
-          </details>
-        `;
+      const sec = document.getElementById('suggestionsSection'); if (activeView !== 'all') { sec.style.display='none'; return; }
+      sec.style.display = 'block'; const q = (document.getElementById('sugSearchInput')?.value||'').toLowerCase().trim();
+      document.getElementById('suggestionsAccordion').innerHTML = getChallengeItems().map((x,idx)=>{
+        const sugs = (state.suggestions[String(idx)]||[]).map((s,sIdx)=>({s,sIdx})).filter(({s})=>!q || `${s.movie||''} ${s.director||''} ${s.year||''} ${s.by||''}`.toLowerCase().includes(q));
+        const open = openAccordions.has(idx) || !!q;
+        return `<details class="item-acc" ${open?'open':''} ontoggle="toggleAccordion(${idx},this.open)"><summary><span>${idx+1}. ${escapeAttr(x.t)}</span><span class="summary-right"><span class="tag">${sugs.length} öneri</span><span class="toggle-icon">${open?'▾ Gizle':'▸ Göster'}</span></span></summary><div class="acc-body">${sugs.length?`<div class="suggestion-list">${sugs.map(({s,sIdx})=>`<div class="sug-card"><div><div class="sug-movie">${escapeAttr(s.movie||s.title||'')}</div><div class="sug-meta"><span class="sug-author">${escapeAttr(s.by||'Anonim')}</span>${s.director?`<span class="meta-pill">🎬 ${escapeAttr(s.director)}</span>`:''}${s.year?`<span class="meta-pill">📅 ${escapeAttr(s.year)}</span>`:''}</div></div><div class="btn-row"><button class="btn-outline btn-xs" data-write onclick="transferSuggestionToWatchlist(${idx},${sIdx})">Listeme</button><button class="btn-reset btn-xs sug-del" onclick="removeSuggestion(${idx},${sIdx})">×</button></div></div>`).join('')}</div>`:'<small style="color:var(--muted)">Öneri yok.</small>'}<div class="s-form"><input id="sug-by-${idx}" data-write placeholder="Öneren" /><input id="sug-movie-${idx}" data-write placeholder="Film adı..." /><input id="sug-dir-${idx}" data-write placeholder="Yönetmen..." /><input id="sug-year-${idx}" data-write type="number" placeholder="Yıl" /><button class="btn-blue btn-xs" data-write onclick="addSuggestion(${idx})">Öner</button></div></div></details>`;
       }).join('');
-      document.getElementById('suggestionsAccordion').innerHTML = html;
     }
 
     function renderWatchlist() {
-      const sec = document.getElementById('personalWatchlistSection');
-      if (activeView === 'all') {
-        sec.style.display = 'none';
-        return;
-      }
-      sec.style.display = 'block';
-      const p = state.participants[activeView];
-      document.getElementById('watchlistTitle').textContent = `🎬 ${p?.name || `${activeView + 1}. Kişi`} — İzlemeyi Düşündüklerim`;
-      const list = Array.isArray(state.watchlists?.[String(activeView)]) ? state.watchlists[String(activeView)] : [];
-      document.getElementById('watchlistItems').innerHTML = list.length
-        ? list.map((item, idx) => `
-            <div class="watchlist-row ${item.done ? 'done' : ''}">
-              <label style="display:flex;gap:8px;align-items:center;cursor:pointer;">
-                <input type="checkbox" style="width:auto;" ${item.done ? 'checked' : ''} onchange="toggleWatchlistItem(${idx})" />
-                <div class="watchlist-info">
-                  <span class="watchlist-title">${escapeAttr(item.title)}</span>
-                  ${(item.director || item.year) ? `
-                    <div class="watchlist-sub">
-                      ${item.director ? `<span class="meta-pill">🎬 ${escapeAttr(item.director)}</span>` : ''}
-                      ${item.year ? `<span class="meta-pill">📅 ${escapeAttr(item.year)}</span>` : ''}
-                    </div>
-                  ` : ''}
-                </div>
-              </label>
-              <button class="btn-reset btn-xs" onclick="removeWatchlistItem(${idx})">Sil</button>
-            </div>
-          `).join('')
-        : '<small style="color:var(--muted)">Henüz film eklenmemiş.</small>';
+      const sec = document.getElementById('personalWatchlistSection'); if (typeof activeView !== 'number') { sec.style.display='none'; return; }
+      sec.style.display = 'block'; const p = state.participants[activeView];
+      document.getElementById('watchlistTitle').textContent = `🎬 ${p.name} — İzlemeyi Düşündüklerim`;
+      const q = (document.getElementById('wlSearchInput')?.value||'').toLowerCase().trim(), f = document.getElementById('wlFilterSelect')?.value||'all';
+      const rows = (state.watchlists[String(activeView)]||[]).map((item,idx)=>({item,idx})).filter(({item})=> (f==='all'||(f==='done'&&item.done)||(f==='open'&&!item.done)) && (!q || `${item.title} ${item.director||''} ${item.platform||''} ${item.note||''}`.toLowerCase().includes(q)));
+      document.getElementById('watchlistItems').innerHTML = rows.length ? rows.map(({item,idx})=>`<div class="watchlist-row ${item.done?'done':''}"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;"><input type="checkbox" style="width:auto" data-write ${item.done?'checked':''} onchange="toggleWatchlistItem(${idx})" /><div class="watchlist-info"><span class="watchlist-title">${escapeAttr(item.title)}</span><div class="watchlist-sub">${item.director?`<span class="meta-pill">🎬 ${escapeAttr(item.director)}</span>`:''}${item.year?`<span class="meta-pill">📅 ${escapeAttr(item.year)}</span>`:''}${item.rating?`<span class="meta-pill">⭐ ${escapeAttr(item.rating)}/5</span>`:''}${item.platform?`<span class="meta-pill">📺 ${escapeAttr(item.platform)}</span>`:''}${item.note?`<span class="meta-pill">📝 ${escapeAttr(item.note)}</span>`:''}</div></div></label><button class="btn-reset btn-xs" data-write onclick="removeWatchlistItem(${idx})">Sil</button></div>`).join('') : '<small style="color:var(--muted)">Film bulunamadı.</small>';
     }
 
-    renderAllViews();
+    function renderAll() { renderStats(); renderLeaderSlider(); renderTabs(); buildGrid(); renderSharedChallengeList(); renderMemberChallengeList(); renderSuggestionsAccordion(); renderWatchlist(); renderFunWheelsView(); applyReadOnlyUI(); syncUndoButton(); }
+    const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })() || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    renderAll(); applyTheme(savedTheme);
+
+    try {
+      db = getDatabase(initializeApp(firebaseConfig));
+      onValue(ref(db, `rooms/${roomId}`), snap => {
+        const val = snap.val(); if (!val) { document.getElementById('syncStatus').textContent = `Canlı: ${roomId}`; return; }
+        isRemoteApplying = true; const prev = state.spinTrigger?.id;
+        state = { ...state, ...val, participants: normalizeParticipants(val.participants), angles: val.angles||{country:0,director:0,actor:0}, suggestions: val.suggestions||{}, memberChecks: val.memberChecks||{}, memberWatched: val.memberWatched||{}, watchlists: val.watchlists||{} };
+        document.getElementById('syncStatus').textContent = isReadOnly ? `İzleyici: ${roomId}` : `Canlı Bağlı: ${roomId}`;
+        renderAll();
+        if (val.spinTrigger && val.spinTrigger.id !== prev) animateWheel(val.spinTrigger.cat, val.spinTrigger.targetAngle, val.spinTrigger.winner);
+        isRemoteApplying = false;
+      }, e => { document.getElementById('syncStatus').textContent = `Hata: ${e.message}`; });
+    } catch (e) { document.getElementById('syncStatus').textContent = `Firebase Hatası: ${e.message}`; }
   </script>
 </body>
 </html>
