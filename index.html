@@ -53,7 +53,7 @@
       .wheels-panel-inline { grid-column: 1 / -1 !important; }
     }
     @media (max-width: 680px) { .participants-grid, .participants-grid.single-focus { grid-template-columns: 1fr; } }
-    .p-card, .wheels-panel-inline, .challenge-sheet, .planned-box {
+    .p-card, .wheels-panel-inline, .challenge-sheet, .panel-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
     }
     .wheels-panel-inline { grid-column: span 2; border: 2px dashed var(--blue); display: flex; flex-direction: column; justify-content: space-between; }
@@ -85,25 +85,40 @@
     }
     .tick-btn.checked { background: var(--ok); color: #fff; border-color: var(--ok); }
     .watched-input { font-size: 0.8rem; background: var(--paper); border-style: dashed; }
-    .planned-box { margin-top: 18px; }
-    details.item-acc { border: 1px solid var(--border); border-radius: 8px; background: var(--paper); margin-bottom: 7px; overflow: hidden; }
+    .panel-box { margin-top: 18px; }
+    details.item-acc { border: 1px solid var(--border); border-radius: 10px; background: var(--paper); margin-bottom: 8px; overflow: hidden; }
     details.item-acc summary {
-      list-style: none; cursor: pointer; padding: 8px 12px; font-size: 0.83rem; font-weight: 600;
+      list-style: none; cursor: pointer; padding: 9px 13px; font-size: 0.84rem; font-weight: 600;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     details.item-acc summary::-webkit-details-marker { display: none; }
     .summary-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .toggle-icon {
       font-size: 0.72rem; color: var(--muted); background: #fff; border: 1px solid var(--border);
-      padding: 2px 7px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px;
     }
-    .acc-body { padding: 10px 12px; background: #fff; border-top: 1px dashed var(--border); display: grid; gap: 8px; }
-    .planned-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-    .p-chip {
-      font-size: 0.74rem; background: var(--paper); border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px 9px; display: inline-flex; align-items: center; gap: 6px;
+    .acc-body { padding: 12px; background: var(--card); border-top: 1px dashed var(--border); display: grid; gap: 10px; }
+    .suggestion-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+    .sug-card {
+      background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--blue);
+      border-radius: 8px; padding: 8px 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .p-chip button { background: none; color: var(--red); padding: 0; font-size: 0.74rem; }
+    .sug-movie { font-size: 0.84rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .sug-meta { margin-top: 4px; display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); }
+    .sug-author { background: #e8f1f8; color: #2b5f82; padding: 1px 7px; border-radius: 999px; font-weight: 600; }
+    .sug-actions { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .sug-apply { background: #eaf5ef; color: var(--ok); border: 1px solid #bfe0ce; padding: 2px 7px; font-size: 0.72rem; border-radius: 6px; }
+    .sug-del { background: #fbeae8; color: var(--red); border: 1px solid #ecc2bd; padding: 2px 6px; font-size: 0.72rem; border-radius: 6px; }
+    .s-form { display: grid; grid-template-columns: 150px 1fr auto; gap: 7px; }
+    @media (max-width: 600px) { .s-form { grid-template-columns: 1fr; } }
+    .personal-box { border-left: 4px solid var(--gold); }
+    .watchlist-list { margin-top: 8px; display: grid; gap: 6px; }
+    .watchlist-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--paper); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 0.83rem;
+    }
+    .watchlist-row.done span { text-decoration: line-through; color: var(--muted); }
     .p-form { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
   </style>
 </head>
@@ -151,9 +166,18 @@
         </div>
       </section>
 
-      <section class="planned-box">
-        <h3 id="plannedTitle" style="margin-bottom:10px;">🎬 Maddelere Göre İzlemeyi Düşündüklerim</h3>
-        <div id="plannedAccordion"></div>
+      <section id="suggestionsSection" class="panel-box">
+        <h3 style="margin-bottom:10px;">💬 Maddeler İçin Film Önerileri</h3>
+        <div id="suggestionsAccordion"></div>
+      </section>
+
+      <section id="personalWatchlistSection" class="panel-box personal-box" style="display:none;">
+        <h3 id="watchlistTitle">🎬 İzlemeyi Düşündüklerim</h3>
+        <div class="p-form" style="margin-top:8px;">
+          <input id="watchlistInput" placeholder="İzlemeyi düşündüğün filmi yaz..." />
+          <button class="btn-blue btn-xs" onclick="addWatchlistItem()">Listeye Ekle</button>
+        </div>
+        <div id="watchlistItems" class="watchlist-list"></div>
       </section>
     </div>
   </div>
@@ -191,9 +215,10 @@
       item25: "2027'de vizyona giren bir film",
       winners: { country: null, director: null, actor: null },
       angles: { country: 0, director: 0, actor: 0 },
+      suggestions: {},    // { [itemIdx]: [{ by, movie }] }
       memberChecks: {},   // { [slotIdx]: { [itemIdx]: true } }
       memberWatched: {},  // { [slotIdx]: { [itemIdx]: "Film adı" } }
-      plannedByItem: {},  // { [memberKey]: { [itemIdx]: ["Film 1", ...] } }
+      watchlists: {},     // { [slotIdx]: [{ title, done }] }
       spinTrigger: null
     };
 
@@ -257,9 +282,10 @@
           ...val,
           participants: normalizeParticipants(val.participants),
           angles: val.angles || { country: 0, director: 0, actor: 0 },
+          suggestions: val.suggestions || {},
           memberChecks: val.memberChecks || {},
           memberWatched: val.memberWatched || {},
-          plannedByItem: val.plannedByItem || {}
+          watchlists: val.watchlists || {}
         };
         document.getElementById('syncStatus').textContent = `Canlı Bağlı: ${roomId}`;
 
@@ -272,7 +298,8 @@
         renderWinners();
         renderSharedChallengeList();
         renderMemberChallengeList();
-        renderPlannedAccordion();
+        renderSuggestionsAccordion();
+        renderWatchlist();
         drawAllWheels();
 
         if (val.spinTrigger && val.spinTrigger.id !== prevTrigger) {
@@ -290,16 +317,16 @@
       buildGrid();
       renderSharedChallengeList();
       renderMemberChallengeList();
-      renderPlannedAccordion();
+      renderSuggestionsAccordion();
+      renderWatchlist();
     }
 
     function renderTabs() {
-      const totalFilled = state.participants.reduce((s, p) => s + countFilledPrompts(p), 0);
-      const allBtn = `<button class="tab-btn ${activeView === 'all' ? 'active' : ''}" onclick="setView('all')">Tüm Oda <span class="tab-badge">${totalFilled}/21</span></button>`;
+      const allBtn = `<button class="tab-btn ${activeView === 'all' ? 'active' : ''}" onclick="setView('all')">Tüm Oda</button>`;
       const memberBtns = getOrderedParticipants().map(({ p, slotIdx }) => {
-        const ticks = countMemberTicks(slotIdx);
         const label = (p.name || `${p.orderNo}. Kişi`).trim();
-        return `<button class="tab-btn ${activeView === slotIdx ? 'active' : ''}" onclick="setView(${slotIdx})">#${p.orderNo} ${escapeAttr(label)} <span class="tab-badge">✓ ${ticks}/25</span></button>`;
+        const badge = activeView === 'all' ? '' : ` <span class="tab-badge">✓ ${countMemberTicks(slotIdx)}/25</span>`;
+        return `<button class="tab-btn ${activeView === slotIdx ? 'active' : ''}" onclick="setView(${slotIdx})">#${p.orderNo} ${escapeAttr(label)}${badge}</button>`;
       }).join('');
       document.getElementById('memberTabs').innerHTML = allBtn + memberBtns;
     }
@@ -310,7 +337,8 @@
       buildGrid();
       renderSharedChallengeList();
       renderMemberChallengeList();
-      renderPlannedAccordion();
+      renderSuggestionsAccordion();
+      renderWatchlist();
     };
 
     function syncInputsFromState() {
@@ -338,8 +366,7 @@
       });
 
       if (activeView !== 'all') {
-        const mKey = String(activeView);
-        const watchedMap = state.memberWatched?.[mKey] || {};
+        const watchedMap = state.memberWatched?.[String(activeView)] || {};
         for (let idx = 0; idx < 25; idx++) {
           const el = document.getElementById(`watched-${activeView}-${idx}`);
           const expected = watchedMap[String(idx)] || '';
@@ -383,7 +410,7 @@
       renderTabs();
       renderSharedChallengeList();
       renderMemberChallengeList();
-      renderPlannedAccordion();
+      renderSuggestionsAccordion();
       drawAllWheels();
     }
 
@@ -424,9 +451,10 @@
         item25: "2027'de vizyona giren bir film",
         winners: { country: null, director: null, actor: null },
         angles: { country: 0, director: 0, actor: 0 },
+        suggestions: {},
         memberChecks: {},
         memberWatched: {},
-        plannedByItem: {},
+        watchlists: {},
         spinTrigger: null
       };
       buildGrid();
@@ -460,29 +488,71 @@
       if (label) label.textContent = isOpen ? '▾ Gizle' : '▸ Göster';
     };
 
-    window.addPlannedMovie = (itemIdx) => {
-      const input = document.getElementById(`plan-input-${itemIdx}`);
-      const title = (input?.value || '').trim();
-      if (!title) return;
-      const scopeKey = activeView === 'all' ? 'shared' : String(activeView);
-      const memberMap = state.plannedByItem?.[scopeKey] || {};
-      const list = Array.isArray(memberMap[String(itemIdx)]) ? memberMap[String(itemIdx)] : [];
-      list.push(title);
-      memberMap[String(itemIdx)] = list;
-      state.plannedByItem[scopeKey] = memberMap;
+    window.addSuggestion = (itemIdx) => {
+      const byInput = document.getElementById(`sug-by-${itemIdx}`);
+      const movieInput = document.getElementById(`sug-movie-${itemIdx}`);
+      const movie = (movieInput?.value || '').trim();
+      if (!movie) return;
+      const defaultAuthor = activeView === 'all'
+        ? 'Anonim'
+        : (state.participants[activeView]?.name || `${activeView + 1}. Kişi`);
+      const by = (byInput?.value || '').trim() || defaultAuthor;
+      const key = String(itemIdx);
+      const list = Array.isArray(state.suggestions[key]) ? state.suggestions[key] : [];
+      list.push({ by, movie });
+      state.suggestions[key] = list;
       openAccordions.add(itemIdx);
-      input.value = '';
+      movieInput.value = '';
       pushUpdate();
     };
 
-    window.removePlannedMovie = (itemIdx, movieIdx) => {
-      const scopeKey = activeView === 'all' ? 'shared' : String(activeView);
-      const memberMap = state.plannedByItem?.[scopeKey] || {};
-      const list = Array.isArray(memberMap[String(itemIdx)]) ? memberMap[String(itemIdx)] : [];
-      list.splice(movieIdx, 1);
-      memberMap[String(itemIdx)] = list;
-      state.plannedByItem[scopeKey] = memberMap;
+    window.removeSuggestion = (itemIdx, sugIdx) => {
+      const key = String(itemIdx);
+      const list = Array.isArray(state.suggestions[key]) ? state.suggestions[key] : [];
+      list.splice(sugIdx, 1);
+      state.suggestions[key] = list;
       pushUpdate();
+    };
+
+    window.applySuggestionToPrompt = (slotIdx, promptKey, movieTitle) => {
+      state.participants[slotIdx][promptKey] = movieTitle;
+      buildGrid();
+      pushUpdate();
+    };
+
+    window.addWatchlistItem = () => {
+      if (activeView === 'all') return;
+      const input = document.getElementById('watchlistInput');
+      const title = (input?.value || '').trim();
+      if (!title) return;
+      const key = String(activeView);
+      const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
+      list.push({ title, done: false });
+      state.watchlists[key] = list;
+      input.value = '';
+      pushUpdate();
+      renderWatchlist();
+    };
+
+    window.toggleWatchlistItem = (itemIdx) => {
+      if (activeView === 'all') return;
+      const key = String(activeView);
+      const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
+      if (!list[itemIdx]) return;
+      list[itemIdx].done = !list[itemIdx].done;
+      state.watchlists[key] = list;
+      pushUpdate();
+      renderWatchlist();
+    };
+
+    window.removeWatchlistItem = (itemIdx) => {
+      if (activeView === 'all') return;
+      const key = String(activeView);
+      const list = Array.isArray(state.watchlists[key]) ? state.watchlists[key] : [];
+      list.splice(itemIdx, 1);
+      state.watchlists[key] = list;
+      pushUpdate();
+      renderWatchlist();
     };
 
     function getPool(cat) {
@@ -538,7 +608,7 @@
           renderWinners();
           renderSharedChallengeList();
           renderMemberChallengeList();
-          renderPlannedAccordion();
+          renderSuggestionsAccordion();
         }
       }
       requestAnimationFrame(frame);
@@ -649,19 +719,21 @@
     function getChallengeItems() {
       const w = state.winners || {};
       const items = [
-        { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: 'Ülke' },
-        { t: w.director ? `Bir ${w.director.value} filmi` : '[Çekiliş Bekleniyor] Yönetmen filmi', tag: 'Yönetmen' },
-        { t: w.actor ? `${w.actor.value}'ın başrolünde oynadığı bir film` : '[Çekiliş Bekleniyor] Oyuncu filmi', tag: 'Oyuncu' }
+        { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: 'Ülke', slotIdx: null, key: null },
+        { t: w.director ? `Bir ${w.director.value} filmi` : '[Çekiliş Bekleniyor] Yönetmen filmi', tag: 'Yönetmen', slotIdx: null, key: null },
+        { t: w.actor ? `${w.actor.value}'ın başrolünde oynadığı bir film` : '[Çekiliş Bekleniyor] Oyuncu filmi', tag: 'Oyuncu', slotIdx: null, key: null }
       ];
       getOrderedParticipants().forEach(({ p, slotIdx }) => {
         const num = p.orderNo ?? (slotIdx + 1);
         const owner = p.name || `${num}. Kişi`;
         ['prompt1', 'prompt2', 'prompt3'].forEach((k, m) => items.push({
           t: p[k] || `${owner} - Madde ${m + 1}`,
-          tag: `#${num} ${owner}`
+          tag: `#${num} ${owner}`,
+          slotIdx,
+          key: k
         }));
       });
-      items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus' });
+      items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus', slotIdx: null, key: null });
       return items;
     }
 
@@ -717,42 +789,81 @@
       document.getElementById('memberColRight').innerHTML = items.slice(13, 25).map((x, i) => renderItem(x, i + 13)).join('');
     }
 
-    function renderPlannedAccordion() {
-      const items = getChallengeItems();
-      const scopeKey = activeView === 'all' ? 'shared' : String(activeView);
-      const memberLabel = activeView === 'all'
-        ? 'Ortak Oda'
-        : `#${state.participants[activeView].orderNo} ${state.participants[activeView].name || `${activeView + 1}. Kişi`}`;
-      document.getElementById('plannedTitle').textContent = `🎬 ${memberLabel} — Maddelere Göre İzlemeyi Düşündüklerim`;
+    function renderSuggestionsAccordion() {
+      const sugSec = document.getElementById('suggestionsSection');
+      if (activeView !== 'all') {
+        sugSec.style.display = 'none';
+        return;
+      }
+      sugSec.style.display = 'block';
 
-      const memberMap = state.plannedByItem?.[scopeKey] || {};
+      const items = getChallengeItems();
       const html = items.map((x, idx) => {
-        const list = Array.isArray(memberMap[String(idx)]) ? memberMap[String(idx)] : [];
+        const sugs = Array.isArray(state.suggestions?.[String(idx)]) ? state.suggestions[String(idx)] : [];
         const isOpen = openAccordions.has(idx);
-        const chipsHtml = list.map((movie, mIdx) => `
-          <span class="p-chip">${escapeAttr(movie)} <button title="Sil" onclick="removePlannedMovie(${idx}, ${mIdx})">×</button></span>
-        `).join('');
+        const cardsHtml = sugs.map((s, sIdx) => {
+          const canApply = x.slotIdx !== null && x.key;
+          const applyBtn = canApply
+            ? `<button class="sug-apply" title="Bu maddeye yaz" onclick="applySuggestionToPrompt(${x.slotIdx},'${x.key}','${escapeAttr(s.movie)}')">✓ Al</button>`
+            : '';
+          return `
+            <div class="sug-card">
+              <div>
+                <div class="sug-movie">${escapeAttr(s.movie)}</div>
+                <div class="sug-meta"><span class="sug-author">Öneren: ${escapeAttr(s.by || 'Anonim')}</span></div>
+              </div>
+              <div class="sug-actions">
+                ${applyBtn}
+                <button class="sug-del" title="Öneriyi sil" onclick="removeSuggestion(${idx}, ${sIdx})">×</button>
+              </div>
+            </div>
+          `;
+        }).join('');
 
         return `
           <details class="item-acc" ${isOpen ? 'open' : ''} ontoggle="toggleAccordion(${idx}, this.open)">
             <summary>
               <span>${idx + 1}. ${escapeAttr(x.t)}</span>
               <span class="summary-right">
-                <span class="tag">${list.length} film</span>
+                <span class="tag">${sugs.length} öneri</span>
                 <span class="toggle-icon" id="acc-toggle-${idx}">${isOpen ? '▾ Gizle' : '▸ Göster'}</span>
               </span>
             </summary>
             <div class="acc-body">
-              ${chipsHtml ? `<div class="planned-chips">${chipsHtml}</div>` : '<small style="color:var(--muted)">Bu madde için henüz planlanan film yok.</small>'}
-              <div class="p-form">
-                <input id="plan-input-${idx}" placeholder="Bu madde için izlemeyi düşündüğün filmi yaz..." />
-                <button class="btn-blue btn-xs" onclick="addPlannedMovie(${idx})">Ekle</button>
+              ${cardsHtml ? `<div class="suggestion-list">${cardsHtml}</div>` : '<small style="color:var(--muted)">Bu madde için henüz öneri yok.</small>'}
+              <div class="s-form">
+                <input id="sug-by-${idx}" placeholder="Öneren kişi (ör. Ayşe)" />
+                <input id="sug-movie-${idx}" placeholder="Bu madde için film öner..." />
+                <button class="btn-blue btn-xs" onclick="addSuggestion(${idx})">Öner</button>
               </div>
             </div>
           </details>
         `;
       }).join('');
-      document.getElementById('plannedAccordion').innerHTML = html;
+      document.getElementById('suggestionsAccordion').innerHTML = html;
+    }
+
+    function renderWatchlist() {
+      const sec = document.getElementById('personalWatchlistSection');
+      if (activeView === 'all') {
+        sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = 'block';
+      const p = state.participants[activeView];
+      document.getElementById('watchlistTitle').textContent = `🎬 ${p?.name || `${activeView + 1}. Kişi`} — İzlemeyi Düşündüklerim`;
+      const list = Array.isArray(state.watchlists?.[String(activeView)]) ? state.watchlists[String(activeView)] : [];
+      document.getElementById('watchlistItems').innerHTML = list.length
+        ? list.map((item, idx) => `
+            <div class="watchlist-row ${item.done ? 'done' : ''}">
+              <label style="display:flex;gap:8px;align-items:center;cursor:pointer;">
+                <input type="checkbox" style="width:auto;" ${item.done ? 'checked' : ''} onchange="toggleWatchlistItem(${idx})" />
+                <span>${escapeAttr(item.title)}</span>
+              </label>
+              <button class="btn-reset btn-xs" onclick="removeWatchlistItem(${idx})">Sil</button>
+            </div>
+          `).join('')
+        : '<small style="color:var(--muted)">Henüz film eklenmemiş.</small>';
     }
 
     renderAllViews();
