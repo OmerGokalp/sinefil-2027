@@ -24,10 +24,22 @@
     header h1 { font-family: 'Pacifico', cursive; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; }
     .room-bar {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 18px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
     }
     .room-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .status-dot { font-size: 0.8rem; font-weight: 600; color: var(--ok); }
+    .member-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+    }
+    .tab-btn {
+      background: var(--paper); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .tab-badge { font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; background: rgba(0,0,0,0.08); }
+    .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); }
     button { font-family: 'Poppins', sans-serif; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
     .btn-primary { background: var(--red); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
@@ -35,12 +47,21 @@
     .btn-reset { background: #fbeae8; color: var(--red); border: 1px solid #ecc2bd; }
     .btn-xs { padding: 4px 8px; font-size: 0.74rem; border-radius: 6px; }
     .participants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-    @media (max-width: 1020px) { .participants-grid { grid-template-columns: repeat(2, 1fr); } .wheels-panel-inline { grid-column: 1 / -1 !important; } }
-    @media (max-width: 680px) { .participants-grid { grid-template-columns: 1fr; } }
+    .participants-grid.single-focus { grid-template-columns: minmax(320px, 520px) 1fr; }
+    @media (max-width: 1020px) {
+      .participants-grid, .participants-grid.single-focus { grid-template-columns: repeat(2, 1fr); }
+      .wheels-panel-inline { grid-column: 1 / -1 !important; }
+    }
+    @media (max-width: 680px) { .participants-grid, .participants-grid.single-focus { grid-template-columns: 1fr; } }
     .p-card, .wheels-panel-inline, .challenge-sheet { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
     .wheels-panel-inline { grid-column: span 2; border: 2px dashed var(--blue); display: flex; flex-direction: column; justify-content: space-between; }
+    .participants-grid.single-focus .wheels-panel-inline { grid-column: auto; }
     .p-card-header { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
-    .p-num { width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .p-num-input {
+      width: 46px !important; height: 30px; border-radius: 8px; background: var(--blue) !important; color: #fff !important;
+      font-size: 0.85rem; font-weight: 700; text-align: center; padding: 2px 4px !important; border: none !important; flex-shrink: 0;
+    }
+    .fill-pill { font-size: 0.72rem; font-weight: 600; color: var(--ok); background: #eaf5ef; padding: 3px 7px; border-radius: 999px; white-space: nowrap; }
     input { width: 100%; font-family: 'Poppins', sans-serif; font-size: 0.84rem; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
     .draw-row { display: grid; grid-template-columns: 1fr 72px; gap: 6px; margin-bottom: 7px; }
     .prompts-box { display: grid; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--border); }
@@ -51,8 +72,19 @@
     .wheel-result { min-height: 40px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; }
     .challenge-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
     @media (max-width: 780px) { .challenge-columns { grid-template-columns: 1fr; } }
-    .challenge-item { border-bottom: 1px solid #d7cbb8; padding: 8px 4px; font-size: 0.88rem; display: flex; gap: 6px; }
+    .challenge-item { border-bottom: 1px solid #d7cbb8; padding: 10px 4px; font-size: 0.88rem; }
+    .challenge-main { display: flex; gap: 6px; align-items: flex-start; }
+    .challenge-main.done span { text-decoration: line-through; color: var(--muted); }
     .tag { margin-left: auto; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+    .suggestion-panel { margin-top: 7px; padding-left: 20px; display: grid; gap: 5px; }
+    .suggestion-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .s-chip {
+      font-size: 0.73rem; background: var(--paper); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px 8px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .s-chip button { background: none; color: var(--ok); padding: 0; font-size: 0.72rem; }
+    .s-form { display: grid; grid-template-columns: 110px 1fr auto; gap: 5px; }
+    @media (max-width: 520px) { .s-form { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -68,10 +100,13 @@
           <strong>Oda:</strong>
           <input id="roomInput" style="width:160px" onchange="switchRoom(this.value)" />
           <button class="btn-outline btn-xs" onclick="copyInviteLink()">Davet Linkini Kopyala</button>
+          <button class="btn-outline btn-xs" onclick="exportBackup()">JSON Yedek Al</button>
           <button class="btn-reset btn-xs" onclick="resetAllList()">Tüm Listeyi Sıfırla</button>
         </div>
         <span class="status-dot" id="syncStatus">Bağlanıyor...</span>
       </div>
+
+      <div id="memberTabs" class="member-tabs"></div>
 
       <div id="participantsGrid" class="participants-grid"></div>
 
@@ -112,6 +147,7 @@
     document.getElementById('roomInput').value = roomId;
 
     const emptyP = i => ({
+      orderNo: i + 1,
       name: `${i + 1}. Kişi`, country: '', countryMult: 1,
       director: '', directorMult: 1, actor: '', actorMult: 1,
       prompt1: '', prompt2: '', prompt3: ''
@@ -122,9 +158,12 @@
       item25: "2027'de vizyona giren bir film",
       winners: { country: null, director: null, actor: null },
       angles: { country: 0, director: 0, actor: 0 },
+      suggestions: {},
+      checked: {},
       spinTrigger: null
     };
 
+    let activeView = 'all'; // 'all' veya 0..6
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (e) {}
     const db = getDatabase(app);
@@ -141,6 +180,25 @@
         .replace(/>/g, '&gt;');
     }
 
+    function normalizeParticipants(arr) {
+      const base = Array.isArray(arr) && arr.length === 7 ? arr : state.participants;
+      return base.map((p, i) => ({
+        ...emptyP(i),
+        ...p,
+        orderNo: Number.isFinite(Number(p?.orderNo)) && Number(p.orderNo) > 0 ? Number(p.orderNo) : i + 1
+      }));
+    }
+
+    function getOrderedParticipants() {
+      return state.participants
+        .map((p, slotIdx) => ({ p, slotIdx }))
+        .sort((a, b) => (a.p.orderNo - b.p.orderNo) || (a.slotIdx - b.slotIdx));
+    }
+
+    function countFilledPrompts(p) {
+      return ['prompt1', 'prompt2', 'prompt3'].filter(k => (p[k] || '').trim().length > 0).length;
+    }
+
     subscribeRoom();
 
     function subscribeRoom() {
@@ -149,7 +207,7 @@
         const val = snap.val();
         if (!val) {
           document.getElementById('syncStatus').textContent = `Canlı: ${roomId} (boş oda)`;
-          if (!gridBuilt) { buildGrid(); renderChallengeList(); }
+          if (!gridBuilt) { renderTabs(); buildGrid(); renderChallengeList(); }
           return;
         }
         isRemoteApplying = true;
@@ -157,12 +215,14 @@
         state = {
           ...state,
           ...val,
-          participants: Array.isArray(val.participants) && val.participants.length === 7
-            ? val.participants : state.participants,
-          angles: val.angles || { country: 0, director: 0, actor: 0 }
+          participants: normalizeParticipants(val.participants),
+          angles: val.angles || { country: 0, director: 0, actor: 0 },
+          suggestions: val.suggestions || {},
+          checked: val.checked || {}
         };
         document.getElementById('syncStatus').textContent = `Canlı Bağlı: ${roomId}`;
 
+        renderTabs();
         if (!gridBuilt) {
           buildGrid();
         } else {
@@ -182,10 +242,28 @@
       });
     }
 
+    function renderTabs() {
+      const totalFilled = state.participants.reduce((s, p) => s + countFilledPrompts(p), 0);
+      const allBtn = `<button class="tab-btn ${activeView === 'all' ? 'active' : ''}" onclick="setView('all')">Tüm Oda <span class="tab-badge">${totalFilled}/21</span></button>`;
+      const memberBtns = getOrderedParticipants().map(({ p, slotIdx }) => {
+        const filled = countFilledPrompts(p);
+        const label = (p.name || `${p.orderNo}. Kişi`).trim();
+        return `<button class="tab-btn ${activeView === slotIdx ? 'active' : ''}" onclick="setView(${slotIdx})">#${p.orderNo} ${escapeAttr(label)} <span class="tab-badge">${filled}/3</span></button>`;
+      }).join('');
+      document.getElementById('memberTabs').innerHTML = allBtn + memberBtns;
+    }
+
+    window.setView = (view) => {
+      activeView = view;
+      renderTabs();
+      buildGrid();
+    };
+
     function syncInputsFromState() {
       const active = document.activeElement;
       state.participants.forEach((p, i) => {
         const map = {
+          orderNo: p.orderNo ?? (i + 1),
           name: p.name ?? '',
           country: p.country ?? '',
           countryMult: p.countryMult ?? 1,
@@ -222,11 +300,20 @@
       alert('Davet linki kopyalandı! 7 kişiye bu linki gönder.');
     };
 
+    window.exportBackup = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${roomId}-yedek.json`;
+      a.click();
+    };
+
     function pushUpdate(extra = {}) {
       if (isRemoteApplying) return;
       state.item25 = document.getElementById('item25').value;
       const payload = { ...state, ...extra };
       set(ref(db, `rooms/${roomId}`), payload);
+      renderTabs();
       renderChallengeList();
       drawAllWheels();
     }
@@ -234,6 +321,7 @@
     function schedulePush(extra = {}) {
       if (isRemoteApplying) return;
       clearTimeout(pushTimer);
+      renderTabs();
       renderChallengeList();
       drawAllWheels();
       pushTimer = setTimeout(() => pushUpdate(extra), 250);
@@ -243,7 +331,14 @@
     window.schedulePush = schedulePush;
 
     window.updateField = (idx, field, value) => {
-      state.participants[idx][field] = field.endsWith('Mult') ? (parseFloat(value) || 0) : value;
+      if (field === 'orderNo') {
+        const parsed = parseInt(value, 10);
+        state.participants[idx].orderNo = Number.isFinite(parsed) && parsed > 0 ? parsed : (idx + 1);
+      } else if (field.endsWith('Mult')) {
+        state.participants[idx][field] = parseFloat(value) || 0;
+      } else {
+        state.participants[idx][field] = value;
+      }
       schedulePush();
     };
 
@@ -261,20 +356,49 @@
         item25: "2027'de vizyona giren bir film",
         winners: { country: null, director: null, actor: null },
         angles: { country: 0, director: 0, actor: 0 },
+        suggestions: {},
+        checked: {},
         spinTrigger: null
       };
       buildGrid();
       pushUpdate();
     };
 
+    window.addSuggestion = (itemIdx) => {
+      const byInput = document.getElementById(`sug-by-${itemIdx}`);
+      const movieInput = document.getElementById(`sug-movie-${itemIdx}`);
+      const movie = (movieInput?.value || '').trim();
+      if (!movie) return;
+      const by = (byInput?.value || 'Anonim').trim();
+      const key = String(itemIdx);
+      const list = Array.isArray(state.suggestions[key]) ? state.suggestions[key] : [];
+      list.push({ by, movie });
+      state.suggestions[key] = list;
+      movieInput.value = '';
+      pushUpdate();
+    };
+
+    window.applySuggestionToPrompt = (slotIdx, promptKey, movieTitle) => {
+      state.participants[slotIdx][promptKey] = movieTitle;
+      buildGrid();
+      pushUpdate();
+    };
+
+    window.toggleChecked = (itemIdx) => {
+      const key = String(itemIdx);
+      state.checked[key] = !state.checked[key];
+      pushUpdate();
+    };
+
     function getPool(cat) {
       const key = cat + 'Mult';
-      return state.participants
-        .map((p, i) => ({
-          name: (p.name || `${i + 1}. Kişi`).trim(),
+      return getOrderedParticipants()
+        .map(({ p, slotIdx }) => ({
+          orderNo: p.orderNo ?? (slotIdx + 1),
+          name: (p.name || `${p.orderNo ?? (slotIdx + 1)}. Kişi`).trim(),
           value: (p[cat] || '').trim(),
           weight: Math.max(0, Number(p[key]) || 0),
-          color: COLORS[i % COLORS.length]
+          color: COLORS[((p.orderNo ?? (slotIdx + 1)) - 1 + COLORS.length) % COLORS.length]
         }))
         .filter(x => x.value && x.weight > 0);
     }
@@ -298,7 +422,7 @@
         ctx.fillStyle = item.color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
         ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle + slice / 2);
         ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '600 10px Poppins, sans-serif';
-        ctx.fillText(item.value.slice(0, 12), r - 8, 3); ctx.restore();
+        ctx.fillText(`#${item.orderNo} ${item.value.slice(0, 10)}`, r - 8, 3); ctx.restore();
         angle += slice;
       });
     }
@@ -351,32 +475,45 @@
     };
 
     function buildGrid() {
-      const cards = state.participants.map((p, i) => `
-        <div class="p-card">
-          <div class="p-card-header">
-            <div class="p-num">${i + 1}</div>
-            <input data-p="${i}" data-f="name" value="${escapeAttr(p.name || '')}" oninput="updateField(${i},'name',this.value)" />
-            <button class="btn-reset btn-xs" onclick="resetParticipant(${i})">Sıfırla</button>
+      const gridEl = document.getElementById('participantsGrid');
+      const entries = activeView === 'all'
+        ? state.participants.map((p, i) => ({ p, i }))
+        : [{ p: state.participants[activeView], i: activeView }];
+
+      gridEl.classList.toggle('single-focus', activeView !== 'all');
+
+      const cards = entries.map(({ p, i }) => {
+        const filled = countFilledPrompts(p);
+        return `
+          <div class="p-card">
+            <div class="p-card-header">
+              <input class="p-num-input" type="number" min="1" max="99" title="Katılımcı numarası"
+                data-p="${i}" data-f="orderNo" value="${escapeAttr(p.orderNo ?? (i + 1))}"
+                oninput="updateField(${i},'orderNo',this.value)" />
+              <input data-p="${i}" data-f="name" placeholder="İsim" value="${escapeAttr(p.name || '')}" oninput="updateField(${i},'name',this.value)" />
+              <span class="fill-pill">${filled}/3 dolu</span>
+              <button class="btn-reset btn-xs" onclick="resetParticipant(${i})">Sıfırla</button>
+            </div>
+            <div class="draw-row">
+              <input data-p="${i}" data-f="country" placeholder="Ülke" value="${escapeAttr(p.country || '')}" oninput="updateField(${i},'country',this.value)" />
+              <input data-p="${i}" data-f="countryMult" type="number" step="0.1" min="0" value="${p.countryMult ?? 1}" oninput="updateField(${i},'countryMult',this.value)" />
+            </div>
+            <div class="draw-row">
+              <input data-p="${i}" data-f="director" placeholder="Yönetmen" value="${escapeAttr(p.director || '')}" oninput="updateField(${i},'director',this.value)" />
+              <input data-p="${i}" data-f="directorMult" type="number" step="0.1" min="0" value="${p.directorMult ?? 1}" oninput="updateField(${i},'directorMult',this.value)" />
+            </div>
+            <div class="draw-row">
+              <input data-p="${i}" data-f="actor" placeholder="Oyuncu" value="${escapeAttr(p.actor || '')}" oninput="updateField(${i},'actor',this.value)" />
+              <input data-p="${i}" data-f="actorMult" type="number" step="0.1" min="0" value="${p.actorMult ?? 1}" oninput="updateField(${i},'actorMult',this.value)" />
+            </div>
+            <div class="prompts-box">
+              <input data-p="${i}" data-f="prompt1" placeholder="Madde 1" value="${escapeAttr(p.prompt1 || '')}" oninput="updateField(${i},'prompt1',this.value)" />
+              <input data-p="${i}" data-f="prompt2" placeholder="Madde 2" value="${escapeAttr(p.prompt2 || '')}" oninput="updateField(${i},'prompt2',this.value)" />
+              <input data-p="${i}" data-f="prompt3" placeholder="Madde 3" value="${escapeAttr(p.prompt3 || '')}" oninput="updateField(${i},'prompt3',this.value)" />
+            </div>
           </div>
-          <div class="draw-row">
-            <input data-p="${i}" data-f="country" placeholder="Ülke" value="${escapeAttr(p.country || '')}" oninput="updateField(${i},'country',this.value)" />
-            <input data-p="${i}" data-f="countryMult" type="number" step="0.1" min="0" value="${p.countryMult ?? 1}" oninput="updateField(${i},'countryMult',this.value)" />
-          </div>
-          <div class="draw-row">
-            <input data-p="${i}" data-f="director" placeholder="Yönetmen" value="${escapeAttr(p.director || '')}" oninput="updateField(${i},'director',this.value)" />
-            <input data-p="${i}" data-f="directorMult" type="number" step="0.1" min="0" value="${p.directorMult ?? 1}" oninput="updateField(${i},'directorMult',this.value)" />
-          </div>
-          <div class="draw-row">
-            <input data-p="${i}" data-f="actor" placeholder="Oyuncu" value="${escapeAttr(p.actor || '')}" oninput="updateField(${i},'actor',this.value)" />
-            <input data-p="${i}" data-f="actorMult" type="number" step="0.1" min="0" value="${p.actorMult ?? 1}" oninput="updateField(${i},'actorMult',this.value)" />
-          </div>
-          <div class="prompts-box">
-            <input data-p="${i}" data-f="prompt1" placeholder="Madde 1" value="${escapeAttr(p.prompt1 || '')}" oninput="updateField(${i},'prompt1',this.value)" />
-            <input data-p="${i}" data-f="prompt2" placeholder="Madde 2" value="${escapeAttr(p.prompt2 || '')}" oninput="updateField(${i},'prompt2',this.value)" />
-            <input data-p="${i}" data-f="prompt3" placeholder="Madde 3" value="${escapeAttr(p.prompt3 || '')}" oninput="updateField(${i},'prompt3',this.value)" />
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       const wheels = `
         <div class="wheels-panel-inline">
@@ -396,7 +533,7 @@
           </div>
         </div>
       `;
-      document.getElementById('participantsGrid').innerHTML = cards + wheels;
+      gridEl.innerHTML = cards + wheels;
       document.getElementById('item25').value = state.item25 || '';
       gridBuilt = true;
       drawAllWheels();
@@ -407,27 +544,65 @@
       ['country', 'director', 'actor'].forEach(cat => {
         const el = document.getElementById('res-' + cat);
         const w = state.winners?.[cat];
-        if (el) el.innerHTML = w ? `${w.value}<br><small style="color:var(--ok)">${w.name} (${w.weight}x)</small>` : 'Henüz çekilmedi';
+        if (el) el.innerHTML = w ? `${w.value}<br><small style="color:var(--ok)">#${w.orderNo ?? ''} ${w.name} (${w.weight}x)</small>` : 'Henüz çekilmedi';
       });
     }
 
     function renderChallengeList() {
       const w = state.winners || {};
       const items = [
-        { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: 'Ülke' },
-        { t: w.director ? `Bir ${w.director.value} filmi` : '[Çekiliş Bekleniyor] Yönetmen filmi', tag: 'Yönetmen' },
-        { t: w.actor ? `${w.actor.value}'ın başrolünde oynadığı bir film` : '[Çekiliş Bekleniyor] Oyuncu filmi', tag: 'Oyuncu' }
+        { t: w.country ? `${w.country.value} Sinemasından bir film` : '[Çekiliş Bekleniyor] Ülke filmi', tag: 'Ülke', slotIdx: null, key: null },
+        { t: w.director ? `Bir ${w.director.value} filmi` : '[Çekiliş Bekleniyor] Yönetmen filmi', tag: 'Yönetmen', slotIdx: null, key: null },
+        { t: w.actor ? `${w.actor.value}'ın başrolünde oynadığı bir film` : '[Çekiliş Bekleniyor] Oyuncu filmi', tag: 'Oyuncu', slotIdx: null, key: null }
       ];
-      state.participants.forEach((p, i) => {
-        const owner = p.name || `${i + 1}. Kişi`;
-        ['prompt1', 'prompt2', 'prompt3'].forEach((k, m) => items.push({ t: p[k] || `${owner} - Madde ${m + 1}`, tag: owner }));
+      getOrderedParticipants().forEach(({ p, slotIdx }) => {
+        const num = p.orderNo ?? (slotIdx + 1);
+        const owner = p.name || `${num}. Kişi`;
+        ['prompt1', 'prompt2', 'prompt3'].forEach((k, m) => items.push({
+          t: p[k] || `${owner} - Madde ${m + 1}`,
+          tag: `#${num} ${owner}`,
+          slotIdx,
+          key: k
+        }));
       });
-      items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus' });
+      items.push({ t: state.item25 || 'Bonus Madde', tag: 'Bonus', slotIdx: null, key: null });
 
-      document.getElementById('colLeft').innerHTML = items.slice(0, 13).map((x, i) => `<div class="challenge-item"><strong>${i + 1}.</strong><span>${x.t}</span><span class="tag">${x.tag}</span></div>`).join('');
-      document.getElementById('colRight').innerHTML = items.slice(13, 25).map((x, i) => `<div class="challenge-item"><strong>${i + 14}.</strong><span>${x.t}</span><span class="tag">${x.tag}</span></div>`).join('');
+      const renderItem = (x, idx) => {
+        const isDone = !!state.checked?.[String(idx)];
+        const sugs = Array.isArray(state.suggestions?.[String(idx)]) ? state.suggestions[String(idx)] : [];
+        const chipsHtml = sugs.map(s => {
+          const canApply = x.slotIdx !== null && x.key;
+          const applyBtn = canApply
+            ? `<button title="Bu maddeye yaz" onclick="applySuggestionToPrompt(${x.slotIdx},'${x.key}','${escapeAttr(s.movie)}')">✓ Al</button>`
+            : '';
+          return `<span class="s-chip"><strong>${escapeAttr(s.by)}:</strong> ${escapeAttr(s.movie)} ${applyBtn}</span>`;
+        }).join('');
+
+        return `
+          <div class="challenge-item">
+            <div class="challenge-main ${isDone ? 'done' : ''}">
+              <input type="checkbox" style="width:auto;margin-top:3px;" ${isDone ? 'checked' : ''} onchange="toggleChecked(${idx})" />
+              <strong>${idx + 1}.</strong>
+              <span>${escapeAttr(x.t)}</span>
+              <span class="tag">${escapeAttr(x.tag)}</span>
+            </div>
+            <div class="suggestion-panel">
+              ${chipsHtml ? `<div class="suggestion-chips">${chipsHtml}</div>` : ''}
+              <div class="s-form">
+                <input id="sug-by-${idx}" placeholder="Öneren" />
+                <input id="sug-movie-${idx}" placeholder="Bu madde için film öner..." />
+                <button class="btn-outline btn-xs" onclick="addSuggestion(${idx})">Öner</button>
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('colLeft').innerHTML = items.slice(0, 13).map((x, i) => renderItem(x, i)).join('');
+      document.getElementById('colRight').innerHTML = items.slice(13, 25).map((x, i) => renderItem(x, i + 13)).join('');
     }
 
+    renderTabs();
     buildGrid();
     renderChallengeList();
   </script>
